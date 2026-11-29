@@ -2,7 +2,7 @@
   inputs,
   hostPlatform ? null,
   buildPlatform ? hostPlatform,
-  unstableSource ? inputs.nixpkgs-unstable-small,
+  unstableSource ? inputs.nixpkgs-unstable,
   localPackagesOverlay ? inputs.self.overlays.packages,
 }:
 let
@@ -52,7 +52,7 @@ let
     :::
   */
   stableOverlay = _final: prev: {
-    stable = import inputs.nixpkgs-stable (
+    stable = import inputs.nixpkgs (
       packageSetArgs prev
       // {
         # Share host policy and GPU settings without unstable's option defaults

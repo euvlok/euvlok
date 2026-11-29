@@ -22,7 +22,6 @@ in
       (lib.modules.importApply ../../hosts/linux/lay-by/blind-faith {
         sharedModule = config.flake.nixosModules.default;
         stylixModule = inputs.stylix.nixosModules.stylix;
-        unstableSource = inputs.users-nixpkgs;
         configurationModule =
           lib.modules.importApply ../../hosts/linux/lay-by/blind-faith/configuration.nix
             {

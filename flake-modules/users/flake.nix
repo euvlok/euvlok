@@ -117,7 +117,10 @@
   inputs = {
     ai = {
       url = "github:4evy/ai";
-      inputs.flake-parts.follows = "users-flake-parts";
+      inputs = {
+        flake-parts.follows = "users-flake-parts";
+        nix-darwin.follows = "";
+      };
     };
     anime-cursors-source = {
       url = "github:4evy/anime-cursors";
@@ -129,10 +132,7 @@
     };
     codex-desktop-linux = {
       url = "github:ilysenko/codex-desktop-linux";
-      inputs = {
-        flake-utils.follows = "users-flake-utils";
-        nixpkgs.follows = "users-nixpkgs";
-      };
+      inputs.nixpkgs.follows = "users-nixpkgs";
     };
     cursorgen-source = {
       url = "github:meanvoid/cursorgen/v0.1.4";
@@ -168,13 +168,15 @@
       inputs = {
         flake-compat.follows = "";
         nixpkgs.follows = "users-nixpkgs";
-        systems.follows = "users-flake-utils/systems";
+        systems.follows = "codex-desktop-linux/flake-utils/systems";
       };
     };
     nixos-raspberrypi = {
       url = "github:nvmd/nixos-raspberrypi";
       inputs = {
+        argononed.follows = "";
         flake-compat.follows = "";
+        nixos-images.follows = "";
         nixpkgs.follows = "users-nixpkgs";
       };
     };
@@ -182,7 +184,7 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs = {
         nixpkgs.follows = "users-nixpkgs";
-        systems.follows = "users-flake-utils/systems";
+        systems.follows = "codex-desktop-linux/flake-utils/systems";
       };
     };
     stylix = {
@@ -190,7 +192,7 @@
       inputs = {
         flake-parts.follows = "users-flake-parts";
         nixpkgs.follows = "users-nixpkgs";
-        systems.follows = "users-flake-utils/systems";
+        systems.follows = "codex-desktop-linux/flake-utils/systems";
       };
     };
     users-flake-file.url = "github:denful/flake-file";
@@ -198,7 +200,6 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "users-nixpkgs";
     };
-    users-flake-utils.url = "github:numtide/flake-utils";
-    users-nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    users-nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
   };
 }

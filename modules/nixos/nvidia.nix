@@ -71,7 +71,7 @@ in
       };
 
       nixpkgs.overlays = [
-        euvlokInputs.nvidia-patch.overlays.default
+        (import (euvlokInputs.nvidia-patch + /overlay.nix))
         (_: prev: {
           nvidia-patch-list = prev.nvidia-patch-list // {
             fbc = {

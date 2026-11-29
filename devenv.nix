@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  inputs,
   pkgs,
   ...
 }:
@@ -25,12 +24,8 @@
         time
         ;
     }
-    # The pinned prefetch tool is for maintenance, not the development checks
-    ++ lib.lists.optional (!config.devenv.isTesting) (
-      pkgs.nix-prefetch-github.override {
-        nix = inputs.determinate.inputs.nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      }
-    );
+    # The prefetch tool is for maintenance, not the development checks
+    ++ lib.lists.optional (!config.devenv.isTesting) pkgs.nix-prefetch-github;
 
   git-hooks = {
     excludes = [ ".devenv" ];

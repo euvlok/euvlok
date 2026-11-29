@@ -8,7 +8,7 @@
           "users-flake-parts"
         ],
         "home-manager": "home-manager",
-        "nix-darwin": "nix-darwin",
+        "nix-darwin": [],
         "nixpkgs": "nixpkgs",
         "rust-overlay": "rust-overlay",
         "treefmt-nix": "treefmt-nix"
@@ -40,22 +40,6 @@
       "original": {
         "owner": "4evy",
         "repo": "anime-cursors",
-        "type": "github"
-      }
-    },
-    "argononed": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1729566243,
-        "narHash": "sha256-DPNI0Dpk5aym3Baf5UbEe5GENDrSmmXVdriRSWE+rgk=",
-        "owner": "nvmd",
-        "repo": "argononed",
-        "rev": "16dbee54d49b66d5654d228d1061246b440ef7cf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nvmd",
-        "repo": "argononed",
         "type": "github"
       }
     },
@@ -196,9 +180,7 @@
     },
     "codex-desktop-linux": {
       "inputs": {
-        "flake-utils": [
-          "users-flake-utils"
-        ],
+        "flake-utils": "flake-utils",
         "nixpkgs": [
           "users-nixpkgs"
         ]
@@ -306,6 +288,24 @@
       "original": {
         "owner": "rafaelmardojai",
         "repo": "firefox-gnome-theme",
+        "type": "github"
+      }
+    },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems_2"
+      },
+      "locked": {
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
         "type": "github"
       }
     },
@@ -428,27 +428,6 @@
         "type": "github"
       }
     },
-    "nix-darwin": {
-      "inputs": {
-        "nixpkgs": [
-          "ai",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795373241,
-        "narHash": "sha256-Gd1+Oaj8nS+p1qLpKk4MGv/qGh62+lTkX4262e2UDgc=",
-        "owner": "nix-darwin",
-        "repo": "nix-darwin",
-        "rev": "663d8b962a11cda261b6e9f14e03911fac94baf0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-darwin",
-        "repo": "nix-darwin",
-        "type": "github"
-      }
-    },
     "nix-homebrew": {
       "inputs": {
         "brew-src": "brew-src"
@@ -474,7 +453,8 @@
           "users-nixpkgs"
         ],
         "systems": [
-          "users-flake-utils",
+          "codex-desktop-linux",
+          "flake-utils",
           "systems"
         ]
       },
@@ -492,37 +472,11 @@
         "type": "github"
       }
     },
-    "nixos-images": {
-      "inputs": {
-        "nixos-stable": [
-          "nixos-raspberrypi",
-          "nixpkgs"
-        ],
-        "nixos-unstable": [
-          "nixos-raspberrypi",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1747747741,
-        "narHash": "sha256-LUOH27unNWbGTvZFitHonraNx0JF/55h30r9WxqrznM=",
-        "owner": "nvmd",
-        "repo": "nixos-images",
-        "rev": "cbbd6db325775096680b65e2a32fb6187c09bbb4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nvmd",
-        "ref": "sdimage-installer",
-        "repo": "nixos-images",
-        "type": "github"
-      }
-    },
     "nixos-raspberrypi": {
       "inputs": {
-        "argononed": "argononed",
+        "argononed": [],
         "flake-compat": [],
-        "nixos-images": "nixos-images",
+        "nixos-images": [],
         "nixpkgs": [
           "users-nixpkgs"
         ]
@@ -599,7 +553,6 @@
         "stylix": "stylix",
         "users-flake-file": "users-flake-file",
         "users-flake-parts": "users-flake-parts",
-        "users-flake-utils": "users-flake-utils",
         "users-nixpkgs": "users-nixpkgs"
       }
     },
@@ -630,7 +583,8 @@
           "users-nixpkgs"
         ],
         "systems": [
-          "users-flake-utils",
+          "codex-desktop-linux",
+          "flake-utils",
           "systems"
         ]
       },
@@ -664,7 +618,8 @@
         ],
         "nur": "nur",
         "systems": [
-          "users-flake-utils",
+          "codex-desktop-linux",
+          "flake-utils",
           "systems"
         ],
         "tinted-kitty": "tinted-kitty",
@@ -836,35 +791,17 @@
         "type": "github"
       }
     },
-    "users-flake-utils": {
-      "inputs": {
-        "systems": "systems_2"
-      },
-      "locked": {
-        "lastModified": 1794427683,
-        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "cd489559845d81f673a12885576016c65cbe9363",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "users-nixpkgs": {
       "locked": {
-        "lastModified": 1795371335,
-        "narHash": "sha256-3Xq+XlDu5l+UJ0cc+Jigs84+tz7Qu92NgXVHgJwC52M=",
-        "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+        "lastModified": 1795925868,
+        "narHash": "sha256-kHGOWDAPZsuu9KO37Woo6LswTd86eyS8RsK51wfEMTY=",
+        "rev": "113c61690ba6e41a3ad5d24e97c0e34f87667543",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11beta506.113c61690ba6/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
-        "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
       }
     }
   },

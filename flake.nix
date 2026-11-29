@@ -117,16 +117,19 @@
   inputs = {
     bootvine = {
       url = "git+https://codeberg.org/wvhulle/bootvine";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
     };
     catppuccin = {
       url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable-small";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.3";
     eupkgs = {
       url = "github:euvlok/pkgs";
-      inputs.nixpkgs.follows = "nixpkgs-unstable-small";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     flake-file.url = "github:denful/flake-file";
     flake-parts = {
@@ -134,7 +137,6 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     flake-schemas.url = "https://flakehub.com/f/DeterminateSystems/flake-schemas/*.tar.gz";
-    flake-utils.url = "github:numtide/flake-utils";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -148,19 +150,17 @@
       inputs = {
         home-manager.follows = "home-manager";
         nix-darwin.follows = "nix-darwin";
-        nixpkgs.follows = "nixpkgs-unstable-small";
+        nixpkgs.follows = "nixpkgs";
         nixpkgs-ci.follows = "nixcord/nixpkgs-packages";
+        nixpkgs-packages.follows = "nixpkgs-unstable";
+        treefmt-nix.follows = "";
       };
     };
-    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
-    nixpkgs-stable.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1124497.0bb8272318b4/nixexprs.tar.zst";
-    nixpkgs-unstable-small.url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    nixpkgs-unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     nvidia-patch = {
       url = "github:icewind1991/nvidia-patch-nixos";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-unstable-small";
-        utils.follows = "flake-utils";
-      };
+      flake = false;
     };
     pared = {
       url = "github:4evy/pared";
@@ -168,11 +168,11 @@
     };
     raycast = {
       url = "github:4evy/raycast";
-      inputs.nixpkgs.follows = "nixpkgs-unstable-small";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
       url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable-small";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     tweezle = {
       url = "github:4evy/tweezle";
@@ -180,7 +180,7 @@
         flake-parts.follows = "flake-parts";
         home-manager.follows = "home-manager";
         nix-darwin.follows = "nix-darwin";
-        nixpkgs.follows = "nixpkgs-unstable-small";
+        nixpkgs.follows = "nixpkgs";
       };
     };
     zen-browser = {

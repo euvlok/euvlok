@@ -1,13 +1,11 @@
 inputs:
-  determinate:
-    url: https://flakehub.com/f/DeterminateSystems/determinate/3
   git-hooks:
     url: github:cachix/git-hooks.nix
     inputs:
       nixpkgs:
         follows: nixpkgs
   nixpkgs:
-    url: https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst
+    url: https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst
   treefmt-nix:
     url: github:numtide/treefmt-nix
     inputs:

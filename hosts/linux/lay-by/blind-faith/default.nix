@@ -3,7 +3,6 @@
   homeModule,
   sharedModule,
   stylixModule,
-  unstableSource,
 }:
 _: {
   imports = [
@@ -13,7 +12,6 @@ _: {
     stylixModule
     ../shared/stylix.nix
     {
-      euvlok.nixpkgs.unstableSource = unstableSource;
       euvlok.nixos = {
         gui.enable = true;
         nvidia.enable = true;
