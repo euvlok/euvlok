@@ -8,10 +8,7 @@ let
   inherit (pkgs.stdenvNoCC.hostPlatform) isLinux;
 in
 {
-  imports = [
-    ./keybindings.nix
-    ./settings.nix
-  ];
+  imports = [ ./settings.nix ];
 
   options.euvlok.home.yazi.enable = lib.options.mkEnableOption "Yazi";
 

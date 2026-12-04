@@ -1,10 +1,11 @@
-{ jetbrainsPlugins }:
+{ euvlokData, jetbrainsPlugins }:
 final: prev:
 let
   # Plugin metadata must cover these IDEs' exact pname/version pairs
   # Keep flake/modules/users/flake.lock's nix-jetbrains-plugins pin in sync
   # with the root nixpkgs input used by this package set
   pkgs = final.unstable;
+  catalog = pkgs.lib.trivial.importTOML (euvlokData + "/jetbrains/plugins.toml");
 
   /**
     Use the vendor's patched Apple Silicon IDE while Nixpkgs is held back
@@ -68,19 +69,6 @@ let
     -Dsun.awt.wl.WindowDecorationStyle=server
     -Dsun.java2d.vulkan=true
   '';
-
-  commonPlugins = [
-    "com.fapiko.jetbrains.plugins.better_direnv" # better-direnv
-    "com.github.catppuccin.jetbrains_icons" # Catppuccin Icons
-    "com.github.catppuccin.jetbrains" # Catppuccin Theme
-    "net.seesharpsoft.intellij.plugins.csv" # CSV Editor
-    "com.jetbrains.plugins.ini4idea" # INI
-    "nix-idea" # NixIDEA
-    "izhangzhihao.rainbow.brackets" # Rainbow Brackets
-    "mobi.hsz.idea.gitignore" # .ignore templates and editing
-    "ru.adelf.idea.dotenv" # .env language support
-    "com.intellij.ideolog" # Log highlighting, filtering, and navigation
-  ];
 
   /**
     Add common and requested plugins to an IDE, then apply platform launcher
@@ -151,7 +139,7 @@ let
               done
             '';
           });
-      } pkgs ide (pkgs.lib.lists.subtractLists bundledPlugins commonPlugins ++ extraPlugins);
+      } pkgs ide (pkgs.lib.lists.subtractLists bundledPlugins catalog.commonPlugins ++ extraPlugins);
       pluginPackages = pkgs.lib.attrsets.attrValues plugins ++ extraPluginPackages;
     in
     (pkgs.jetbrains.plugins.addPlugins ide pluginPackages).overrideAttrs (
@@ -199,46 +187,13 @@ let
 in
 {
   jetbrains = prev.jetbrains // {
-    rider = withPlugins riderPackage {
-      bundledPlugins = [ "com.jetbrains.plugins.ini4idea" ];
-      extraPlugins = [
-        "org.toml.lang"
-        "PythonCore"
-      ];
-    };
-
-    clion = withPlugins clionPackage {
-      bundledPlugins = [ "com.jetbrains.plugins.ini4idea" ];
-      extraPlugins = [
-        "artsiomch.cmake"
-        "artsiomch.cmake.plus"
-        "com.falsepattern.zigbrains"
-        "com.redhat.devtools.lsp4ij"
-      ];
-    };
-
-    idea = withPlugins pkgs.jetbrains.idea {
-      extraPluginPackages = pkgs.callPackage ./idea/plugins.nix { };
-      extraPlugins = [
-        "boo.fox.haskelllsp"
-        # Clojure LSP requires GUI bootstrap and breaks IDEA's headless formatter
-        "com.github.clojure-lsp"
-        "com.laamella.nim"
-        "com.perl5"
-        "com.redhat.devtools.lsp4ij"
-        "com.jetbrains.php"
-        "Dart"
-        "io.flutter"
-        "dev.j-a.swift"
-        "org.elixir_lang"
-        "org.jetbrains.plugins.ruby"
-        "reasonml"
-        "com.demonwav.minecraft-dev"
-        "org.intellij.scala"
-        "org.jetbrains.plugins.go"
-        "PythonCore"
-        "Pythonid"
-      ];
-    };
+    rider = withPlugins riderPackage catalog.rider;
+    clion = withPlugins clionPackage catalog.clion;
+    idea = withPlugins pkgs.jetbrains.idea (
+      catalog.idea
+      // {
+        extraPluginPackages = pkgs.callPackage ./idea/plugins.nix { inherit euvlokData; };
+      }
+    );
   };
 }

@@ -1,0 +1,47 @@
+commonPlugins = [
+  "com.fapiko.jetbrains.plugins.better_direnv",
+  "com.github.catppuccin.jetbrains_icons",
+  "com.github.catppuccin.jetbrains",
+  "net.seesharpsoft.intellij.plugins.csv",
+  "com.jetbrains.plugins.ini4idea",
+  "nix-idea",
+  "izhangzhihao.rainbow.brackets",
+  "mobi.hsz.idea.gitignore",
+  "ru.adelf.idea.dotenv",
+  "com.intellij.ideolog",
+]
+
+[rider]
+bundledPlugins = ["com.jetbrains.plugins.ini4idea"]
+extraPlugins = ["org.toml.lang", "PythonCore"]
+
+[clion]
+bundledPlugins = ["com.jetbrains.plugins.ini4idea"]
+extraPlugins = [
+  "artsiomch.cmake",
+  "artsiomch.cmake.plus",
+  "com.falsepattern.zigbrains",
+  "com.redhat.devtools.lsp4ij",
+]
+
+[idea]
+extraPlugins = [
+  "boo.fox.haskelllsp",
+  # Clojure LSP requires GUI bootstrap and breaks IDEA's headless formatter
+  "com.github.clojure-lsp",
+  "com.laamella.nim",
+  "com.perl5",
+  "com.redhat.devtools.lsp4ij",
+  "com.jetbrains.php",
+  "Dart",
+  "io.flutter",
+  "dev.j-a.swift",
+  "org.elixir_lang",
+  "org.jetbrains.plugins.ruby",
+  "reasonml",
+  "com.demonwav.minecraft-dev",
+  "org.intellij.scala",
+  "org.jetbrains.plugins.go",
+  "PythonCore",
+  "Pythonid",
+]

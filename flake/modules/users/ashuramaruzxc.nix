@@ -12,13 +12,16 @@ let
   catppuccinModule = lib.modules.importApply ../../../hosts/hm/ashuramaruzxc/catppuccin.nix {
     catppuccinGtkModule = config.flake.homeModules.catppuccin-gtk;
   };
-  jetbrainsModule = {
-    nixpkgs.overlays = [
-      (import ../../../hosts/hm/ashuramaruzxc/jetbrains/jetbrains.nix {
-        jetbrainsPlugins = inputs.nix-jetbrains-plugins;
-      })
-    ];
-  };
+  jetbrainsModule =
+    { euvlokData, ... }:
+    {
+      nixpkgs.overlays = [
+        (import ../../../hosts/hm/ashuramaruzxc/jetbrains/jetbrains.nix {
+          inherit euvlokData;
+          jetbrainsPlugins = inputs.nix-jetbrains-plugins;
+        })
+      ];
+    };
 
   aiToolsModule = {
     nixpkgs.overlays = [
