@@ -31,7 +31,7 @@
       "customType": "regex",
       "description": "Track package versions; refresh fixed-output hashes before committing",
       "managerFilePatterns": [
-        "/^packages\\/(linux-rt-upscaler|nvidia-driver)\\.nix$/"
+        "/^packages\\/(linux\\/rt\\/upscaler|nvidia\\/driver)\\.nix$/"
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[^ ]+) depName=(?<depName>[^ ]+) packageName=(?<packageName>[^\\s]+)\\s+version = \"(?<currentValue>[^\"]+)\";"
@@ -42,7 +42,7 @@
     {
       "customType": "regex",
       "description": "Track the GTK theme branch and refresh its source hash",
-      "managerFilePatterns": ["/^packages\\/catppuccin-gtk\\.nix$/"],
+      "managerFilePatterns": ["/^packages\\/catppuccin\\/gtk\\.nix$/"],
       "matchStrings": [
         "repo = \"Catppuccin-GTK-Theme\";\\s+rev = \"(?<currentDigest>[a-f0-9]{40})\";"
       ],
@@ -56,8 +56,8 @@
       "customType": "regex",
       "description": "Keep the exact FlakeHub release and the CI installer on the same Determinate version",
       "managerFilePatterns": [
-        "/^flake-modules\\/inputs\\/core\\.nix$/",
-        "/^\\.github\\/actions\\/setup-nix\\/action\\.yml$/"
+        "/^flake\\/modules\\/inputs\\/core\\.nix$/",
+        "/^\\.github\\/actions\\/nix\\/setup\\/action\\.yml$/"
       ],
       "matchStrings": [
         "https://flakehub\\.com/f/DeterminateSystems/determinate/=(?<currentValue>[0-9.]+)",
@@ -85,7 +85,7 @@
     {
       "description": "Keep contributor inputs separate from shared inputs",
       "matchManagers": ["nix"],
-      "matchFileNames": ["flake-modules/users/flake.nix"],
+      "matchFileNames": ["flake/modules/users/flake.nix"],
       "groupName": "contributor flake inputs"
     },
     {
@@ -130,9 +130,9 @@
       "postUpgradeTasks": {
         "commands": ["euvlokRenovatePostUpgrade.ts determinate"],
         "fileFilters": [
-          "flake-modules/inputs/core.nix",
+          "flake/modules/inputs/core.nix",
           "flake.nix",
-          "flake-modules/users/flake.nix",
+          "flake/modules/users/flake.nix",
           "flake.lock"
         ],
         "executionMode": "branch"
@@ -144,7 +144,7 @@
       "versioning": "pep440",
       "postUpgradeTasks": {
         "commands": ["euvlokRenovatePostUpgrade.ts linux-rt-upscaler"],
-        "fileFilters": ["packages/linux-rt-upscaler.nix"],
+        "fileFilters": ["packages/linux/rt/upscaler.nix"],
         "executionMode": "branch"
       }
     },
@@ -153,7 +153,7 @@
       "matchDepNames": ["nvidia-driver"],
       "postUpgradeTasks": {
         "commands": ["euvlokRenovatePostUpgrade.ts nvidia-driver"],
-        "fileFilters": ["packages/nvidia-driver.nix"],
+        "fileFilters": ["packages/nvidia/driver.nix"],
         "executionMode": "branch"
       }
     },
@@ -162,7 +162,7 @@
       "matchDepNames": ["catppuccin-gtk"],
       "postUpgradeTasks": {
         "commands": ["euvlokRenovatePostUpgrade.ts catppuccin-gtk"],
-        "fileFilters": ["packages/catppuccin-gtk.nix"],
+        "fileFilters": ["packages/catppuccin/gtk.nix"],
         "executionMode": "branch"
       }
     },

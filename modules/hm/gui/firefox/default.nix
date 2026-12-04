@@ -7,8 +7,8 @@
 }:
 let
   cfg = config.euvlok.home.firefox;
-  unbrandedFirefox = pkgs.callPackage ../../../../lib/firefox-unbranded/firefox-unbranded.nix { };
-  addons = pkgs.callPackage ../../../../lib/firefox-addons.nix { };
+  unbrandedFirefox = pkgs.callPackage ../../../../lib/firefox/unbranded/unbranded.nix { };
+  addons = pkgs.callPackage ../../../../lib/firefox/addons.nix { };
   extensionType = lib.types.submodule {
     freeformType = (pkgs.formats.json { }).type;
     options.id = lib.options.mkOption {
@@ -211,8 +211,8 @@ in
 {
   imports = [
     euvlokInputs.tweezle.homeModules.default
-    (lib.modules.importApply ./zen-browser.nix { inherit euvlokInputs; })
-    (lib.modules.importApply ./extension-policies.nix { inherit euvlokInputs; })
+    (lib.modules.importApply ./zen/browser.nix { inherit euvlokInputs; })
+    (lib.modules.importApply ./extension/policies.nix { inherit euvlokInputs; })
     ./tweezle.nix
   ];
 

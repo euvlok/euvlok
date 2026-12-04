@@ -44,8 +44,8 @@ in
 
   imports = [
     (import ../../../slop.nix).homeManager.catppuccin
-    (lib.modules.importApply ./firefox.nix { inherit paletteSource; })
-    ./zen-browser.nix
+    (lib.modules.importApply ./firefox/firefox.nix { inherit paletteSource; })
+    ./zen/browser.nix
   ];
 
   # These integrations read theme files during evaluation. Substitute

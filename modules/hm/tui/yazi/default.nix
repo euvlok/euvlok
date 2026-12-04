@@ -33,7 +33,7 @@ in
           smart-enter
           smart-paste
           ;
-        system-clipboard = ./system-clipboard.yazi;
+        system-clipboard = ./system/clipboard;
       }
       // lib.attrsets.optionalAttrs config.programs.git.enable {
         inherit (pkgs.unstable.yaziPlugins) git;

@@ -146,7 +146,7 @@ let
                 pytestCheckHook = pythonPrev.pytestCheckHook.override {
                   pytest = pythonPrev.pytest.overridePythonAttrs (old: {
                     # Close pytest's cleanup iterator if traversal ends early
-                    patches = (old.patches or [ ]) ++ [ ./patches/pytest-scandir/pytest-scandir.patch ];
+                    patches = (old.patches or [ ]) ++ [ ./patches/pytest/scandir.patch ];
                   });
                 };
               }

@@ -24,13 +24,13 @@
     ./kmscon.nix
     ./locale.nix
     ./networking.nix
-    ./nix-ld/nix-ld.nix
-    ./nix.nix
+    ./nix/ld.nix
+    ./nix/nix.nix
     (lib.modules.importApply ./nvidia.nix { inherit euvlokInputs; })
     ./plasma.nix
     ./security.nix
     ./services.nix
-    ./sessionVariables.nix
+    ./session/variables.nix
     (lib.modules.importApply ./sops.nix { inherit euvlokInputs; })
     ./steam.nix
     ./zram.nix

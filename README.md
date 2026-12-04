@@ -82,7 +82,7 @@ nix build .#nixosBuilds.blind-faith
 ```
 
 For Nanachi, use `nix build .#nixosBuilds.nanachi`. Its
-[hardware configuration](hosts/linux/bigshaq9999/nanachi/hardware-configuration.nix)
+[hardware configuration][nanachi hardware]
 retains the original LUKS, filesystem, and swap UUIDs. Verify these against the
 laptop before activation. Keep the system and Home Manager state versions at
 `25.05` when upgrading the existing installation.
@@ -98,13 +98,15 @@ nix build .#darwinConfigurations.faputa.system
 
 </details>
 
+[nanachi hardware]: hosts/linux/bigshaq9999/nanachi/hardware/configuration.nix
+
 ## Finding things
 
 | Path                               | What's there                                       |
 | ---------------------------------- | -------------------------------------------------- |
 | [`hosts/`](hosts/)                 | Machine configs and personal profiles              |
 | [`modules/`](modules/)             | Shared NixOS, nix-darwin, and Home Manager modules |
-| [`flake-modules/`](flake-modules/) | Flake outputs and host definitions                 |
+| [`flake/modules/`](flake/modules/) | Flake outputs and host definitions                 |
 | [`packages/`](packages/)           | Local packages and the NVIDIA driver pin           |
 | [`lib/`](lib/)                     | Helpers and overlays                               |
 | [`secrets/`](secrets/)             | SOPS-encrypted secrets                             |
