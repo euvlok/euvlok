@@ -1,9 +1,15 @@
 { isDarwin }:
-_:
+{ lib, ... }:
 let
   settings = {
-    # Determinate owns its performance defaults (including eval-cores and
-    # lazy-trees). Keep only deliberate overrides in nix.custom.conf.
+    # Bound evaluator threads and concurrent cache unpacking separately
+    eval-cores = lib.modules.mkDefault 1;
+    max-substitution-jobs = lib.modules.mkDefault 2;
+
+    # Reclaim only unrooted store paths when free space runs low
+    min-free = lib.modules.mkDefault (8 * 1024 * 1024 * 1024);
+    max-free = lib.modules.mkDefault (12 * 1024 * 1024 * 1024);
+
     warn-dirty = false;
 
     # Preserve Determinate Nix's managed caches. nix.custom.conf is included
