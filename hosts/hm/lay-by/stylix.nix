@@ -9,7 +9,10 @@
     autoEnable = true;
     targets.hyprlock.enable = false;
     targets.spicetify.enable = true;
-    targets.zen-browser.enable = false;
+    targets.zen-browser = {
+      enable = true;
+      profileNames = [ "default" ];
+    };
     targets.rofi.enable = false;
     # The pinned Stylix still configures Wayprompt, which Home Manager removed
     targets.wayprompt.enable = false;
