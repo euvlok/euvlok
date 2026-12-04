@@ -1,0 +1,4 @@
+[[extensions]]
+id = "ai-warning-for-steam"
+name = "AI warning for Steam"
+source = "amo"

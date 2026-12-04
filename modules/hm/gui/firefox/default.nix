@@ -1,6 +1,7 @@
 { euvlokInputs }:
 {
   config,
+  euvlokData,
   lib,
   pkgs,
   ...
@@ -22,167 +23,20 @@ let
     "librewolf"
     "zen-browser"
   ];
+  searchCatalog = lib.trivial.importTOML (euvlokData + "/firefox/shared/search.toml");
+  nixIcon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+  searchIcons = {
+    "Home Manager".icon = nixIcon;
+    "Nix Options".icon = nixIcon;
+    "Nix Packages".icon = nixIcon;
+  };
   default = {
     search = {
       force = true;
       default = config.euvlok.home.firefox.defaultSearchEngine;
       privateDefault = config.euvlok.home.firefox.defaultSearchEngine;
-      order = [
-        "google"
-        "kagi"
-        "Nix Packages"
-        "GitHub"
-        "youtube"
-      ];
-      engines = {
-        "ddg" = {
-          urls = [
-            {
-              template = "https://duckduckgo.com/";
-              params = [
-                {
-                  name = "q";
-                  value = "{searchTerms}";
-                }
-              ];
-            }
-          ];
-          iconMapObj."16" = "https://duckduckgo.com/favicon.ico";
-          definedAliases = [ "@ddg" ];
-        };
-        "GitHub" = {
-          urls = [
-            {
-              template = "https://github.com/search";
-              params = [
-                {
-                  name = "q";
-                  value = "{searchTerms}";
-                }
-              ];
-            }
-          ];
-          iconMapObj."16" = "https://github.com/favicon.ico";
-          definedAliases = [ "@gh" ];
-        };
-        "google".metaData.alias = "@g"; # builtin engines only support specifying one additional alias
-        "kagi" = {
-          urls = [
-            {
-              template = "https://kagi.com/search";
-              params = [
-                {
-                  name = "q";
-                  value = "{searchTerms}";
-                }
-              ];
-            }
-            {
-              template = "https://kagi.com/api/autosuggest";
-              params = [
-                {
-                  name = "q";
-                  value = "{searchTerms}";
-                }
-              ];
-              type = "application/x-suggestions+json";
-            }
-          ];
-          iconMapObj."16" = "https://kagi.com/favicon.ico";
-          definedAliases = [ "@kagi" ];
-        };
-        "NixOS Wiki" = {
-          urls = [
-            {
-              template = "https://nixos.wiki/index.php";
-              params = [
-                {
-                  name = "search";
-                  value = "{searchTerms}";
-                }
-              ];
-            }
-          ];
-          iconMapObj."16" = "https://wiki.nixos.org/favicon.ico";
-          definedAliases = [ "@nw" ];
-        };
-        "Nix Packages" = {
-          urls = [
-            {
-              template = "https://search.nixos.org/packages";
-              params = [
-                {
-                  name = "channel";
-                  value = "unstable";
-                }
-                {
-                  name = "query";
-                  value = "{searchTerms}";
-                }
-              ];
-            }
-          ];
-          icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-          definedAliases = [ "@np" ];
-        };
-        "Nix Options" = {
-          urls = [
-            {
-              template = "https://search.nixos.org/options";
-              params = [
-                {
-                  name = "type";
-                  value = "options";
-                }
-                {
-                  name = "query";
-                  value = "{searchTerms}";
-                }
-                {
-                  name = "channel";
-                  value = "unstable";
-                }
-              ];
-            }
-          ];
-          icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-          definedAliases = [ "@nq" ];
-        };
-        "Home Manager" = {
-          urls = [
-            {
-              template = "https://home-manager-options.extranix.com";
-              params = [
-                {
-                  name = "query";
-                  value = "{searchTerms}";
-                }
-                {
-                  name = "release";
-                  value = "master";
-                }
-              ];
-            }
-          ];
-          icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-          definedAliases = [ "@hm" ];
-        };
-        "youtube" = {
-          urls = [
-            {
-              template = "https://www.youtube.com/results";
-              params = [
-                {
-                  name = "search_query";
-                  value = "{searchTerms}";
-                }
-              ];
-            }
-          ];
-          iconMapObj."16" = "https://youtube.com/favicon.ico";
-          definedAliases = [ "@yt" ];
-        };
-      };
+      inherit (searchCatalog) order;
+      engines = lib.attrsets.recursiveUpdate searchCatalog.engines searchIcons;
     };
     isDefault = true;
     settings = {
@@ -271,6 +125,7 @@ in
     lib.attrsets.mapAttrsToList (_: addons.toTweezleExtension)
       (
         import ./extensions.nix {
+          inherit euvlokData lib;
           inherit (addons) buildFirefoxXpiAddon;
         }
       );

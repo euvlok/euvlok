@@ -104,9 +104,19 @@ let
       inherit applyEuvlokInputs;
       euvlokInputs = inputs;
     };
-    homeManager = import ./home/manager.nix {
-      inherit applyEuvlokInputs applyEuvlokInputsWith;
-    };
+    homeManager =
+      lib.attrsets.mapAttrs
+        (_: module: {
+          imports = [
+            ../../../modules/data.nix
+            module
+          ];
+        })
+        (
+          import ./home/manager.nix {
+            inherit applyEuvlokInputs applyEuvlokInputsWith;
+          }
+        );
   };
 in
 {
