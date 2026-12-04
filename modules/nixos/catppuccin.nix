@@ -1,41 +1,10 @@
 { euvlokInputs }:
 { lib, ... }:
 let
-  sourceLocks = lib.trivial.importJSON (euvlokInputs.catppuccin + /pkgs/sources.json);
-  /**
-    Fetch a Catppuccin repository at the revision pinned by the Catppuccin input
-
-    # Inputs
-
-    `repo`
-    : Repository name present in Catppuccin's source lock
-
-    # Type
-    ```
-    fetchCatppuccinSource :: String -> AttrSet
-    ```
-
-    # Examples
-    :::{.example}
-    ## `fetchCatppuccinSource` usage example
-    ```nix
-    (fetchCatppuccinSource "limine").rev
-    => sourceLocks.limine.rev
-    ```
-    :::
-  */
-  fetchCatppuccinSource =
-    repo:
-    let
-      lock = sourceLocks.${repo};
-    in
-    fetchTree {
-      type = "github";
-      owner = "catppuccin";
-      inherit repo;
-      inherit (lock) rev;
-      narHash = lock.hash;
-    };
+  fetchCatppuccinSource = import ../../lib/catppuccin/sources.nix {
+    inherit lib;
+    inherit (euvlokInputs) catppuccin;
+  };
   limineSource = fetchCatppuccinSource "limine";
 in
 {
