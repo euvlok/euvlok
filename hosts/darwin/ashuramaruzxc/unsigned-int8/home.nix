@@ -11,7 +11,7 @@ let
   commonImports = [
     { home.stateVersion = "26.11"; }
     aiModule
-    (import ../../../../slop.nix).homeManager.hosts.unsignedInt8
+    ../../../../slop/hosts/ashuramaruzxc/unsigned-int8.nix
     ../../../hm/ashuramaruzxc/aliases.nix
     ../../../hm/ashuramaruzxc/git.nix
     ../../../hm/ashuramaruzxc/mitos.nix
@@ -29,13 +29,6 @@ let
 
   hmModuleConfig = [
     {
-      programs.ai = {
-        omp.enable = true;
-        farstep = {
-          enable = true;
-          desktop.enable = true;
-        };
-      };
       programs.ssh.settings = {
         "Match host tenjin.com localnetwork 192.168.50.0/24" = {
           ProxyCommand = "/usr/bin/nc -4 -b en0 -G 10 %h %p";
@@ -106,7 +99,7 @@ let
   ];
 
   sopsConfig = [
-    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml; }
+    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml; }
   ];
 
   macosPackages = lib.attrsets.attrValues {

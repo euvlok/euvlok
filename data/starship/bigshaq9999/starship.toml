@@ -1,0 +1,74 @@
+add_newline = true
+command_timeout = 10000
+format = "$shell$os$directory$git_branch$git_state$git_status$status$nix_shell$battery$line_break$sudo$character$command_timeout$git_commit"
+right_format = "$cmd_duration$time"
+
+[battery]
+charging_symbol = "\U000f0084 "
+empty_symbol = "\uf244 "
+full_symbol = "\uf240 "
+
+[character]
+error_symbol = "[✗](bold red)"
+success_symbol = "[➜](bold green)"
+vimcmd_symbol = "[V](bold red)"
+
+[directory]
+fish_style_pwd_dir_length = 1
+format = "in [$path]($style) "
+truncate_to_repo = false
+truncation_symbol = "../"
+
+[git_branch]
+symbol = "\U000f02a2 "
+
+[git_status]
+ahead = "\uf062 ${count} "
+behind = "\uf063 ${count} "
+conflicted = "\U000f0787 ${count} "
+deleted = "\uf467 ${count} "
+diverged = "\uf062 ${ahead_count}\uf063${behind_count} "
+format = "[\\[ [$all_status$ahead_behind]($style)\\]](bold red) "
+modified = "\uee74 ${count} "
+renamed = "\uf101 ${count} "
+staged = "\U000f0e1e ${count} "
+stashed = "\uf487 ${count} "
+untracked = "\uf128 ${count} "
+
+[nix_shell]
+disabled = false
+format = "inside \\(\uf2dc $state\\) "
+impure_msg = "[impure shell](bold red)"
+pure_msg = "[pure shell](bold green)"
+style = "bold blue"
+unknown_msg = "[unknown shell](bold yellow)"
+
+[os]
+disabled = false
+style = "bold blue"
+
+[os.symbols]
+Linux = "\uebc6 "
+Macos = "\U000f0035 "
+NixOS = "\U000f1105 "
+
+[shell]
+bash_indicator = "\\$"
+disabled = false
+fish_indicator = "λ"
+format = "\\[[$indicator]($style)\\] "
+nu_indicator = ">"
+powershell_indicator = ">_"
+style = "cyan bold"
+zsh_indicator = "%"
+
+[sudo]
+disabled = false
+style = "bold red"
+symbol = "\uf292 "
+
+[time]
+disabled = false
+format = "at [$time]($style) "
+style = "bold blue"
+time_format = "%X"

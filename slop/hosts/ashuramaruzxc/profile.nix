@@ -1,0 +1,6 @@
+{
+  imports = [
+    ../../mcp
+    ../../skills
+  ];
+}

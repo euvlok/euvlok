@@ -1,0 +1,40 @@
+rustVersion = "263.7307.313"
+nativeDebugVersion = "263.7307.200"
+
+[emmyLua]
+version = "0.25.1.124-IDEA262"
+release = "25076/1224852"
+hash = "sha256-bZzmmpdeNKQP+TpovkT70RA2e16bK51xVvWK4s+mx88="
+
+[platforms.aarch64-darwin]
+suffix = "mac-arm64"
+
+[platforms.aarch64-darwin.rust]
+release = "22407/1222265"
+hash = "sha256-6ujJLoGh7077adBa4GbjS3SLH0FKaqPU8JF8yDRYhWo="
+
+[platforms.aarch64-darwin.nativeDebug]
+release = "12775/1212250"
+hash = "sha256-sfC9wb3BQpokOOMeyCFo2h4K4vdhNSdVIZ75zZxyqpM="
+
+[platforms.aarch64-linux]
+suffix = "linux-arm64"
+
+[platforms.aarch64-linux.rust]
+release = "22407/1222263"
+hash = "sha256-9ZwhOVVnbB5ibuRWkrOQbr5EpFvPtRml6dnujR4qP5w="
+
+[platforms.aarch64-linux.nativeDebug]
+release = "12775/1212264"
+hash = "sha256-YI+bQwj0ionKFhg7lU4Y7XoG+mjfunf43MZGWn393GU="
+
+[platforms.x86_64-linux]
+suffix = "linux-x86_64"
+
+[platforms.x86_64-linux.rust]
+release = "22407/1222259"
+hash = "sha256-tlD8ahqX7AiKquqwGqCU5icGHnv6BoaQMjGtBapMG3c="
+
+[platforms.x86_64-linux.nativeDebug]
+release = "12775/1212283"
+hash = "sha256-XcvquJxBE4yKUWPTuUDC3Q+8u2IMWsRuYwcxhWHzsWc="

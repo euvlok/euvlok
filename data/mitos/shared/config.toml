@@ -1,0 +1,60 @@
+[editor]
+format.on-save = true
+files.auto-save.focus-lost = false
+idle-timeout = 50
+line-number = "relative"
+gutters.layout = ["diagnostics", "line-numbers", "spacer", "diff"]
+indent-guides.render = true
+rulers.columns = [72, 80]
+bufferline.show = "always"
+soft-wrap.enable = true
+mouse.enable = true
+
+[editor.cursor]
+highlight-line = true
+shape = { insert = "bar", normal = "block", select = "underline" }
+
+[editor.statusline]
+right = [
+  "diagnostics",
+  "selections",
+  "register",
+  "search-position",
+  "position",
+  "position-percentage",
+  "file-encoding",
+]
+mode.color = true
+
+[editor.whitespace.characters]
+nbsp = "⍽"
+newline = "⏎"
+space = "·"
+tab = "→"
+tabpad = "·"
+
+[editor.completion]
+replace = true
+trigger-length = 1
+
+[editor.lsp]
+messages.enable = true
+inlay-hints.enable = true
+
+[editor.file-picker]
+git-global = true
+git-ignore = true
+hidden = false
+
+[editor.search]
+smart-case = true
+wrap-around = true
+
+[terminal]
+true-color = true
+
+[keys.normal]
+space.space = "file_picker"
+esc = ["collapse_selection", "keep_primary_selection"]
+
+[keys.select]

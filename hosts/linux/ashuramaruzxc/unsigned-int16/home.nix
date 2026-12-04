@@ -52,7 +52,7 @@ in
     imports =
       baseImports
       ++ [
-        { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml; }
+        { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml; }
       ]
       ++ ashuramaruHmConfig
       ++ [

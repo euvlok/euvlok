@@ -1,0 +1,20 @@
+[
+  "nix",
+  "unicode",
+  "json5",
+  "xml",
+  "typos",
+  "cspell",
+  "biome",
+  "env",
+  "csv",
+  "toml",
+  "ini",
+  "beancount",
+  "make",
+  "neocmake",
+  "meson",
+  "stylelint",
+  "http",
+  "markdownlint"
+]

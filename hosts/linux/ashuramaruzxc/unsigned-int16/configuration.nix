@@ -9,8 +9,8 @@
     ../shared/system/fonts.nix
     ../shared/system/hyperv.nix
     ../shared/system/lxc.nix
-    ../shared/system/desktop.nix
-    ../shared/system/pam-security.nix
+    ../shared/system/desktop/desktop.nix
+    ../shared/system/pam.nix
     ../shared/system/workstation.nix
     ../shared/system/settings.nix
     ./hardware-configuration.nix

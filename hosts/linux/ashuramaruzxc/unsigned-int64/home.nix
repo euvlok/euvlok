@@ -61,7 +61,7 @@ let
 
   globalImports = [
     ../shared/home/aliases.nix
-    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_unsigned-int64.yaml; }
+    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/unsigned-int64.yaml; }
   ];
 in
 {

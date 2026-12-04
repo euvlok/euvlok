@@ -63,7 +63,7 @@ jobs:
       - name: Verify immutable action pins
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/verify-action-pins.sh
+        run: bash .github/scripts/check/actions.sh
 
   renovate:
     name: Renovate configuration
@@ -169,7 +169,7 @@ jobs:
           ref: ${{ inputs['head-sha'] || github.sha }}
 
       - name: Install Nix
-        uses: ./.github/actions/setup-nix # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
           cachix-auth-token: >-
@@ -180,10 +180,10 @@ jobs:
       - name: Check the generated contributor manifest
         env:
           CHECK_SYSTEM: ${{ matrix.system }}
-        run: nix build "./flake-modules/users#checks.${CHECK_SYSTEM}.check-flake-file" --no-link
+        run: nix build "./flake/modules/users#checks.${CHECK_SYSTEM}.check-flake-file" --no-link
 
       - name: Check shared flake outputs
-        run: bash .github/scripts/check-flake.sh shared
+        run: bash .github/scripts/check/flake.sh shared
 
   host-inventory:
     name: Host inventory
@@ -204,7 +204,7 @@ jobs:
           ref: ${{ inputs['head-sha'] || github.sha }}
 
       - name: Install Nix
-        uses: ./.github/actions/setup-nix # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
 
@@ -231,14 +231,14 @@ jobs:
           ref: ${{ inputs['head-sha'] || github.sha }}
 
       - name: Install Nix
-        uses: ./.github/actions/setup-nix # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
 
       - name: Evaluate host system derivation
         env:
           CHECK_HOST: ${{ matrix.name }}
-        run: bash .github/scripts/check-flake.sh host "${CHECK_HOST}"
+        run: bash .github/scripts/check/flake.sh host "${CHECK_HOST}"
 
   development:
     name: Development (${{ matrix.system }})
@@ -267,7 +267,7 @@ jobs:
           ref: ${{ inputs['head-sha'] || github.sha }}
 
       - name: Install Nix
-        uses: ./.github/actions/setup-nix # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
           cachix-auth-token: >-

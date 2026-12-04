@@ -9,7 +9,7 @@ _: {
     ecolinkerModule
     ./configuration.nix
     homeModule
-    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_unsigned-int64.yaml; }
+    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/unsigned-int64.yaml; }
     {
       catppuccin = {
         enable = true;

@@ -13,7 +13,7 @@
     homeModule
     ./system.nix
     homebrewModule
-    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml; }
+    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml; }
     {
       nix-homebrew = {
         enable = true;

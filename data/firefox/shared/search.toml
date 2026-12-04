@@ -1,0 +1,66 @@
+order = ["google", "kagi", "Nix Packages", "GitHub", "youtube"]
+
+[engines.ddg]
+urls = [
+  { template = "https://duckduckgo.com/", params = [{ name = "q", value = "{searchTerms}" }] },
+]
+iconMapObj."16" = "https://duckduckgo.com/favicon.ico"
+definedAliases = ["@ddg"]
+
+[engines.GitHub]
+urls = [
+  { template = "https://github.com/search", params = [{ name = "q", value = "{searchTerms}" }] },
+]
+iconMapObj."16" = "https://github.com/favicon.ico"
+definedAliases = ["@gh"]
+
+[engines.google]
+# Built-in engines support only one additional alias
+metaData.alias = "@g"
+
+[engines.kagi]
+urls = [
+  { template = "https://kagi.com/search", params = [{ name = "q", value = "{searchTerms}" }] },
+  { template = "https://kagi.com/api/autosuggest", params = [{ name = "q", value = "{searchTerms}" }], type = "application/x-suggestions+json" },
+]
+iconMapObj."16" = "https://kagi.com/favicon.ico"
+definedAliases = ["@kagi"]
+
+[engines."NixOS Wiki"]
+urls = [
+  { template = "https://nixos.wiki/index.php", params = [{ name = "search", value = "{searchTerms}" }] },
+]
+iconMapObj."16" = "https://wiki.nixos.org/favicon.ico"
+definedAliases = ["@nw"]
+
+[engines."Nix Packages"]
+definedAliases = ["@np"]
+
+[[engines."Nix Packages".urls]]
+template = "https://search.nixos.org/packages"
+params = [{ name = "channel", value = "unstable" }, { name = "query", value = "{searchTerms}" }]
+
+[engines."Nix Options"]
+definedAliases = ["@nq"]
+
+[[engines."Nix Options".urls]]
+template = "https://search.nixos.org/options"
+params = [
+  { name = "type", value = "options" },
+  { name = "query", value = "{searchTerms}" },
+  { name = "channel", value = "unstable" },
+]
+
+[engines."Home Manager"]
+definedAliases = ["@hm"]
+
+[[engines."Home Manager".urls]]
+template = "https://home-manager-options.extranix.com"
+params = [{ name = "query", value = "{searchTerms}" }, { name = "release", value = "master" }]
+
+[engines.youtube]
+urls = [
+  { template = "https://www.youtube.com/results", params = [{ name = "search_query", value = "{searchTerms}" }] },
+]
+iconMapObj."16" = "https://youtube.com/favicon.ico"
+definedAliases = ["@yt"]

@@ -77,7 +77,7 @@ let
 
     # Shared and contributor inputs have independent lockfiles
     update = ''nix flake update --flake "$(readlink -f /etc/nixos)"'';
-    update-users = ''nix flake update --flake "$(readlink -f /etc/nixos)/flake-modules/users"'';
+    update-users = ''nix flake update --flake "$(readlink -f /etc/nixos)/flake/modules/users"'';
   };
 in
 {

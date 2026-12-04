@@ -125,17 +125,8 @@ let
         else
           prev.foundry;
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (_pythonFinal: pythonPrev: import ./slop/mcp/python.nix { inherit lib pythonPrev; })
         (_pythonFinal: pythonPrev: {
-          fastmcp-slim =
-            if
-              pythonPrev.fastmcp-slim.version == "3.4.7" && lib.strings.versionAtLeast pythonPrev.mcp.version "2"
-            then
-              pythonPrev.fastmcp-slim.override {
-                # FastMCP 3.4.7 needs MCP SDK 1.x, not the newer default
-                mcp = pythonPrev.mcp_1;
-              }
-            else
-              pythonPrev.fastmcp-slim;
           black =
             if
               prev.stdenv.hostPlatform.isDarwin
@@ -146,7 +137,7 @@ let
                 pytestCheckHook = pythonPrev.pytestCheckHook.override {
                   pytest = pythonPrev.pytest.overridePythonAttrs (old: {
                     # Close pytest's cleanup iterator if traversal ends early
-                    patches = (old.patches or [ ]) ++ [ ./patches/pytest-scandir/pytest-scandir.patch ];
+                    patches = (old.patches or [ ]) ++ [ ./patches/pytest/scandir.patch ];
                   });
                 };
               }

@@ -46,7 +46,7 @@
   };
 
   # Prevent boot-time dconf activation from spawning gvfsd-fuse without
-  # XDG_RUNTIME_DIR, which crashes and leaves a stale /home/hushh/.gvfs mount.
+  # XDG_RUNTIME_DIR, which crashes and leaves a stale /home/hushh/.gvfs mount
   systemd.services.home-manager-hushh.environment.GIO_USE_VFS = "local";
 
   services = {

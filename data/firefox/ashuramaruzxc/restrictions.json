@@ -1,0 +1,21 @@
+[
+  "accounts-static.cdn.mozilla.net",
+  "accounts.firefox.com",
+  "addons.cdn.mozilla.net",
+  "addons.mozilla.org",
+  "api.accounts.firefox.com",
+  "beta.foldingathome.org",
+  "cloud.tenjin-dk.com",
+  "content.cdn.mozilla.net",
+  "discovery.addons.mozilla.org",
+  "install.mozilla.org",
+  "media.tenjin-dk.com",
+  "media.tenjin.com",
+  "metrics.tenjin.com",
+  "oauth.accounts.firefox.com",
+  "private.tenjin.com",
+  "profile.accounts.firefox.com",
+  "public.tenjin.com",
+  "support.mozilla.org",
+  "sync.services.mozilla.com"
+]

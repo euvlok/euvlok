@@ -1,0 +1,45 @@
+order = [
+  "kagi",
+  "google",
+  "ddg",
+  "NixOS Wiki",
+  "Nix Options",
+  "Nix Packages",
+  "Home Manager",
+  "GitHub",
+  "SteamDB",
+  "ProtonDB",
+  "youtube",
+  "YoutubeMusic",
+]
+
+[engines.bing]
+metaData.hidden = true
+
+[engines.you]
+metaData.hidden = true
+
+[engines."you.com"]
+metaData.hidden = true
+
+[engines.SteamDB]
+iconMapObj."16" = "https://steamdb.info/favicon.ico"
+definedAliases = ["@steamdb"]
+
+[[engines.SteamDB.urls]]
+template = "https://steamdb.info/search"
+params = [{ name = "a", value = "app" }, { name = "q", value = "{searchTerms}" }]
+
+[engines.ProtonDB]
+urls = [
+  { template = "https://www.protondb.com/search", params = [{ name = "q", value = "{searchTerms}" }] },
+]
+iconMapObj."16" = "https://www.protondb.com/sites/protondb/images/favicon.ico"
+definedAliases = ["@protondb"]
+
+[engines.YoutubeMusic]
+urls = [
+  { template = "https://music.youtube.com/search", params = [{ name = "q", value = "{searchTerms}" }] },
+]
+iconMapObj."16" = "https://music.youtube.com/favicon.ico"
+definedAliases = ["@ytm"]
