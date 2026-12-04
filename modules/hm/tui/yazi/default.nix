@@ -6,6 +6,7 @@
 }:
 let
   inherit (pkgs.stdenvNoCC.hostPlatform) isLinux;
+  inherit (pkgs.unstable) yaziPlugins;
 in
 {
   imports = [ ./settings.nix ];
@@ -24,36 +25,26 @@ in
       package = pkgs.unstable.yazi;
       shellWrapperName = "yy";
       plugins = {
-        inherit (pkgs.unstable.yaziPlugins)
-          diff
-          full-border
-          smart-enter
-          smart-paste
-          ;
+        inherit (yaziPlugins) diff smart-enter smart-paste;
+        full-border = {
+          package = yaziPlugins.full-border;
+          setup = true;
+        };
         system-clipboard = ./system/clipboard;
       }
       // lib.attrsets.optionalAttrs config.programs.git.enable {
-        inherit (pkgs.unstable.yaziPlugins) git;
+        git = {
+          package = yaziPlugins.git;
+          setup = true;
+          settings.order = 1500;
+        };
       }
       // lib.attrsets.optionalAttrs config.programs.starship.enable {
-        inherit (pkgs.unstable.yaziPlugins) starship;
+        starship = {
+          package = yaziPlugins.starship;
+          setup = true;
+        };
       };
-      initLua = ''
-        local function setup_plugin(name, opts)
-          local ok, plugin = pcall(require, name)
-          if ok and type(plugin.setup) == "function" then
-            if opts == nil then
-              plugin:setup()
-            else
-              plugin:setup(opts)
-            end
-          end
-        end
-
-        setup_plugin("full-border")
-        ${lib.strings.optionalString config.programs.git.enable ''setup_plugin("git", { order = 1500 })''}
-        ${lib.strings.optionalString config.programs.starship.enable ''setup_plugin("starship")''}
-      '';
     };
   };
 }
