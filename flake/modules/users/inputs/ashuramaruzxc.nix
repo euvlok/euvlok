@@ -1,11 +1,5 @@
 {
   flake-file.inputs = {
-    ai = {
-      # Keep AI's Nixpkgs pin for Farstep's Rust 1.99 toolchain
-      inputs.flake-parts.follows = "users-flake-parts";
-      inputs.nix-darwin.follows = "";
-      url = "github:4evy/ai";
-    };
     anime-cursors-source = {
       flake = false;
       url = "github:4evy/anime-cursors";
@@ -14,10 +8,6 @@
       flake = false;
       # anime-cursors requires the upstream 0.1.4 release, not the 0.1.3 fork
       url = "github:meanvoid/cursorgen/v0.1.4";
-    };
-    codex-desktop-linux = {
-      inputs.nixpkgs.follows = "users-nixpkgs";
-      url = "github:ilysenko/codex-desktop-linux";
     };
     disko-rpi = {
       inputs.nixpkgs.follows = "users-nixpkgs";

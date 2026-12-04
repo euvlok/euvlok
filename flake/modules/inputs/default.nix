@@ -4,6 +4,7 @@
     inputs.flake-file.flakeModules.default
     ./core.nix
     ./desktop.nix
+    ../../../slop/apple/input.nix
   ];
 
   flake-file = {

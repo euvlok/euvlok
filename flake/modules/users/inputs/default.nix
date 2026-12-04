@@ -5,6 +5,9 @@
     ./core.nix
     ./ashuramaruzxc.nix
     ./lay/by.nix
+    ../../../../slop/artcraft/input.nix
+    ../../../../slop/codex/input.nix
+    ../../../../slop/omp/input.nix
   ];
 
   systems = [

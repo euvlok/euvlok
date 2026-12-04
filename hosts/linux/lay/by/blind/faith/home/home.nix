@@ -10,9 +10,6 @@
   lib,
   ...
 }:
-let
-  slopHomeManager = (import ../../../../../../../slop.nix).homeManager;
-in
 {
   imports = [ homeManagerModule ];
 
@@ -43,10 +40,6 @@ in
           fps_limit = 200;
           no_display = true;
         };
-        programs.antigravity = {
-          enable = true;
-          package = pkgs.antigravity-ide-fhs;
-        };
         fonts.fontconfig.enable = true;
         home.pointerCursor.enable = true;
         xsession.numlock.enable = true;
@@ -54,8 +47,7 @@ in
     ]
     ++ [
       ./packages.nix
-      slopHomeManager.antigravity-cli
-      slopHomeManager.codex
+      ../../../../../../../slop/hosts/blind/faith.nix
       {
         home.shell.enableShellIntegration = true;
         programs.fastfetch.enable = true;

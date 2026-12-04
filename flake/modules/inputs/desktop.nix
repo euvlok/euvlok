@@ -21,8 +21,6 @@
     nixcord.url = "github:4evy/nixcord";
     nvidia-patch.flake = false;
     nvidia-patch.url = "github:icewind1991/nvidia-patch-nixos";
-    pared.inputs.nixpkgs.follows = "nixpkgs";
-    pared.url = "github:4evy/pared";
     raycast.inputs.nixpkgs.follows = "nixpkgs";
     raycast.url = "github:4evy/raycast";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";

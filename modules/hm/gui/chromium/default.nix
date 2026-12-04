@@ -179,23 +179,12 @@ in
     };
   };
 
-  imports = [ euvlokInputs.tweezle.homeModules.default ];
+  imports = [
+    euvlokInputs.tweezle.homeModules.default
+    ../../../../slop/codex/chromium.nix
+  ];
 
   config = lib.modules.mkIf cfg.enable {
-    euvlok.home.chromium.extraExtensions.chrome_store =
-      lib.modules.mkIf
-        (
-          (config.euvlok.home.codex.enable or false)
-          && (config.euvlok.home.codex.desktop.enable or false)
-          && (config.euvlok.home.codex.desktop.helium.enable or false)
-          && (config.programs.codex.settings.plugins."chrome@euvlok-chatgpt-bundled".enabled or false)
-        )
-        [
-          {
-            id = "hehggadaopoacecdllhhajmbjkdcmajg";
-            name = "ChatGPT";
-          }
-        ];
     assertions = [
       {
         assertion = isLinux || isDarwin;

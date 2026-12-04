@@ -14,7 +14,7 @@ let
   };
   sharedSkills = {
     ast-grep = "${astGrepSkillSource}/ast-grep/skills/ast-grep";
-    forgejo = ./skills/forgejo;
+    forgejo = ./forgejo;
   };
   ansibleSkillsSource = pkgs.fetchFromGitHub {
     owner = "leogallego";
@@ -42,8 +42,6 @@ let
   );
 in
 {
-  imports = [ ./mcp.nix ];
-
   config = lib.modules.mkMerge [
     (lib.modules.mkIf config.programs.codex.enable {
       home.packages = [ packages.glab ];

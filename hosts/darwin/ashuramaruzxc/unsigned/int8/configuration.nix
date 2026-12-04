@@ -8,6 +8,7 @@
 {
   imports = [
     ../../../../linux/ashuramaruzxc/shared/system/fonts.nix
+    ../../../../../slop/hosts/ashuramaruzxc/darwin.nix
   ];
   system.primaryUser = "ashuramaru";
 
@@ -90,7 +91,6 @@
     gnupg.agent.enable = true;
     gnupg.agent.enableSSHSupport = false;
     nix-index.enable = true;
-    pared.enable = lib.modules.mkForce false;
     # Environment
   };
 

@@ -27,7 +27,7 @@
     {
       imports = [
         { home.stateVersion = "26.11"; }
-        (import ../../../../slop.nix).homeManager.hosts.faputa
+        ../../../../slop/hosts/bigshaq9999/faputa.nix
         (lib.modules.importApply ../../../../modules/hm/gui/raycast.nix {
           avatarId = "97749920";
           fallbackName = "nanachi-gh";

@@ -1,0 +1,10 @@
+{
+  "agent": {
+    "dock": "right",
+    "model_parameters": [],
+    "sandbox_permissions": { "allow_unsandboxed": true },
+    "threads_sidebar": { "position": "right" }
+  },
+  "disable_ai": false,
+  "edit_predictions": { "provider": "zed" }
+}

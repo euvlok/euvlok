@@ -102,7 +102,6 @@ let
     };
     darwin = import ./darwin.nix {
       inherit applyEuvlokInputs;
-      euvlokInputs = inputs;
     };
     homeManager =
       lib.attrsets.mapAttrs

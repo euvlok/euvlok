@@ -12,7 +12,7 @@ in
 {
 
   imports = [
-    (import ../../../slop.nix).homeManager.catppuccin
+    ../../../slop/codex/theme.nix
     (lib.modules.importApply ./firefox/firefox.nix { inherit paletteSource; })
     ./zen/browser.nix
   ];

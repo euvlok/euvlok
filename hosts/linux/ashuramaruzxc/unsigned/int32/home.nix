@@ -29,19 +29,12 @@ let
   ashuramaruHmConfig = [
     personalModule
     aiModule
-    ((import ../../../../../slop.nix).homeManager.hosts.unsignedInt32 {
+    (lib.modules.importApply ../../../../../slop/hosts/ashuramaruzxc/int32.nix {
       inherit codexDesktopModule;
     })
     ../../../../hm/ashuramaruzxc/graphics.nix
     ../../../../hm/ashuramaruzxc/workstation.nix
     {
-      programs.ai = {
-        omp.enable = true;
-        farstep = {
-          enable = true;
-          desktop.enable = true;
-        };
-      };
       euvlok.home.nixcord.enable = true;
     }
   ];
@@ -80,8 +73,6 @@ in
       ++ [
         {
           sops.defaultSopsFile = ../../../../../secrets/ashuramaruzxc/shared.yaml;
-          sops.secrets.gitlab_simsoft = { };
-          sops.secrets.forjego_tenjin = { };
         }
       ]
       ++ ashuramaruHmConfig

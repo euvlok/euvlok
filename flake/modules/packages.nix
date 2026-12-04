@@ -38,7 +38,7 @@
         firefox-unbranded = final.callPackage ../../lib/firefox/unbranded/unbranded.nix { };
       }
       // lib.attrsets.optionalAttrs pkgs.stdenvNoCC.hostPlatform.isLinux {
-        chatgpt = final.callPackage (import ../../slop.nix).packages.chatgpt { };
+        chatgpt = final.callPackage ../../slop/chatgpt/package.nix { };
       };
 
       # Keep the established flake package name and omit unsupported platforms

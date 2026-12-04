@@ -18,7 +18,7 @@ in
     system = "x86_64-linux";
     runner = "ubuntu-26.04";
     modules = [
-      { nixpkgs.overlays = [ inputs.artcraft.overlays.default ]; }
+      (import ../../../../slop/artcraft { inherit inputs; })
       (lib.modules.importApply ../../../../hosts/linux/lay/by/blind/faith {
         sharedModule = config.flake.nixosModules.default;
         stylixModule = inputs.stylix.nixosModules.stylix;

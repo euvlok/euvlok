@@ -5,8 +5,8 @@ description: Forgejo and Codeberg repository operations through the configured F
 
 # Forgejo
 
-Prefer the configured `forgejo` MCP server for remote Forgejo operations. Confirm
-the target instance and available tools before making requests.
+Prefer the configured `forgejo` MCP server for remote Forgejo operations.
+Confirm the target instance and available tools before making requests.
 
 ## Before working
 
@@ -24,8 +24,8 @@ the target instance and available tools before making requests.
   working-tree operations.
 - Do not use `glab` or the GitLab MCP server for Forgejo operations.
 - If the Forgejo MCP server lacks an operation, consult the target instance's
-  `/api/swagger` or `/swagger.v1.json` before using its API. Do not assume GitHub
-  or GitLab API compatibility.
+  `/api/swagger` or `/swagger.v1.json` before using its API. Do not assume
+  GitHub or GitLab API compatibility.
 - Follow pagination when a complete listing is required.
 
 ## Authentication
@@ -41,8 +41,8 @@ the target instance and available tools before making requests.
 - Verify MCP initialization and tool discovery, then call an available read-only
   tool to retrieve the authenticated user or a known repository. Initialization
   alone does not prove API connectivity or token access.
-- If no Forgejo tools are exposed, inspect the configured launcher and its startup
-  error before investigating token permissions.
+- If no Forgejo tools are exposed, inspect the configured launcher and its
+  startup error before investigating token permissions.
 - Use startup errors to diagnose invalid URLs, DNS failures, and TLS failures
   before checking token permissions.
 - For a missing secret, provision it through SOPS and activate the relevant
@@ -51,8 +51,8 @@ the target instance and available tools before making requests.
 
 ### macOS DNS
 
-- Keep `GODEBUG=netdns=go` in the shared server configuration. The native resolver
-  can stall during the API connection check, before MCP initialization.
+- Keep `GODEBUG=netdns=go` in the shared server configuration. The native
+  resolver can stall during the API connection check, before MCP initialization.
 - For a startup timeout, confirm that the client passes this setting to the
   launcher. Increasing the timeout does not fix a failing DNS lookup.
 - Use `GODEBUG=netdns=2` to report which resolver Go selected without enabling
@@ -60,7 +60,7 @@ the target instance and available tools before making requests.
 
 ## Maintaining configuration
 
-- Edit the source in `hosts/hm/ashuramaruzxc/agent-tools/skills/forgejo`.
+- Edit the source in `slop/skills/forgejo`.
   Home Manager symlinks the installed skill to the Nix store.
 - After changing the launcher, shared server settings, or skill source, activate
   the relevant Home Manager configuration and reconnect the MCP client.
