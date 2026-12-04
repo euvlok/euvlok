@@ -1,5 +1,4 @@
 {
-  configurationModule,
   homeModule,
   sharedModule,
   stylixModule,
@@ -7,7 +6,7 @@
 _: {
   imports = [
     sharedModule
-    configurationModule
+    ./configuration.nix
     homeModule
     stylixModule
     ../shared/stylix.nix

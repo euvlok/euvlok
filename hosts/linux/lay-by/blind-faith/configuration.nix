@@ -1,6 +1,4 @@
-{ zenBrowserPackage }:
 {
-  lib,
   pkgs,
   ...
 }:
@@ -8,7 +6,7 @@
   imports = [
     ../shared/fonts.nix
     ./hardware-configuration.nix
-    (lib.modules.importApply ./packages.nix { inherit zenBrowserPackage; })
+    ./packages.nix
     ./programs.nix
     ./services.nix
   ];

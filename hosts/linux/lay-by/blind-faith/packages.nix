@@ -1,4 +1,3 @@
-{ zenBrowserPackage }:
 { lib, pkgs, ... }:
 {
   environment.localBinInPath = true;
@@ -73,6 +72,5 @@
           exts.reva
       )
     ]);
-    zen-browser = zenBrowserPackage;
   };
 }

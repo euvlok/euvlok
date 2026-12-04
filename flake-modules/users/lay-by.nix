@@ -4,14 +4,7 @@
   lib,
   ...
 }:
-let
-  zenBrowserPackage =
-    (import inputs.zen-browser {
-      pkgs = import inputs.nixpkgs { system = "x86_64-linux"; };
-    }).default;
-in
 {
-
   euvlok.hosts.blind-faith = {
     owner = "lay-by";
     class = "nixos";
@@ -22,13 +15,7 @@ in
       (lib.modules.importApply ../../hosts/linux/lay-by/blind-faith {
         sharedModule = config.flake.nixosModules.default;
         stylixModule = inputs.stylix.nixosModules.stylix;
-        configurationModule =
-          lib.modules.importApply ../../hosts/linux/lay-by/blind-faith/configuration.nix
-            {
-              inherit zenBrowserPackage;
-            };
         homeModule = lib.modules.importApply ../../hosts/linux/lay-by/blind-faith/home.nix {
-          inherit zenBrowserPackage;
           homeManagerModule = inputs.home-manager.nixosModules.home-manager;
           personalModule = ../../hosts/hm/lay-by;
           sharedModule = config.flake.homeModules.integrated;
