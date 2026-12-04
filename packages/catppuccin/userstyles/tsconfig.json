@@ -11,5 +11,5 @@
     "types": ["bun"],
     "verbatimModuleSyntax": true
   },
-  "include": ["build.ts", "usercss/meta.d.ts"]
+  "include": ["build.ts", "meta.d.ts"]
 }

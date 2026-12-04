@@ -1,7 +1,7 @@
 { euvlokInputs }:
 { lib, ... }:
 let
-  fetchCatppuccinSource = import ../../lib/catppuccin/sources.nix {
+  fetchCatppuccinSource = import ../../lib/catppuccin.nix {
     inherit lib;
     inherit (euvlokInputs) catppuccin;
   };

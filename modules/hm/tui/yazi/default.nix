@@ -30,7 +30,7 @@ in
           package = yaziPlugins.full-border;
           setup = true;
         };
-        system-clipboard = ./system/clipboard;
+        system-clipboard = ./clipboard;
       }
       // lib.attrsets.optionalAttrs config.programs.git.enable {
         git = {

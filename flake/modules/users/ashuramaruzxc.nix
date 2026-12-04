@@ -8,7 +8,7 @@ let
   personalModule = ../../../hosts/hm/ashuramaruzxc;
   sharedHomeModule = config.flake.homeModules.integrated;
   sharedNixosModule = config.flake.nixosModules.default;
-  tenjinCaModule = ../../../hosts/shared/tenjin/ca.nix;
+  tenjinCaModule = ../../../hosts/shared/tenjin.nix;
   catppuccinModule = lib.modules.importApply ../../../hosts/hm/ashuramaruzxc/catppuccin.nix {
     catppuccinGtkModule = config.flake.homeModules.catppuccin-gtk;
   };
@@ -105,7 +105,7 @@ let
     ## Apply the NixOS integration without extra inputs
 
     ```nix
-    mkHomeModule ../../../hosts/linux/ashuramaruzxc/unsigned/int16/home.nix
+    mkHomeModule ../../../hosts/linux/ashuramaruzxc/unsigned-int16/home.nix
       inputs.home-manager.nixosModules.home-manager { }
     => the unsigned-int16 Home Manager module with its outer arguments applied
     ```
@@ -138,10 +138,10 @@ in
       modules = [
         tenjinCaModule
         jetbrainsModule
-        (lib.modules.importApply ../../../hosts/linux/ashuramaruzxc/unsigned/int16 {
+        (lib.modules.importApply ../../../hosts/linux/ashuramaruzxc/unsigned-int16 {
           sharedModule = sharedNixosModule;
           homeModule =
-            mkHomeModule ../../../hosts/linux/ashuramaruzxc/unsigned/int16/home.nix
+            mkHomeModule ../../../hosts/linux/ashuramaruzxc/unsigned-int16/home.nix
               inputs.home-manager.nixosModules.home-manager
               { };
           diskoModule = inputs.disko-rpi.nixosModules.disko;
@@ -166,10 +166,10 @@ in
         tenjinCaModule
         jetbrainsModule
         aiToolsModule
-        (lib.modules.importApply ../../../hosts/linux/ashuramaruzxc/unsigned/int32 {
+        (lib.modules.importApply ../../../hosts/linux/ashuramaruzxc/unsigned-int32 {
           sharedModule = sharedNixosModule;
           homeModule =
-            mkHomeModule ../../../hosts/linux/ashuramaruzxc/unsigned/int32/home.nix
+            mkHomeModule ../../../hosts/linux/ashuramaruzxc/unsigned-int32/home.nix
               inputs.home-manager.nixosModules.home-manager
               {
                 aiModule = inputs.ai.homeManagerModules.default;
@@ -187,7 +187,7 @@ in
       runner = "ubuntu-26.04";
       modules = [
         tenjinCaModule
-        (lib.modules.importApply ../../../hosts/linux/ashuramaruzxc/unsigned/int64 {
+        (lib.modules.importApply ../../../hosts/linux/ashuramaruzxc/unsigned-int64 {
           sharedModule = sharedNixosModule;
           ecolinkerModule =
             { pkgs, ... }:
@@ -200,7 +200,7 @@ in
                     vendorHash = "sha256-XoBTM3VaFGHsEiS5SpkB+cO6lwBpjFrhn4lUAWGgysw=";
                   };
             };
-          homeModule = lib.modules.importApply ../../../hosts/linux/ashuramaruzxc/unsigned/int64/home.nix {
+          homeModule = lib.modules.importApply ../../../hosts/linux/ashuramaruzxc/unsigned-int64/home.nix {
             inherit
               catppuccinModule
               personalModule
@@ -224,13 +224,13 @@ in
         tenjinCaModule
         jetbrainsModule
         aiToolsModule
-        (lib.modules.importApply ../../../hosts/darwin/ashuramaruzxc/unsigned/int8 {
+        (lib.modules.importApply ../../../hosts/darwin/ashuramaruzxc/unsigned-int8 {
           containerPackage = inputs.nixpkgs.legacyPackages.aarch64-darwin.container;
           sharedModules = [
             config.flake.darwinModules.default
             config.flake.darwinModules.zsh
           ];
-          homeModule = lib.modules.importApply ../../../hosts/darwin/ashuramaruzxc/unsigned/int8/home.nix {
+          homeModule = lib.modules.importApply ../../../hosts/darwin/ashuramaruzxc/unsigned-int8/home.nix {
             inherit personalModule;
             aiModule = inputs.ai.homeManagerModules.default;
             homeManagerModule = inputs.home-manager.darwinModules.home-manager;

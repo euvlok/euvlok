@@ -1,7 +1,7 @@
 { euvlokInputs }:
 { lib, ... }:
 let
-  fetchCatppuccinSource = import ../../../lib/catppuccin/sources.nix {
+  fetchCatppuccinSource = import ../../../lib/catppuccin.nix {
     inherit lib;
     inherit (euvlokInputs) catppuccin;
   };
@@ -14,7 +14,7 @@ in
   imports = [
     ../../../slop/codex/theme.nix
     (lib.modules.importApply ./firefox/firefox.nix { inherit paletteSource; })
-    ./zen/browser.nix
+    ./zen.nix
   ];
 
   # These integrations read theme files during evaluation. Substitute

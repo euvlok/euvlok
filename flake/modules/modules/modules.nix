@@ -112,7 +112,7 @@ let
           ];
         })
         (
-          import ./home/manager.nix {
+          import ./home.nix {
             inherit applyEuvlokInputs applyEuvlokInputsWith;
           }
         );

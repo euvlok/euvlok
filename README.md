@@ -98,7 +98,7 @@ nix build .#darwinConfigurations.faputa.system
 
 </details>
 
-[nanachi hardware]: hosts/linux/bigshaq9999/nanachi/hardware/configuration.nix
+[nanachi hardware]: hosts/linux/bigshaq9999/nanachi/hardware-configuration.nix
 
 ## Finding things
 

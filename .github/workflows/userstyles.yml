@@ -13,7 +13,7 @@ on:
     branches: [master]
     paths:
       - .github/workflows/userstyles.yml
-      - .github/actions/nix/setup/**
+      - .github/actions/nix/**
       - packages/catppuccin/userstyles/**
       - package.json
       - bun.lock
@@ -23,7 +23,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/userstyles.yml
-      - .github/actions/nix/setup/**
+      - .github/actions/nix/**
       - packages/catppuccin/userstyles/**
       - package.json
       - bun.lock
@@ -63,7 +63,7 @@ jobs:
         run: bun run check
 
       - name: Install Nix
-        uses: ./.github/actions/nix/setup # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
 

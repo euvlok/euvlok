@@ -54,6 +54,12 @@ The [Open PR workflow](.github/workflows/open.yml) opens a PR as
 
 Create Markdown files or edit `README.md` only when explicitly asked.
 
+## File naming
+
+- Group related new files under a shared directory: `foo/{foo,bar,boom}`. Use
+  the directory to carry the shared name; never repeat it as a filename prefix.
+- Never use compound filenames for new files, such as `fooBar` or `foo-bar`.
+
 ## Formatting
 
 - Format commit prose and new or edited code comments with `rumdl fmt`. Enable

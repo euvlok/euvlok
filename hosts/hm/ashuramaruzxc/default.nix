@@ -2,7 +2,7 @@
   imports = [
     ../../../slop/hosts/ashuramaruzxc/profile.nix
     ./aliases.nix
-    ./chromium
+    ./chromium.nix
     ./dconf.nix
     ./firefox
     ./git.nix

@@ -30,7 +30,7 @@
     ./plasma.nix
     ./security.nix
     ./services.nix
-    ./session/variables.nix
+    ./session.nix
     (lib.modules.importApply ./sops.nix { inherit euvlokInputs; })
     ./steam.nix
     ./zram.nix

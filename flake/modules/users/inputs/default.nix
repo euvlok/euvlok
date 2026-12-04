@@ -4,7 +4,7 @@
     inputs.users-flake-file.flakeModules.default
     ./core.nix
     ./ashuramaruzxc.nix
-    ./lay/by.nix
+    ./lay-by.nix
     ../../../../slop/artcraft/input.nix
     ../../../../slop/codex/input.nix
     ../../../../slop/omp/input.nix

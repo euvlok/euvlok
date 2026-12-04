@@ -192,7 +192,7 @@ in
     idea = withPlugins pkgs.jetbrains.idea (
       catalog.idea
       // {
-        extraPluginPackages = pkgs.callPackage ./idea/plugins.nix { inherit euvlokData; };
+        extraPluginPackages = pkgs.callPackage ./plugins.nix { inherit euvlokData; };
       }
     );
   };

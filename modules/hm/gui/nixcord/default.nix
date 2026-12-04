@@ -49,8 +49,7 @@
       onePingPerDm.enable = true;
       readAllNotificationsButton.enable = true;
       textReplace.enable = true;
-      textReplace.regexRules =
-        (lib.trivial.importTOML (euvlokData + "/nixcord/text/replacements.toml")).rules;
+      textReplace.regexRules = (lib.trivial.importTOML (euvlokData + "/nixcord/replacements.toml")).rules;
       translate.enable = true;
       validReply.enable = true;
       validUser.enable = true;

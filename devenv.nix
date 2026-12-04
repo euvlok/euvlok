@@ -29,7 +29,7 @@
 
   git-hooks = {
     excludes = [ ".devenv" ];
-    hooks = import ./devenv/git/hooks.nix { inherit lib pkgs; };
+    hooks = import ./devenv/hooks.nix { inherit lib pkgs; };
   };
 
   # Run checks on the submitted files instead of formatting them first

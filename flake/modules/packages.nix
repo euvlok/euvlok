@@ -24,15 +24,15 @@
       overlayAttrs = {
         catppuccin-gtk-fausto = final.callPackage ../../packages/catppuccin/gtk.nix { };
         catppuccin-userstyles = final.callPackage ../../packages/catppuccin/userstyles { };
-        euro-office-desktopeditors = final.callPackage ../../packages/euro/office/desktopeditors.nix {
+        euro-office-desktopeditors = final.callPackage ../../packages/euro-office-desktopeditors.nix {
           upstream = pkgs.euro-office-desktopeditors;
         };
-        linux-rt-upscaler = final.callPackage ../../packages/linux/rt/upscaler.nix { };
-        lsfg-vk = final.callPackage ../../packages/lsfg/vk.nix {
+        linux-rt-upscaler = final.callPackage ../../packages/linux-rt-upscaler.nix { };
+        lsfg-vk = final.callPackage ../../packages/lsfg-vk.nix {
           basePackage = final.callPackage (providerInputs.nixpkgs + /pkgs/by-name/ls/lsfg-vk/package.nix) { };
         };
         mitos = final.callPackage ../../packages/mitos.nix { };
-        nvidia-driver = final.callPackage ../../packages/nvidia/driver.nix { };
+        nvidia-driver = final.callPackage ../../packages/nvidia-driver.nix { };
       }
       // lib.attrsets.optionalAttrs (firefoxPlatforms ? ${pkgs.stdenvNoCC.hostPlatform.system}) {
         firefox-unbranded = final.callPackage ../../lib/firefox/unbranded/unbranded.nix { };

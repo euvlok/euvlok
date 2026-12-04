@@ -40,7 +40,7 @@ in
     inputs.flake-parts.flakeModules.partitions
     inputs.flake-parts.flakeModules.touchup
     euvlokModule
-    ./schemas/schemas.nix
+    ./schemas.nix
   ];
 
   systems = supportedSystems;

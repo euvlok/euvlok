@@ -107,8 +107,8 @@
 {
   imports = [
     ./codex
-    ./claude
+    ./claude.nix
     ./antigravity
-    ./opencode
+    ./opencode.nix
   ];
 }

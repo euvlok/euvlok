@@ -49,7 +49,7 @@ in
 {
   imports = [
     raycastModule
-    ../../../slop/raycast
+    ../../../slop/raycast.nix
   ];
 
   programs.raycast = {

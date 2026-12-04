@@ -23,7 +23,7 @@ let
   };
 
   restrictedDomainsList = lib.trivial.importJSON (
-    euvlokData + "/firefox/ashuramaruzxc/restricted/domains.json"
+    euvlokData + "/firefox/ashuramaruzxc/restrictions.json"
   );
 
   inherit (pkgs.callPackage ../../../../lib/firefox/addons.nix { })

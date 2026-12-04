@@ -31,7 +31,7 @@
       "customType": "regex",
       "description": "Track package versions; refresh fixed-output hashes before committing",
       "managerFilePatterns": [
-        "/^packages\\/(linux\\/rt\\/upscaler|nvidia\\/driver)\\.nix$/"
+        "/^packages\\/(linux-rt-upscaler|nvidia-driver)\\.nix$/"
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[^ ]+) depName=(?<depName>[^ ]+) packageName=(?<packageName>[^\\s]+)\\s+version = \"(?<currentValue>[^\"]+)\";"
@@ -144,7 +144,7 @@
       "versioning": "pep440",
       "postUpgradeTasks": {
         "commands": ["euvlokRenovatePostUpgrade.ts linux-rt-upscaler"],
-        "fileFilters": ["packages/linux/rt/upscaler.nix"],
+        "fileFilters": ["packages/linux-rt-upscaler.nix"],
         "executionMode": "branch"
       }
     },
@@ -153,7 +153,7 @@
       "matchDepNames": ["nvidia-driver"],
       "postUpgradeTasks": {
         "commands": ["euvlokRenovatePostUpgrade.ts nvidia-driver"],
-        "fileFilters": ["packages/nvidia/driver.nix"],
+        "fileFilters": ["packages/nvidia-driver.nix"],
         "executionMode": "branch"
       }
     },

@@ -7,7 +7,7 @@
   ...
 }:
 let
-  webFileIcons = import ../web/file/icons.nix { inherit lib pkgs; };
+  webFileIcons = import ../icons.nix { inherit lib pkgs; };
   addons = pkgs.callPackage ../../../../lib/firefox/addons.nix { };
   firefoxColor = pkgs.fetchurl {
     url = "https://addons.mozilla.org/firefox/downloads/file/3643624/firefox_color-2.1.7.xpi";
