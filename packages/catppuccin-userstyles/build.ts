@@ -7,6 +7,7 @@ import usercssMeta, { type Metadata, type Variable } from "usercss-meta";
 
 const excludedIds = ["gmail", "shinigami-eyes"];
 const darkFlavors = ["frappe", "macchiato", "mocha"];
+const fixedFlavors = ["latte", ...darkFlavors];
 const headerPattern = /\/\*\s*==UserStyle==[\s\S]*?==\/UserStyle==\s*\*\//;
 const settings = {
   settings: {
@@ -100,13 +101,22 @@ if ((await readdir(output)).length) {
 type Selections = Readonly<Record<string, string>>;
 type ImportPlan = Readonly<{ name: string; selections?: Selections }>;
 type Asset = Readonly<{ name: string; sha256: string }>;
+function flavorImports(
+  name: string,
+  lightFlavor: string,
+  darkFlavor: string,
+): ImportPlan[] {
+  return accents.map((accentColor) => ({
+    name: `catppuccin-${name}-${accentColor}-import.json`,
+    selections: { lightFlavor, darkFlavor, accentColor },
+  }));
+}
+
 const imports: readonly ImportPlan[] = [
   { name: "catppuccin-import.json" },
+  ...fixedFlavors.flatMap((flavor) => flavorImports(flavor, flavor, flavor)),
   ...darkFlavors.flatMap((darkFlavor) =>
-    accents.map((accentColor) => ({
-      name: `catppuccin-latte-${darkFlavor}-${accentColor}-import.json`,
-      selections: { lightFlavor: "latte", darkFlavor, accentColor },
-    })),
+    flavorImports(`latte-${darkFlavor}`, "latte", darkFlavor),
   ),
 ];
 // Publish the complete directory only after every variant has been validated
@@ -131,6 +141,7 @@ try {
         excluded,
         lightFlavor: "latte",
         darkFlavors,
+        fixedFlavors,
         accents,
         assets,
       },

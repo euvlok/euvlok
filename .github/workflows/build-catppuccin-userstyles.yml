@@ -122,17 +122,21 @@ jobs:
             (cd "$output" && sha256sum --check --strict)
           jq -r '
             (.upstream | sub("^https://github[.]com/"; "https://redirect.github.com/")) as $source |
-            "Catppuccin Stylus imports: Latte light mode with Frappé, Macchiato, and Mocha dark variants and all upstream accents.",
+            "Catppuccin Stylus imports for Latte, Frappé, Macchiato, and Mocha, with all upstream accents.",
             "",
             "Built from [catppuccin/userstyles](\($source)/tree/\(.revision)) with \(.styleCount) styles.",
             "Excluded styles: \(if (.excluded | length) == 0 then "none" else (.excluded | join(", ")) end).",
             "",
-            "Download one `catppuccin-*-import.json` file and import it in Stylus → Manage → Import.",
-            "`catppuccin-import.json` keeps upstream defaults. `manifest.json` records the source revision and SHA-256 checksums."
+            "Download one JSON file and import it in Stylus → Manage → Import:",
+            "- `catppuccin-<flavor>-<accent>-import.json` uses that flavor in both light and dark mode.",
+            "- `catppuccin-latte-<dark-flavor>-<accent>-import.json` switches with the site or system theme.",
+            "- `catppuccin-import.json` keeps upstream defaults.",
+            "",
+            "`manifest.json` records the source revision and SHA-256 checksums."
           ' "$output/manifest.json" > "$notes"
           if gh release view catppuccin-userstyles > /dev/null 2>&1; then
             gh release upload catppuccin-userstyles "$output"/*.json --clobber
-            gh release edit catppuccin-userstyles --notes-file "$notes" --latest=false
+            gh release edit catppuccin-userstyles --notes-file "$notes" --draft=false --latest=false
           else
             gh release create catppuccin-userstyles "$output"/*.json \
               --target "$GITHUB_SHA" \
