@@ -10,7 +10,8 @@ AI agents may edit this file only with explicit human permission.
 
 ## GitHub
 
-- Never push to `master`.
+- Use a PR by default. If the user explicitly authorizes a direct push to
+  `master`, push the approved change without opening a PR.
 - Get approval before any GitHub mutation. Get the proposed title and body
   approved before opening a PR or changing either.
 - Use only `gh` for GitHub reads and writes. If no dedicated command exists,
