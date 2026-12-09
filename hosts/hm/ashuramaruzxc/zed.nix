@@ -6,10 +6,11 @@
 }:
 let
   zed = config.programs.zed-editor;
+  inherit (config.programs.codex.settings) model model_reasoning_effort;
   subscribedModel = {
-    inherit (config.programs.codex.settings) model;
+    inherit model;
     enable_thinking = true;
-    effort = config.programs.codex.settings.model_reasoning_effort;
+    effort = model_reasoning_effort;
     provider = "openai-subscribed";
   };
 in
@@ -51,6 +52,8 @@ in
       "git-firefly"
       "github-actions"
       "graphql"
+      "nu"
+      "sql"
     ];
 
     userKeymaps = [
@@ -62,12 +65,16 @@ in
 
     userSettings = {
       agent = {
+        default_profile = "write";
         dock = "right";
         model_parameters = [ ];
         sandbox_permissions.allow_unsandboxed = true;
+        show_turn_stats = true;
         threads_sidebar.position = "right";
+        use_modifier_to_send = true;
       }
       // lib.attrsets.optionalAttrs config.euvlok.home.codex.enable {
+        commit_message_model = subscribedModel;
         default_model = subscribedModel;
         favorite_models = [ subscribedModel ];
       };
@@ -84,9 +91,17 @@ in
           "acp"
           "--disable-telemetry"
         ];
+        default_config_options = {
+          model = "gemini-4-neon";
+          mode = "auto";
+          thought_level = "high";
+        };
+        default_mode = "auto";
+        favorite_config_option_values.model = [ "gemini-pro-orchestrator-neon" ];
       };
 
       autosave.after_delay.milliseconds = 1000;
+      base_keymap = "JetBrains";
 
       buffer_font_family = "MesloLGL Nerd Font";
       buffer_font_size = 18;
@@ -94,6 +109,8 @@ in
       cli_default_open_behavior = "existing_window";
       collaboration_panel.dock = "left";
       colorize_brackets = true;
+      cursor_blink = true;
+      cursor_shape = "bar";
 
       diff_view_style = "unified";
       disable_ai = false;
@@ -102,6 +119,15 @@ in
       format_on_save = "on";
 
       git_panel.dock = "right";
+      languages."XML".show_edit_predictions = true;
+      lsp = {
+        eslint.binary = {
+          path = lib.meta.getExe' pkgs.unstable.vscode-langservers-extracted "vscode-eslint-language-server";
+          arguments = [ "--stdio" ];
+        };
+        lua-language-server.settings.Lua.telemetry.enable = false;
+      };
+      minimap.show = "never";
       outline_panel.dock = "left";
       preferred_line_length = 120;
       project_panel.dock = "right";
@@ -110,6 +136,7 @@ in
       show_whitespaces = "selection";
       soft_wrap = "editor_width";
       tab_size = 2;
+      tabs.file_icons = true;
 
       terminal = {
         blinking = "on";
