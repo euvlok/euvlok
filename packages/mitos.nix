@@ -13,25 +13,25 @@ let
   platforms = {
     aarch64-darwin = {
       target = "aarch64-macos";
-      hash = "sha256-M6SoSeR2o+CXQaVYlwBbHF0RG4B0Q1p587u9zpcJyOM=";
+      hash = "sha256-/8zGOBfmX1Lg5e9+NZKt84QR/TZcYAuBZYD42SsTEak=";
     };
     aarch64-linux = {
       target = "aarch64-linux";
-      hash = "sha256-tcXqH7HyLEDHyNbq2mWWMMlVC6HZWLwBi6ykf3iHWjg=";
+      hash = "sha256-Tzm2IrDW7vWalehszoGjzTlulnlPcPJWrqy+qkfjpv0=";
     };
     x86_64-darwin = {
       target = "x86_64-macos";
-      hash = "sha256-R0gh5ycYqgacwvTpA8v9vzFFNH2ayNVZ42Zyj02Qadw=";
+      hash = "sha256-wFP/gFdZfKDVoBvJuPqIn7jI9sgGpozrfilPVBOdKXg=";
     };
     x86_64-linux = {
       target = "x86_64-linux";
-      hash = "sha256-CkzLsO2ixewMcCEJcNOh1flHFQEbCwP/+dkmlnWmc6g=";
+      hash = "sha256-PFddQyl8vDmhnK2AV/D1d2hpmUa//dOWJZaSyLrcNhQ=";
     };
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mitos";
-  version = "0.2.1";
+  version = "0.3.0";
 
   src = finalAttrs.passthru.releaseArchives.${system};
 

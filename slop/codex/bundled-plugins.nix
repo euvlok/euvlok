@@ -54,15 +54,15 @@
 }:
 let
   isDarwin = stdenvNoCC.hostPlatform.isDarwin;
-  darwinVersion = "26.1117.41037";
+  darwinVersion = "26.1204.51411";
   darwinSources = {
     aarch64-darwin = {
       arch = "arm64";
-      hash = "sha256-vApC0Bqb3t4cHCuHYVGoGFYNax6vH0WuQC09IinDQiA=";
+      hash = "sha256-nkG3YsebS7VGPlvHt1zOMAmTlMtET0G+jBuYpEeALw4=";
     };
     x86_64-darwin = {
       arch = "x64";
-      hash = "sha256-cmF8hhqG8+Krp/YEIrsM95Ono5aaOH3lLmpoXT6XDU8=";
+      hash = "sha256-GZxN5CSTIzJpih1I5qJTazIxGhGBXxFCCFfC8ETEAzc=";
     };
   };
   darwinSource = darwinSources.${stdenvNoCC.hostPlatform.system};
@@ -108,7 +108,8 @@ let
     shortDisplayName = "Helium";
     inherit linux macos;
   };
-  browserPlugins = lib.lists.intersectLists pluginNames [
+  bundledPluginNames = lib.lists.unique (pluginNames ++ lib.lists.optional helium "browser");
+  browserPlugins = lib.lists.intersectLists bundledPluginNames [
     "browser"
     "chrome"
   ];
@@ -179,8 +180,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
             --replace-fail "$registryBoundary" "$heliumRegistryBoundary"
         fi
       done
-      grep -Fq "$heliumRegistryBoundary" \
-        "$plugin/scripts/browser-service.mjs"
+      grep -Fq "$heliumRegistryBoundary" "$plugin/scripts/browser-client.mjs"
       diagnostics="$plugin/scripts/extension-ids.json"
       if [[ -f "$diagnostics" ]]; then
         jq --argjson browser "$heliumBrowser" \
@@ -201,12 +201,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
           "$metadata" | sponge "$metadata"
       fi
     done
+    grep -Fq "$heliumRegistryBoundary" plugins/browser/scripts/browser-service.mjs
   '';
   installPhase = ''
     runHook preInstall
-    ${lib.strings.toShellVar "pluginNames" pluginNames}
+    ${lib.strings.toShellVar "bundledPluginNames" bundledPluginNames}
     mkdir -p "$out/plugins" "$out/.agents/plugins"
-    for name in "''${pluginNames[@]}"; do
+    for name in "''${bundledPluginNames[@]}"; do
       if [[ -d "plugins/$name" ]]; then
         cp -a "plugins/$name" "$out/plugins/"
       fi

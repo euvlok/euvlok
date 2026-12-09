@@ -19,11 +19,11 @@ let
   sources = {
     x86_64-linux = {
       arch = "x86_64";
-      hash = "sha256-9QOliJMdqwacAsyC3s1S5g/IgZqn2Zh9xPwtSf/Xf4g=";
+      hash = "sha256-EgwjxA2R/Nk2TGrz8E2Gk8HPYwd+vdx/IuQCkZM1mU8=";
     };
     aarch64-linux = {
       arch = "aarch64";
-      hash = "sha256-5trIJOq/2AKdA55EMaZd1uOd3qAWef0LbeYm0MKafyI=";
+      hash = "sha256-QvIO6jx1nWamBnnfZ12FeTUfc7mE+pOswCxylzAj1OQ=";
     };
   };
 
@@ -64,7 +64,7 @@ let
 
   payload = stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "chatgpt-unwrapped";
-    version = "26.1117.41037";
+    version = "26.1204.51411";
     src = fetchSource finalAttrs.version stdenvNoCC.hostPlatform.system;
     nativeBuildInputs = [ rpmextract ];
     sourceRoot = ".";

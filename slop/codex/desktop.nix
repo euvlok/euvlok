@@ -37,7 +37,7 @@ let
   nodeModules = "${resources}/cua_node/lib/node_modules";
   browserService =
     if heliumEnabled then
-      "${compatibilityRoot}/chrome/scripts/browser-service.mjs"
+      "${compatibilityRoot}/browser/scripts/browser-service.mjs"
     else
       "${resources}/plugins/openai-bundled/plugins/browser/scripts/browser-service.mjs";
 
@@ -81,7 +81,7 @@ let
                 "${resources}/plugins/openai-bundled/plugins/browser/scripts/browser-service.mjs"
               ]
             )
-          }|"$codexHome"/plugins/cache/openai-bundled/browser/*/scripts/browser-service.mjs|"$codexHome"/plugins/cache/openai-bundled/chrome/*/scripts/browser-service.mjs|"$codexHome"/plugins/cache/${marketplaceName}/browser/*/scripts/browser-service.mjs|"$codexHome"/plugins/cache/${marketplaceName}/chrome/*/scripts/browser-service.mjs)
+          }|"$codexHome"/plugins/cache/openai-bundled/browser/*/scripts/browser-service.mjs|"$codexHome"/plugins/cache/${marketplaceName}/browser/*/scripts/browser-service.mjs)
             if [[ -n "''${CODEX_BROWSER_SERVICE:-}" ]]; then
               browser="$CODEX_BROWSER_SERVICE"
               [[ -f "$browser" ]]
