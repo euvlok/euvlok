@@ -63,8 +63,8 @@
     };
 
   codexSettings = {
-    model = "gpt-6.2-sol";
-    model_reasoning_effort = "high";
+    model = "gpt-6.2-astra"; # 6.2-sol is unbearable to use on top of it being excessively slow
+    model_reasoning_effort = "medium"; # change to medium to not rape usage that much
     plan_mode_reasoning_effort = "xhigh";
     approval_policy = "on-request";
     approvals_reviewer = "auto_review";
