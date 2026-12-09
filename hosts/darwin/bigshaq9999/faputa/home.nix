@@ -27,7 +27,6 @@
     {
       imports = [
         { home.stateVersion = "26.11"; }
-        (import ../../../../slop.nix).homeManager.hosts.faputa
         (lib.modules.importApply ../../../../modules/hm/gui/raycast.nix {
           avatarId = "97749920";
           fallbackName = "nanachi-gh";
@@ -53,6 +52,9 @@
           programs.mpv.enable = true;
           programs.nh.enable = true;
           euvlok.home = {
+            antigravity-cli.enable = true;
+            claude-code.enable = true;
+            codex.enable = true;
             chromium = {
               enable = true;
               browser = "helium-browser";
@@ -117,6 +119,7 @@
 
             # Utilities
             inherit (pkgs)
+              chatgpt
               qbittorrent
               anki-bin # Japenis
               audacity
@@ -125,7 +128,10 @@
               yubikey-manager # OTP
               ;
 
-            inherit (pkgs.eupkgs) helium-browser;
+            inherit (pkgs.eupkgs)
+              helium-browser
+              opencode
+              ;
 
             # Gaming
             inherit (pkgs) prismlauncher;

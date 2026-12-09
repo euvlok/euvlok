@@ -11,7 +11,6 @@ let
   commonImports = [
     { home.stateVersion = "26.11"; }
     aiModule
-    (import ../../../../slop.nix).homeManager.hosts.unsignedInt8
     ../../../hm/ashuramaruzxc/aliases.nix
     ../../../hm/ashuramaruzxc/git.nix
     ../../../hm/ashuramaruzxc/mitos.nix
@@ -65,6 +64,9 @@ let
       programs.mpv.enable = true;
       programs.nh.enable = true;
       euvlok.home = {
+        antigravity-cli.enable = true;
+        claude-code.enable = true;
+        codex.enable = true;
         firefox = {
           zen-browser.enable = true;
           defaultSearchEngine = "kagi";
@@ -106,7 +108,16 @@ let
   ];
 
   sopsConfig = [
-    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml; }
+    {
+      sops = {
+        defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
+        secrets = {
+          context7_api_key = { };
+          gitlab_simsoft = { };
+          forjego_tenjin = { };
+        };
+      };
+    }
   ];
 
   macosPackages = lib.attrsets.attrValues {

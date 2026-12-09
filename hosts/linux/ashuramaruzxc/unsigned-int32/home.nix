@@ -29,21 +29,43 @@ let
   ashuramaruHmConfig = [
     personalModule
     aiModule
-    ((import ../../../../slop.nix).homeManager.hosts.unsignedInt32 {
-      inherit codexDesktopModule;
-    })
+    codexDesktopModule
     ../../../hm/ashuramaruzxc/graphics.nix
     ../../../hm/ashuramaruzxc/workstation.nix
-    {
-      programs.ai = {
-        omp.enable = true;
-        farstep = {
-          enable = true;
-          desktop.enable = true;
+    (
+      { config, ... }:
+      {
+        programs = {
+          ai = {
+            omp.enable = true;
+            farstep = {
+              enable = true;
+              desktop.enable = true;
+            };
+          };
+          codexDesktopLinux = {
+            enable = true;
+            computerUseUi.enable = true;
+            remoteMobileControl.enable = true;
+            linuxFeatures = [
+              "appshots"
+              "codex-micro"
+              "pet-overlay"
+              "tray-usage"
+              "ui-tweaks"
+              "read-aloud"
+            ];
+            cliPackage = config.euvlok.home.codex.package;
+          };
         };
-      };
-      euvlok.home.nixcord.enable = true;
-    }
+        euvlok.home = {
+          antigravity-cli.enable = true;
+          claude-code.enable = true;
+          codex.enable = true;
+          nixcord.enable = true;
+        };
+      }
+    )
   ];
 
   allPackages =
@@ -79,9 +101,14 @@ in
       baseImports
       ++ [
         {
-          sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
-          sops.secrets.gitlab_simsoft = { };
-          sops.secrets.forjego_tenjin = { };
+          sops = {
+            defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
+            secrets = {
+              context7_api_key = { };
+              gitlab_simsoft = { };
+              forjego_tenjin = { };
+            };
+          };
         }
       ]
       ++ ashuramaruHmConfig
