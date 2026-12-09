@@ -312,7 +312,10 @@ in
               pname = "firefox-unbranded";
               hasMozSystemDirPatch = false;
             };
-        floorp = pkgs.unstable.floorp-bin;
+        floorp = pkgs.wrapFirefox (pkgs.callPackage ../../../../packages/floorp.nix { }) {
+          pname = "floorp-bin";
+          extraPolicies.DisableAppUpdate = true;
+        };
         zen-browser = null;
       };
 }
