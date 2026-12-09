@@ -62,8 +62,8 @@ let
   };
 
   /**
-    Apply version-gated upstream fixes and select stable dependencies on the
-    platforms that need them
+    Apply version-gated upstream fixes and keep heavy aarch64-linux C++ stacks
+    on the cached Nixpkgs package set
 
     # Inputs
 
@@ -76,108 +76,51 @@ let
     # Type
 
     ```
-    stableFallbacksOverlay :: Pkgs -> Pkgs -> AttrSet
+    packageFixesOverlay :: Pkgs -> Pkgs -> AttrSet
     ```
 
     # Examples
     :::{.example}
-    ## Use stable Black on all platforms
+    ## Pass sigtool codesign to Darwin LLDB 23.1.5
 
     ```nix
-    (stableFallbacksOverlay final prev).black
-    => final.stable.black
+    (packageFixesOverlay final prev).llvmPackages_latest.lldb
+    => prev.llvmPackages_latest.lldb with CMAKE_CODESIGN set on Darwin
     ```
 
     :::
   */
-  stableFallbacksOverlay =
+  packageFixesOverlay =
     final: prev:
-    {
-      inherit (final.stable) black;
-      clipcat =
-        if prev.clipcat.version == "0.26.0" then
-          prev.clipcat.overrideAttrs (old: {
-            # https://redirect.github.com/NixOS/nixpkgs/pull/585611
-            nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.pkg-config ];
-            buildInputs = (old.buildInputs or [ ]) ++ [ final.libgit2 ];
-            # Rust removed these lints; Clipcat's deny policy makes them fatal.
-            postPatch = (old.postPatch or "") + ''
-              sed -i \
-                -e '/^[[:space:]]*no_mangle_generic_items[[:space:]]*=/d' \
-                -e '/^[[:space:]]*repr_transparent_non_zst_fields[[:space:]]*=/d' \
-                -e '/^[[:space:]]*elided_lifetimes_in_associated_constant[[:space:]]*=/d' \
-                Cargo.toml
-            '';
-          })
-        else
-          prev.clipcat;
-      foundry =
-        if prev.foundry.version == "1.8.6" then
-          prev.foundry.overrideAttrs (old: {
-            # https://redirect.github.com/NixOS/nixpkgs/pull/587157
-            buildInputs = (old.buildInputs or [ ]) ++ [
-              final.aws-lc
-              final.rust-jemalloc-sys
-              final.sqlite
-              final.zstd
-            ];
-          })
-        else
-          prev.foundry;
-      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-        (_pythonFinal: pythonPrev: {
-          fastmcp-slim =
-            if
-              pythonPrev.fastmcp-slim.version == "3.4.7" && lib.strings.versionAtLeast pythonPrev.mcp.version "2"
-            then
-              pythonPrev.fastmcp-slim.override {
-                # FastMCP 3.4.7 needs MCP SDK 1.x, not the newer default
-                mcp = pythonPrev.mcp_1;
-              }
-            else
-              pythonPrev.fastmcp-slim;
-          black =
-            if
-              prev.stdenv.hostPlatform.isDarwin
-              && pythonPrev.black.version == "26.5.1"
-              && pythonPrev.pytest.version == "9.1.1"
-            then
-              pythonPrev.black.override {
-                pytestCheckHook = pythonPrev.pytestCheckHook.override {
-                  pytest = pythonPrev.pytest.overridePythonAttrs (old: {
-                    # Close pytest's cleanup iterator if traversal ends early
-                    patches = (old.patches or [ ]) ++ [ ./patches/pytest-scandir/pytest-scandir.patch ];
-                  });
-                };
-              }
-            else
-              pythonPrev.black;
-        })
-      ];
-    }
-    //
-      lib.attrsets.optionalAttrs (prev.stdenv.hostPlatform.isLinux && prev.stdenv.hostPlatform.isAarch64)
-        {
-          inherit (final.stable)
-            folly
-            fizz
-            wangle
-            fbthrift
-            fb303
-            edencommon
-            watchman
-            ;
-        }
+    lib.attrsets.optionalAttrs (prev.stdenv.hostPlatform.isLinux && prev.stdenv.hostPlatform.isAarch64)
+      {
+        # Keep Meta's C++ stack on cache.nixos.org's 64 KiB-page jemalloc build
+        # instead of rebuilding it under nixos-raspberrypi's 16 KiB-page overlay
+        inherit (final.stable)
+          folly
+          fizz
+          wangle
+          fbthrift
+          fb303
+          edencommon
+          watchman
+          ;
+      }
     // lib.attrsets.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
-      inherit (final.stable) ffmpeg ffmpeg-headless ffmpeg-full;
       llvmPackages_latest =
         let
           llvm = prev.llvmPackages_latest;
         in
-        if llvm.lldb.version == "23.1.3" then
+        if
+          lib.lists.elem llvm.lldb.version [
+            "23.1.3"
+            "23.1.5"
+          ]
+        then
           llvm
           // {
             lldb = llvm.lldb.overrideAttrs (old: {
+              # https://redirect.github.com/NixOS/nixpkgs/pull/567008
               # xcrun cannot discover codesign inside the Darwin build sandbox
               cmakeFlags = (old.cmakeFlags or [ ]) ++ [
                 (lib.strings.cmakeFeature "CMAKE_CODESIGN" (
@@ -188,20 +131,6 @@ let
           }
         else
           llvm;
-      swiftPackages = prev.swiftPackages.overrideScope (
-        _swiftFinal: swiftPrev: {
-          swift-collections =
-            if swiftPrev.swift-collections.version == "1.7.6" then
-              swiftPrev.swift-collections.overrideAttrs (old: {
-                # Reserve 0x200 bytes for the Span compatibility rpaths added in postInstall
-                cmakeFlags = (old.cmakeFlags or [ ]) ++ [
-                  (prev.lib.strings.cmakeFeature "CMAKE_SHARED_LINKER_FLAGS" "-Xlinker -headerpad -Xlinker 200")
-                ];
-              })
-            else
-              swiftPrev.swift-collections;
-        }
-      );
     };
 
   /**
@@ -250,7 +179,7 @@ let
 
   /**
     Add an unstable package set using the parent's platforms and policy, then
-    apply stable fallbacks inside that package set
+    apply package fixes inside that package set
 
     # Inputs
 
@@ -268,11 +197,11 @@ let
 
     # Examples
     :::{.example}
-    ## Access a stable fallback inside unstable
+    ## Access a package from unstable
 
     ```nix
-    (unstableOverlay final prev).unstable.black
-    => (unstableOverlay final prev).unstable.stable.black
+    (unstableOverlay final prev).unstable.hello
+    => the hello package from `unstableSource`
     ```
 
     :::
@@ -284,7 +213,7 @@ let
         config = prev.config or { };
         overlays = [
           stableOverlay
-          stableFallbacksOverlay
+          packageFixesOverlay
         ];
       }
     );
@@ -336,6 +265,6 @@ lib.fixedPoints.composeManyExtensions [
   stableOverlay
   unstableOverlay
   eupkgsOverlay
-  stableFallbacksOverlay
+  packageFixesOverlay
   localPackagesOverlay
 ]
