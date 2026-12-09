@@ -126,7 +126,7 @@
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.3";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
     eupkgs = {
       url = "github:euvlok/pkgs";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -138,11 +138,11 @@
     };
     flake-schemas.url = "https://flakehub.com/f/DeterminateSystems/flake-schemas/*.tar.gz";
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixcord = {

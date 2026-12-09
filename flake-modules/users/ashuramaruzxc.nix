@@ -209,17 +209,7 @@ in
         tenjinCaModule
         (lib.modules.importApply ../../hosts/linux/ashuramaruzxc/unsigned-int64 {
           sharedModule = sharedNixosModule;
-          ecolinkerModule =
-            { pkgs, ... }:
-            {
-              imports = [ inputs.ecolinker.nixosModules.default ];
-              # Upstream's vendorHash predates the updated Go dependencies
-              services.ecolinker.package =
-                inputs.ecolinker.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-                  {
-                    vendorHash = "sha256-XoBTM3VaFGHsEiS5SpkB+cO6lwBpjFrhn4lUAWGgysw=";
-                  };
-            };
+          ecolinkerModule = inputs.ecolinker.nixosModules.default;
           homeModule = lib.modules.importApply ../../hosts/linux/ashuramaruzxc/unsigned-int64/home.nix {
             inherit
               catppuccinModule

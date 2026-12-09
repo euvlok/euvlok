@@ -31,10 +31,10 @@ runs:
   using: composite
   steps:
     - name: Install Nix
-      uses: DeterminateSystems/determinate-nix-action@4b040423529d49b1a19ba918742e0aa9aa95031a # v3.24.3
+      uses: DeterminateSystems/determinate-nix-action@d807decd753207f0fad037e6bef17ded35c92b04 # v3.24.5
       with:
         github-token: ${{ inputs.github-token }}
-        source-tag: v3.24.3
+        source-tag: v3.24.5
         extra-conf: |
           accept-flake-config = true
           ${{ inputs.extra-nix-config }}
@@ -57,7 +57,7 @@ runs:
       # Read-only consumers may fall back to building locally, but builders
       # that promise to populate Cachix must stop if upload setup fails.
       continue-on-error: ${{ inputs.cachix-skip-push == 'true' }}
-      uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+      uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
       with:
         name: ${{ inputs.cachix-cache }}
         extraPullNames: ${{ inputs.extra-cachix-caches }}
