@@ -60,7 +60,6 @@ let
         };
         euvlok.home = {
           antigravity-cli.enable = true;
-          claude-code.enable = true;
           codex.enable = true;
           nixcord.enable = true;
         };

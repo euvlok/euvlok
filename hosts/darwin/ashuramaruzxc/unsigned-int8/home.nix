@@ -65,7 +65,6 @@ let
       programs.nh.enable = true;
       euvlok.home = {
         antigravity-cli.enable = true;
-        claude-code.enable = true;
         codex.enable = true;
         firefox = {
           zen-browser.enable = true;
