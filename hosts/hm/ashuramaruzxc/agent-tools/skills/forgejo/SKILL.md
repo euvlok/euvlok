@@ -1,6 +1,6 @@
 ---
 name: forgejo
-description: Forgejo and Codeberg repository operations through the configured Forgejo MCP server, including issues, pull requests, reviews, and CI. Applies to remote Forgejo work, not GitLab or local-only Git operations.
+description: Forgejo and Codeberg repository operations through the configured Forgejo MCP server, including issues, pull requests, reviews, and CI. Applies to remote Forgejo work, not local-only Git operations.
 ---
 
 # Forgejo
@@ -22,10 +22,9 @@ the target instance and available tools before making requests.
 
 - Use local JJ in JJ workspaces, or Git otherwise, for diffs, history, and
   working-tree operations.
-- Do not use `glab` or the GitLab MCP server for Forgejo operations.
 - If the Forgejo MCP server lacks an operation, consult the target instance's
-  `/api/swagger` or `/swagger.v1.json` before using its API. Do not assume GitHub
-  or GitLab API compatibility.
+  `/api/swagger` or `/swagger.v1.json` before using its API. Do not assume
+  GitHub API compatibility.
 - Follow pagination when a complete listing is required.
 
 ## Authentication

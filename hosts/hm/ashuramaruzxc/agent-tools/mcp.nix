@@ -11,7 +11,6 @@ let
   secretNames = {
     context7 = "context7_api_key";
     forgejo = "forjego_tenjin";
-    gitlab = "gitlab_simsoft";
   };
   /**
     Check whether the current host declares a SOPS secret
@@ -66,21 +65,6 @@ let
     ```
     withEnvironment :: { name :: String; package :: Derivation; secret :: String; setup :: String; } -> Derivation
     ```
-
-    # Examples
-    :::{.example}
-    ## `withEnvironment` usage example
-    On a host without the GitLab secret:
-    ```nix
-    withEnvironment {
-      name = "gitlab-mcp";
-      package = packages.glab;
-      secret = secretNames.gitlab;
-      setup = "";
-    }
-    => packages.glab
-    ```
-    :::
   */
   withEnvironment =
     {
@@ -120,30 +104,8 @@ let
     '';
   };
   servers = {
-    clickup.url = "https://mcp.clickup.com/mcp";
     cloudflare.url = "https://mcp.cloudflare.com/mcp";
     context7.command = lib.meta.getExe context7;
-    gitlab = {
-      command = lib.meta.getExe (withEnvironment {
-        name = "gitlab-mcp";
-        package = packages.glab;
-        secret = secretNames.gitlab;
-        setup = ''
-          : "''${GITLAB_HOST:?Set GITLAB_HOST}"
-          : "''${GITLAB_TOKEN:?Set GITLAB_TOKEN}"
-        '';
-      });
-      args = [
-        "mcp"
-        "serve"
-      ];
-      codex.env_vars = [
-        "GITLAB_HOST"
-        "GITLAB_TOKEN"
-        "GLAB_CONFIG_DIR"
-      ];
-      codex.tool_timeout_sec = 120;
-    };
     forgejo = {
       command = lib.meta.getExe forgejo;
       args = [
@@ -151,7 +113,7 @@ let
         "stdio"
       ];
       env = lib.attrsets.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-        # The native Go resolver can stall before the MCP handshake on macOS.
+        # The native Go resolver can stall before the MCP handshake on macOS
         GODEBUG = "netdns=go";
       };
       codex.env_vars = [
@@ -249,7 +211,6 @@ in
       sops.templates =
         lib.attrsets.genAttrs
           (lib.lists.filter hasSecret [
-            secretNames.gitlab
             secretNames.forgejo
           ])
           (secret: {

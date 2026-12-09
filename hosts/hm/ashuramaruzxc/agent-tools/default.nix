@@ -5,7 +5,6 @@
   ...
 }:
 let
-  packages = pkgs.unstable or pkgs;
   astGrepSkillSource = pkgs.fetchFromGitHub {
     owner = "ast-grep";
     repo = "agent-skill";
@@ -46,10 +45,7 @@ in
 
   config = lib.modules.mkMerge [
     (lib.modules.mkIf config.programs.codex.enable {
-      home.packages = [ packages.glab ];
-      programs.codex.skills = sharedSkills // {
-        glab = "${packages.glab.src}/internal/commands/skills/bundled/assets/glab";
-      };
+      programs.codex.skills = sharedSkills;
 
       home.file = lib.attrsets.genAttrs' ansibleSkillNames (name: {
         name = ".agents/skills/${name}";
