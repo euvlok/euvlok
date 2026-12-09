@@ -31,5 +31,17 @@
         ignoreBots = true;
       };
     };
+    euvlok.home.nixcord.sunbird = {
+      plugins = [
+        "always-expand-roles"
+        "bigger-stream-preview"
+        "disable-call-idle"
+        "message-logger"
+        "view-icons"
+      ];
+      settings."message-logger" = {
+        inherit (config.programs.nixcord.config.plugins.messageLogger) ignoreSelf ignoreBots;
+      };
+    };
   };
 }

@@ -28,6 +28,13 @@ _: {
     colorSighted.enable = true;
     messageClickActions.enable = true;
   };
+
+  # Sunbird plugins for Phoenix; it does not read Vencord's settings
+  euvlok.home.nixcord.sunbird.plugins = [
+    "clear-urls"
+    "silent-typing"
+    "spotify-tweaks"
+  ];
   programs.nixcord.config.themeLinks = [
     "https://raw.githubusercontent.com/DiscordStyles/HorizontalServerList/deploy/HorizontalServerList.theme.css"
   ];

@@ -5,10 +5,48 @@
   pkgs,
   ...
 }:
+let
+  # Vencord takes these as JavaScript patterns and Sunbird as regex rules
+  textReplaceRules = [
+    {
+      find = "https?:\\/\\/(www\\.)?instagram\\.com\\/[^\\/]+\\/(p|reel)\\/([A-Za-z0-9-_]+)\\/?";
+      replace = "https://g.ddinstagram.com/$2/$3";
+    }
+    {
+      find = "https:\\/\\/x\\.com\\/([^\\/]+\\/status\\/[0-9]+)";
+      replace = "https://vxtwitter.com/$1";
+    }
+    {
+      find = "https:\\/\\/twitter\\.com\\/([^\\/]+\\/status\\/[0-9]+)";
+      replace = "https://vxtwitter.com/$1";
+    }
+    {
+      find = "https:\\/\\/(www\\.)?tiktok\\.com\\/(.*)";
+      replace = "https://vxtiktok.com/$2";
+    }
+    {
+      find = "https:\\/\\/(www\\.|old\\.)?reddit\\.com\\/(r\\/[a-zA-Z0-9_]+\\/comments\\/[a-zA-Z0-9_]+\\/[^\\s]*)";
+      replace = "https://vxreddit.com/$2";
+    }
+    {
+      find = "https:\\/\\/(www\\.)?pixiv\\.net\\/(.*)";
+      replace = "https://phixiv.net/$2";
+    }
+    {
+      find = "https:\\/\\/(?:www\\.|m\\.)?twitch\\.tv\\/twitch\\/clip\\/(.*)";
+      replace = "https://clips.fxtwitch.tv/$1";
+    }
+    {
+      find = "https:\\/\\/(?:www\\.)?youtube\\.com\\/(?:watch\\?v=|shorts\\/)([a-zA-Z0-9_-]+)";
+      replace = "https://youtu.be/$1";
+    }
+  ];
+in
 {
   imports = [
     euvlokInputs.nixcord.homeModules.nixcord
     ./base.nix
+    ./sunbird.nix
   ];
 
   options.euvlok.home.nixcord.enable = lib.options.mkEnableOption "Nixcord";
@@ -26,6 +64,12 @@
       discord.krisp.enable = true;
       discord.vencord.enable = true;
       discord.openASAR.enable = true; # openASAR currently breaks discord on linux. Waiting for upstream patch before re-enabling.
+      # Phoenix installs beside the Electron client, and Sunbird carries the
+      # plugins that Phoenix can run
+      discord.phoenix = {
+        enable = true;
+        sunbird.enable = true;
+      };
       config.useQuickCss = true;
     };
     programs.nixcord.config.plugins = {
@@ -48,45 +92,30 @@
       onePingPerDm.enable = true;
       readAllNotificationsButton.enable = true;
       textReplace.enable = true;
-      textReplace.regexRules = [
-        {
-          find = "https?:\\/\\/(www\\.)?instagram\\.com\\/[^\\/]+\\/(p|reel)\\/([A-Za-z0-9-_]+)\\/?";
-          replace = "https://g.ddinstagram.com/$2/$3";
-        }
-        {
-          find = "https:\\/\\/x\\.com\\/([^\\/]+\\/status\\/[0-9]+)";
-          replace = "https://vxtwitter.com/$1";
-        }
-        {
-          find = "https:\\/\\/twitter\\.com\\/([^\\/]+\\/status\\/[0-9]+)";
-          replace = "https://vxtwitter.com/$1";
-        }
-        {
-          find = "https:\\/\\/(www\\.)?tiktok\\.com\\/(.*)";
-          replace = "https://vxtiktok.com/$2";
-        }
-        {
-          find = "https:\\/\\/(www\\.|old\\.)?reddit\\.com\\/(r\\/[a-zA-Z0-9_]+\\/comments\\/[a-zA-Z0-9_]+\\/[^\\s]*)";
-          replace = "https://vxreddit.com/$2";
-        }
-        {
-          find = "https:\\/\\/(www\\.)?pixiv\\.net\\/(.*)";
-          replace = "https://phixiv.net/$2";
-        }
-        {
-          find = "https:\\/\\/(?:www\\.|m\\.)?twitch\\.tv\\/twitch\\/clip\\/(.*)";
-          replace = "https://clips.fxtwitch.tv/$1";
-        }
-        {
-          find = "https:\\/\\/(?:www\\.)?youtube\\.com\\/(?:watch\\?v=|shorts\\/)([a-zA-Z0-9_-]+)";
-          replace = "https://youtu.be/$1";
-        }
-      ];
+      textReplace.regexRules = textReplaceRules;
       translate.enable = true;
       validReply.enable = true;
       validUser.enable = true;
       volumeBooster.enable = true;
       webScreenShareFixes.enable = true;
+    };
+    euvlok.home.nixcord.sunbird = {
+      plugins = [
+        "call-timer"
+        "fakenitro"
+        "no-f1"
+        "read-all"
+        "text-replace"
+        "translate"
+        "valid-user"
+      ];
+      settings = {
+        # Vencord's fakeNitro leaves stream quality alone
+        fakenitro.enableStreamQualityBypass = false;
+        "text-replace".rules = lib.strings.concatStringsSep "\n" (
+          map (rule: "/${rule.find}/g=>${rule.replace}") textReplaceRules
+        );
+      };
     };
   };
 }

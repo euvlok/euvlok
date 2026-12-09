@@ -24,6 +24,12 @@
     roleColorEverywhere.enable = true;
     viewRaw.enable = true;
   };
+
+  # Sunbird plugins for Phoenix; it does not read Vencord's settings
+  euvlok.home.nixcord.sunbird.plugins = [
+    "reverse-image-search"
+    "view-raw"
+  ];
   programs.nixcord.discord.commandLineArgs = lib.lists.optionals (
     osConfig != null && osConfig.networking.hostName == "unsigned-int32"
   ) [ "--enable-blink-features=MiddleClickAutoscroll" ];

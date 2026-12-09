@@ -48,4 +48,19 @@
     userVoiceShow.enable = true;
     voiceChatDoubleClick.enable = true;
   };
+
+  # Sunbird plugins for Phoenix; it does not read Vencord's settings
+  euvlok.home.nixcord.sunbird.plugins = [
+    "clear-urls"
+    "gif-paste"
+    "member-count"
+    "no-blocked-messages"
+    "no-pending-count"
+    "no-profile-themes"
+    "platform-indicators"
+    "relationship-notifier"
+    "server-list-indicators"
+    "show-timeout-duration"
+    "silent-typing"
+  ];
 }

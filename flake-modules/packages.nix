@@ -33,6 +33,7 @@
         };
         mitos = final.callPackage ../packages/mitos.nix { };
         nvidia-driver = final.callPackage ../packages/nvidia-driver.nix { };
+        sunbird-plugins = final.callPackage ../packages/sunbird-plugins { };
       }
       // lib.attrsets.optionalAttrs (firefoxPlatforms ? ${pkgs.stdenvNoCC.hostPlatform.system}) {
         firefox-unbranded = final.callPackage ../lib/firefox-unbranded/firefox-unbranded.nix { };
@@ -54,5 +55,9 @@
               catppuccin-gtk = config.overlayAttrs.catppuccin-gtk-fausto;
             }
           );
+
+      apps = lib.attrsets.optionalAttrs (config.packages ? sunbird-plugins) {
+        update-sunbird-plugins.program = config.packages.sunbird-plugins.updateScript;
+      };
     };
 }
