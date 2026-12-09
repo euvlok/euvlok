@@ -30,10 +30,10 @@
   };
   "ublock-origin" = buildFirefoxXpiAddon {
     pname = "ublock-origin";
-    version = "1.77.0";
+    version = "1.77.4";
     addonId = "uBlock0@raymondhill.net";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5290541/ublock_origin-1.77.0.xpi";
-    sha256 = "sha256-iU6kje3SamN6uYumJ65wt+2UeY6r/UsIn15ec1JKJOs=";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi";
+    sha256 = "sha256-X/1SuGPVoCpjlCPpAlL3p/iGbFWZ42CXD00fad/Et0o=";
   };
   "violentmonkey" = buildFirefoxXpiAddon {
     pname = "violentmonkey";

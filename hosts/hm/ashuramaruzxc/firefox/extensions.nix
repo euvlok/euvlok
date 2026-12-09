@@ -23,10 +23,10 @@
   };
   "darkreader" = buildFirefoxXpiAddon {
     pname = "darkreader";
-    version = "4.9.135";
+    version = "4.9.137";
     addonId = "addon@darkreader.org";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5216111/darkreader-4.9.135.xpi";
-    sha256 = "sha256-v+1FkdbMaYV/XtM6LTy/vFgR1bksQyPQc10vF1fi3OQ=";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi";
+    sha256 = "sha256-NwbaUG/96Mnx1Npr91tjZS0qJ0Wll2daWYouAcOX/j0=";
   };
   "facebook-container" = buildFirefoxXpiAddon {
     pname = "facebook-container";
@@ -107,17 +107,17 @@
   };
   "steam-database" = buildFirefoxXpiAddon {
     pname = "steam-database";
-    version = "4.37";
+    version = "4.39";
     addonId = "firefox-extension@steamdb.info";
-    url = "https://addons.mozilla.org/firefox/downloads/file/4967437/steam_database-4.37.xpi";
-    sha256 = "sha256-0oDZqL5/6Lzf/WBpfa9ZA8tNpnkSVpUQ+3qL1oVi1sw=";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5365830/steam_database-4.39.xpi";
+    sha256 = "sha256-cyXwQ1hPOxgNKQwGBBbDYU3blIf8WmXBNj/TjF2IytA=";
   };
   "styl-us" = buildFirefoxXpiAddon {
     pname = "styl-us";
-    version = "2.4.18";
+    version = "2.4.19";
     addonId = "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5257053/styl_us-2.4.18.xpi";
-    sha256 = "sha256-TI4bD2NFfdkJLmFIYx+63bce3CTTrPw5tT6o948NIlQ=";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5307848/styl_us-2.4.19.xpi";
+    sha256 = "sha256-MmG3SC/zUngxOCITh62UlbPY0925DMuZRUoPzT9HlB8=";
   };
   "tabliss" = buildFirefoxXpiAddon {
     pname = "tabliss";

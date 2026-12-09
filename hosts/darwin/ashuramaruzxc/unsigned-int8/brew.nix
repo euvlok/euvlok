@@ -8,8 +8,8 @@
   nix-homebrew.taps."notprotonnot/homebrew-notproton" = pkgs.fetchFromGitHub {
     owner = "NotProtonNot";
     repo = "homebrew-notproton";
-    rev = "38984e03ee25af380b9d0ddacfc47f8d5b04a27a";
-    hash = "sha256-wcWjOKoTH4k26UmDie9hZgBC5u/i83uiHi48867bRQE=";
+    rev = "b5d7d2ad2cc5228d533da3aa21ea13b398f71494";
+    hash = "sha256-dw3GpXz1Mr4L9YFLSg1o6mDxRBUksOhJ6MTjdRUQ8Es=";
   };
 
   homebrew = {

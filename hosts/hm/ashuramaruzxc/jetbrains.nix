@@ -16,11 +16,13 @@ let
     : JetBrains IDE derivation from Nixpkgs
 
     `pin`
-    : Vendor URL, SHA-256 hash, and Marketplace build number
+    : Vendor version, URL, SHA-256 hash, and Marketplace build number
 
     # Type
     ```
-    patchedDarwinIde :: Derivation -> { url :: String; hash :: String; buildNumber :: String; } -> Derivation
+    patchedDarwinIde :: Derivation
+      -> { version :: String; url :: String; hash :: String; buildNumber :: String; }
+      -> Derivation
     ```
 
     # Examples
@@ -36,13 +38,11 @@ let
   patchedDarwinIde =
     ide:
     {
+      version,
       url,
       hash,
       buildNumber,
     }:
-    let
-      version = "2026.3.0.1";
-    in
     if
       pkgs.stdenv.hostPlatform.system == "aarch64-darwin"
       && pkgs.lib.strings.versionOlder ide.version version
@@ -186,15 +186,17 @@ let
     );
 
   riderPackage = patchedDarwinIde pkgs.jetbrains.rider {
-    url = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.0.1-aarch64.dmg";
-    hash = "sha256-FuwW/Baiy68yECCGrffyYYJXTYHr7W38d1rDdnyo5as=";
-    buildNumber = "263.7307.325";
+    version = "2026.3.0.2";
+    url = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.0.2-aarch64.dmg";
+    hash = "sha256-CcQc4POqXcPff9FMwALypz4EkOXIX4aa1ykt5E4JO7w=";
+    buildNumber = "263.7307.355";
   };
 
   clionPackage = patchedDarwinIde pkgs.jetbrains.clion {
-    url = "https://download.jetbrains.com/cpp/CLion-2026.3.0.1-aarch64.dmg";
-    hash = "sha256-jOR18nE85zAtxdpYOqekF0kmBaFJKLBvmTmxKKktNBU=";
-    buildNumber = "263.7307.257";
+    version = "2026.3.0.3";
+    url = "https://download.jetbrains.com/cpp/CLion-2026.3.0.3-aarch64.dmg";
+    hash = "sha256-Z2xc18morfUQI5Ju1Rhfh/2W+hu04hwvyoPfQblxo9U=";
+    buildNumber = "263.7307.368";
   };
 in
 {

@@ -6,23 +6,23 @@
 }:
 let
   cfg = config.services.forgejo;
-  version = "1.5.0";
+  version = "1.8.0";
   releaseUrl = "https://github.com/whereareiam/forgejo-github-theme/releases/download/${version}";
   stylesheets = pkgs.fetchurl {
     url = "${releaseUrl}/theme-github-base.tar.gz";
-    hash = "sha256-FEBKfUOOEHHC9IOb+97G9UuCwVVrpDgWl+tOTRkzlZQ=";
+    hash = "sha256-EYgoZf9nodtIvWYxbxMAZpC1nZRfMSEekmXxuaSJBqw=";
   };
   accessibility = pkgs.fetchurl {
     url = "${releaseUrl}/theme-github-accessibility.tar.gz";
-    hash = "sha256-y6xorEqHdSw8dRs3bZ4D3dVu7GSkfWMHhNfSt+Cll+w=";
+    hash = "sha256-bbNE/STmoqAvJXKzDDGHQJGurz4dmu8bcveG+qrspRk=";
   };
   extras = pkgs.fetchurl {
     url = "${releaseUrl}/theme-github-extras.tar.gz";
-    hash = "sha256-QUR2CJ74xWFIlOlzl3gPUfg8wdc7hjp4z12CsKqS14w=";
+    hash = "sha256-HVUEVinN1OqRNvYDxHeX/hWpUC20c6gEow5yXF1FXjE=";
   };
   templates = pkgs.fetchurl {
     url = "${releaseUrl}/theme-github-templates.tar.gz";
-    hash = "sha256-uZk2HHwfPHpe790bqid0hvF3Lcy6XTGKNKOEMw1Q2lc=";
+    hash = "sha256-pPPyNojFY2xFGIU2ufcw6OPUnPlud54ZlmdXqmpsGzI=";
   };
   theme =
     pkgs.runCommand "forgejo-github-theme-${version}"
