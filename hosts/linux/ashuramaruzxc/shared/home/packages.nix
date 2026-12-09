@@ -41,9 +41,9 @@ let
       ];
 
     jetbrains = [
-      pkgs.jetbrains.clion
+      # pkgs.jetbrains.clion
       pkgs.jetbrains.idea
-      pkgs.jetbrains.rider
+      # pkgs.jetbrains.rider
     ];
 
     multimedia = lib.attrsets.attrValues {
