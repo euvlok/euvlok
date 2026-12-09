@@ -2,7 +2,7 @@
   "name": "@euvlok/workspace",
   "private": true,
   "engines": {
-    "node": "26.13.1"
+    "node": "26.15.0"
   },
   "packageManager": "bun@1.4.5",
   "workspaces": [
@@ -11,10 +11,10 @@
     "packages/catppuccin-userstyles"
   ],
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.10",
     "@types/bun": "1.4.5",
-    "prettier": "3.10.1",
-    "typescript": "7.1.0-beta"
+    "prettier": "3.10.2",
+    "typescript": "7.1.1-rc"
   },
   "trustedDependencies": [
     "re2"
