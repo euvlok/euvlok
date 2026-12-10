@@ -12,34 +12,34 @@ let
     aarch64-darwin = {
       suffix = "mac-arm64";
       rust = {
-        release = "22407/1222265";
-        hash = "sha256-6ujJLoGh7077adBa4GbjS3SLH0FKaqPU8JF8yDRYhWo=";
+        release = "22407/1234192";
+        hash = "sha256-NEK8D9EiT7CyHcdx+WGB3NuLPNeDCqlFPWvhbFKGgDE=";
       };
       nativeDebug = {
-        release = "12775/1212250";
-        hash = "sha256-sfC9wb3BQpokOOMeyCFo2h4K4vdhNSdVIZ75zZxyqpM=";
+        release = "12775/1231870";
+        hash = "sha256-YKDiZsfrHo19yRvblOEmVFTNZsmyd0Tt8Kumr0DMjfI=";
       };
     };
     aarch64-linux = {
       suffix = "linux-arm64";
       rust = {
-        release = "22407/1222263";
-        hash = "sha256-9ZwhOVVnbB5ibuRWkrOQbr5EpFvPtRml6dnujR4qP5w=";
+        release = "22407/1234188";
+        hash = "sha256-4piQhRUH4PLMRzQPoWHj0VfI1PkD1Fur7+QDSszvq9M=";
       };
       nativeDebug = {
-        release = "12775/1212264";
-        hash = "sha256-YI+bQwj0ionKFhg7lU4Y7XoG+mjfunf43MZGWn393GU=";
+        release = "12775/1231883";
+        hash = "sha256-PUc3/EjqDdLiLTKfcEIyyGqaPtfEzY5FflzZtrVlIQk=";
       };
     };
     x86_64-linux = {
       suffix = "linux-x86_64";
       rust = {
-        release = "22407/1222259";
-        hash = "sha256-tlD8ahqX7AiKquqwGqCU5icGHnv6BoaQMjGtBapMG3c=";
+        release = "22407/1234191";
+        hash = "sha256-AQNzAVgQBaXwTm5Wv2II2xss/O8KEFit+MtlEi2SmJk=";
       };
       nativeDebug = {
-        release = "12775/1212283";
-        hash = "sha256-XcvquJxBE4yKUWPTuUDC3Q+8u2IMWsRuYwcxhWHzsWc=";
+        release = "12775/1231902";
+        hash = "sha256-OHnebD/kzo/aaR1y4lrE1MXeB2Pl1SGZLtyiZVvGez8=";
       };
     };
   };
@@ -57,10 +57,10 @@ let
       '';
     };
     intellij-rust = platform.rust // {
-      version = "263.7307.313-${platform.suffix}";
+      version = "263.8311.220-${platform.suffix}";
     };
     nativeDebug-plugin = platform.nativeDebug // {
-      version = "263.7307.200-${platform.suffix}";
+      version = "263.8311.190-${platform.suffix}";
       # The Rust debugger toolchain supplies liblldb separately
       runtimeProvidedLibraries = [ "liblldb.so" ];
     };
@@ -68,8 +68,8 @@ let
 in
 assert lib.asserts.assertMsg (
   lib.versions.major intellij-idea.buildNumber == "263"
-  && lib.strings.versionAtLeast intellij-idea.buildNumber "263.7307"
-) "The pinned plugins require IntelliJ IDEA 263.7307 or later within build series 263";
+  && lib.strings.versionAtLeast intellij-idea.buildNumber "263.8311"
+) "The pinned plugins require IntelliJ IDEA 263.8311 or later within build series 263";
 lib.attrsets.mapAttrsToList (
   pname: plugin:
   stdenv.mkDerivation (finalAttrs: {
