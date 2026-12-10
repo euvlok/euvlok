@@ -9,10 +9,10 @@
   };
   "magnolia@12.34" = buildFirefoxXpiAddon {
     pname = "magnolia@12.34";
-    version = "4.5.0.0";
+    version = "4.5.1.0";
     addonId = "magnolia@12.34";
-    url = "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.0.0.xpi";
-    sha256 = "sha256-hUNpZqqK5PBMPax/GFih79nYI9a+t5QNwQ/RxRsZ2FM=";
+    url = "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.1.0.xpi";
+    sha256 = "sha256-mQ4ahXYljcdDzlwzE/Jem/OtwilS3yfCXUbej9EOBQM=";
   };
   "refined-github-" = buildFirefoxXpiAddon {
     pname = "refined-github-";

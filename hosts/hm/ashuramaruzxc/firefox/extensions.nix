@@ -9,10 +9,10 @@
   };
   "angular-devtools" = buildFirefoxXpiAddon {
     pname = "angular-devtools";
-    version = "1.22.3";
+    version = "1.23.0";
     addonId = "{20a9bb38-ed7c-4faf-9aaf-7c5d241fd747}";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5278263/angular_devtools-1.22.3.xpi";
-    sha256 = "sha256-2BCc85bWAjlsqB5pcam/cQnrjFZfcc95YI+uAZbH7is=";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5377734/angular_devtools-1.23.0.xpi";
+    sha256 = "sha256-9zfr7M1tnTEF72jdfkJ0QSU8Ao9ecrM+QmqzbPtrKos=";
   };
   "bitwarden-password-manager" = buildFirefoxXpiAddon {
     pname = "bitwarden-password-manager";
