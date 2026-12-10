@@ -1,5 +1,12 @@
 {
   flake-file.inputs = {
+    # Keep Determinate's build pins, but omit upstream dev tooling and test fixtures
+    determinate.inputs.nix.inputs = {
+      flake-parts.follows = "";
+      git-hooks-nix.follows = "";
+      nixpkgs-23-11.follows = "";
+      nixpkgs-regression.follows = "";
+    };
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
     eupkgs.inputs.nixpkgs.follows = "nixpkgs-unstable";
     eupkgs.url = "github:euvlok/pkgs";

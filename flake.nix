@@ -126,7 +126,15 @@
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
+    determinate = {
+      url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
+      inputs.nix.inputs = {
+        flake-parts.follows = "";
+        git-hooks-nix.follows = "";
+        nixpkgs-23-11.follows = "";
+        nixpkgs-regression.follows = "";
+      };
+    };
     eupkgs = {
       url = "github:euvlok/pkgs";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
