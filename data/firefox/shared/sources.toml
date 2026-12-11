@@ -1,0 +1,33 @@
+browser = "firefox"
+
+# Mozilla Add-ons (AMO)
+[[extensions]]
+id = "ublock-origin"
+name = "uBlock Origin"
+source = "amo"
+
+[[extensions]]
+id = "refined-github-"
+name = "Refined GitHub"
+source = "amo"
+
+[[extensions]]
+id = "violentmonkey"
+name = "Violentmonkey"
+source = "amo"
+
+[[extensions]]
+id = "clearurls"
+name = "ClearURLs"
+source = "amo"
+
+[[extensions]]
+id = "sponsorblock"
+name = "SponsorBlock"
+source = "amo"
+
+# Third-party sources
+[[extensions]]
+id = "magnolia@12.34"
+name = "Bypass Paywalls Clean"
+source = "bpc"

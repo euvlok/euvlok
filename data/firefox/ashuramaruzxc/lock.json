@@ -1,0 +1,134 @@
+{
+  "angular-devtools": {
+    "addonId": "{20a9bb38-ed7c-4faf-9aaf-7c5d241fd747}",
+    "sha256": "sha256-9zfr7M1tnTEF72jdfkJ0QSU8Ao9ecrM+QmqzbPtrKos=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5377734/angular_devtools-1.23.0.xpi",
+    "version": "1.23.0"
+  },
+  "bitwarden-password-manager": {
+    "addonId": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
+    "sha256": "sha256-YH1kM9neFRpMURNa2ecIgkYNDgSTqbWF8VqYSNXxC5c=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5278513/bitwarden_password_manager-2026.11.0.xpi",
+    "version": "2026.11.0"
+  },
+  "darkreader": {
+    "addonId": "addon@darkreader.org",
+    "sha256": "sha256-NwbaUG/96Mnx1Npr91tjZS0qJ0Wll2daWYouAcOX/j0=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi",
+    "version": "4.9.137"
+  },
+  "facebook-container": {
+    "addonId": "@contain-facebook",
+    "sha256": "sha256-M2m9hlh3hg5tfTg5nVkCswDT1XN6yy0TQv9b6x03gME=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4451874/facebook_container-2.3.12.xpi",
+    "version": "2.3.12"
+  },
+  "firefox-color": {
+    "addonId": "FirefoxColor@mozilla.com",
+    "sha256": "sha256-t/sHtniPcjPdYiPngOGJtMe5VsJcQEk8KNcCBJMkkpI=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/3643624/firefox_color-2.1.7.xpi",
+    "version": "2.1.7"
+  },
+  "floccus": {
+    "addonId": "floccus@handmadeideas.org",
+    "sha256": "sha256-Bcnn/+n5FYKe9zBeOvbryzDur0N3elsxKtUld1elI7A=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5285330/floccus-5.14.0.xpi",
+    "version": "5.14.0"
+  },
+  "foxyproxy-standard": {
+    "addonId": "foxyproxy@eric.h.jung",
+    "sha256": "sha256-ugafFIQ/M7OjbkFJ3WPj0FzqU2LRCNaaB0OXUYBHEwI=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5198108/foxyproxy_standard-9.9.xpi",
+    "version": "9.9"
+  },
+  "kagi-translate": {
+    "addonId": "{bd6be57d-91d7-41d2-b61d-3ba20f7942e5}",
+    "sha256": "sha256-de/CypHXF2xNUt6ufgwdotB76mwfIvcQRc1AOCvTJFw=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5187504/kagi_translate-0.1.12.xpi",
+    "version": "0.1.12"
+  },
+  "multi-account-containers": {
+    "addonId": "@testpilot-containers",
+    "sha256": "sha256-CV2dRwFYwsCWOLRg3uD8pEibnkf1EuoWjZSY+WTHm2Q=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5272233/multi_account_containers-8.4.1.xpi",
+    "version": "8.4.1"
+  },
+  "old-reddit-redirect": {
+    "addonId": "{9063c2e9-e07c-4c2c-9646-cfe7ca8d0498}",
+    "sha256": "sha256-F6uD3CSqGWKBmSM94q7S4JYHAr3V3TT7L9H38s17sQA=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5175184/old_reddit_redirect-4.0.0.xpi",
+    "version": "4.0.0"
+  },
+  "react-devtools": {
+    "addonId": "@react-devtools",
+    "sha256": "sha256-rUKfCw25FKBQVZH3AWAAXXw+GnhlEow7+kY5LSi+NL4=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5018049/react_devtools-8.0.0.xpi",
+    "version": "8.0.0"
+  },
+  "reddit-enhancement-suite": {
+    "addonId": "jid1-xUfzOsOFlzSOXg@jetpack",
+    "sha256": "sha256-OVfWUeeG7E2Y0X0TkXy3vA1X5VJmC1Uwo/MpPR6EAdg=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5194564/reddit_enhancement_suite-5.26.3.xpi",
+    "version": "5.26.3"
+  },
+  "reduxdevtools": {
+    "addonId": "extension@redux.devtools",
+    "sha256": "sha256-DqCwDCPqMC6mFFop6MKP1clBRd++qxgBZ0T+WX2hBFo=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5141168/reduxdevtools-3.2.12.xpi",
+    "version": "3.2.12"
+  },
+  "search_by_image": {
+    "addonId": "{2e5ff8c8-32fe-46d0-9fc8-6b8986621f3c}",
+    "sha256": "sha256-umBEeLUPXEbhMBHqfj4pBqvHsbcst+h7AsT73vpkrjc=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4840197/search_by_image-8.5.3.xpi",
+    "version": "8.5.3"
+  },
+  "steam-database": {
+    "addonId": "firefox-extension@steamdb.info",
+    "sha256": "sha256-cyXwQ1hPOxgNKQwGBBbDYU3blIf8WmXBNj/TjF2IytA=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5365830/steam_database-4.39.xpi",
+    "version": "4.39"
+  },
+  "styl-us": {
+    "addonId": "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}",
+    "sha256": "sha256-MmG3SC/zUngxOCITh62UlbPY0925DMuZRUoPzT9HlB8=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5307848/styl_us-2.4.19.xpi",
+    "version": "2.4.19"
+  },
+  "tabliss": {
+    "addonId": "extension@tabliss.io",
+    "sha256": "sha256-3nZoEPI0scE//bcEeubL8G7XnD0ItRoH5HZvrf8InA8=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/3940751/tabliss-2.6.0.xpi",
+    "version": "2.6.0"
+  },
+  "translate-web-pages": {
+    "addonId": "{d3a88b28-681e-43b6-ac3d-22f92ba18818}",
+    "sha256": "sha256-ENWrAcTpe9zxIoYlRYoF/kVHtZ1upBjeDuZHy3Gn6Nk=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/3656490/translate_web_pages-7.5.xpi",
+    "version": "7.5"
+  },
+  "user-agent-string-switcher": {
+    "addonId": "{a6c4a591-f1b2-4f03-b3ff-767e5bedf4e7}",
+    "sha256": "sha256-srz8mnVCMaGsL971RSEnqMPqd08vP6XCK45IWyUAnFw=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5275336/user_agent_string_switcher-0.7.3.xpi",
+    "version": "0.7.3"
+  },
+  "view-page-archive": {
+    "addonId": "{d07ccf11-c0cd-4938-a265-2a4d6ad01189}",
+    "sha256": "sha256-gcolvUE5LPSwPUwcTDnr1aTqqEDvik0m+Esd05aZmjQ=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4871262/view_page_archive-7.3.3.xpi",
+    "version": "7.3.3"
+  },
+  "vue-js-devtools": {
+    "addonId": "{5caff8cc-3d2e-4110-a88a-003cc85b3858}",
+    "sha256": "sha256-VnLNDTKY+lfy9R5GRAEeQVLm4pH28zhgFJXdgDczEWk=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4508409/vue_js_devtools-7.7.7.xpi",
+    "version": "7.7.7"
+  },
+  "youtube-no-translation": {
+    "addonId": "{9a3104a2-02c2-464c-b069-82344e5ed4ec}",
+    "sha256": "sha256-YXxbTHMWFvSuC654lpTmFY7TwgTCXhF6RAVur/xjQ2c=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5246661/youtube_no_translation-2.26.2.xpi",
+    "version": "2.26.2"
+  }
+}

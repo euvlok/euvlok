@@ -3,6 +3,7 @@
   pkgs,
   lib,
   config,
+  euvlokData,
   ...
 }:
 let
@@ -140,7 +141,7 @@ let
   };
 
   extensionCatalog = lib.attrsets.zipAttrsWith (_: lib.lists.concatLists) [
-    (import ./extensions.nix { inherit config lib; })
+    (import ./extensions.nix { inherit config euvlokData lib; })
     cfg.extraExtensions
   ];
 

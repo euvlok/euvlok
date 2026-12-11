@@ -4,10 +4,6 @@
   actionlint.enable = true;
   deadnix = {
     enable = true;
-    excludes = [
-      "^hosts/hjem/ashuramaruzxc/firefox/extensions\\.nix$"
-      "^modules/hjem/gui/firefox/extensions\\.nix$"
-    ];
     settings.noLambdaPatternNames = true;
   };
   nixfmt = {

@@ -1,5 +1,7 @@
 { lib, ... }:
 {
+  imports = [ ../data.nix ];
+
   options.euvlok.home.activation = lib.options.mkOption {
     type = lib.types.lines;
     default = "";
