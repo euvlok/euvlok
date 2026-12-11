@@ -12,5 +12,5 @@
     "types": ["bun"],
     "verbatimModuleSyntax": true
   },
-  "include": ["upgrade/post.ts"]
+  "include": ["upgrade.ts"]
 }

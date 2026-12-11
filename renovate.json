@@ -57,7 +57,7 @@
       "description": "Keep the exact FlakeHub release and the CI installer on the same Determinate version",
       "managerFilePatterns": [
         "/^flake\\/modules\\/inputs\\/core\\.nix$/",
-        "/^\\.github\\/actions\\/nix\\/setup\\/action\\.yml$/"
+        "/^\\.github\\/actions\\/nix\\/action\\.yml$/"
       ],
       "matchStrings": [
         "https://flakehub\\.com/f/DeterminateSystems/determinate/=(?<currentValue>[0-9.]+)",

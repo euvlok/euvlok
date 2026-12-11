@@ -63,7 +63,7 @@ jobs:
       - name: Verify immutable action pins
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/verify/action/pins.sh
+        run: bash .github/scripts/check/actions.sh
 
   renovate:
     name: Renovate configuration
@@ -169,7 +169,7 @@ jobs:
           ref: ${{ inputs['head-sha'] || github.sha }}
 
       - name: Install Nix
-        uses: ./.github/actions/nix/setup # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
           cachix-auth-token: >-
@@ -204,7 +204,7 @@ jobs:
           ref: ${{ inputs['head-sha'] || github.sha }}
 
       - name: Install Nix
-        uses: ./.github/actions/nix/setup # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
 
@@ -231,7 +231,7 @@ jobs:
           ref: ${{ inputs['head-sha'] || github.sha }}
 
       - name: Install Nix
-        uses: ./.github/actions/nix/setup # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
 
@@ -267,7 +267,7 @@ jobs:
           ref: ${{ inputs['head-sha'] || github.sha }}
 
       - name: Install Nix
-        uses: ./.github/actions/nix/setup # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
           cachix-auth-token: >-
