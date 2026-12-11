@@ -44,8 +44,6 @@ in
   services.nginx.virtualHosts = {
     ${cfg.settings.server.DOMAIN} = {
       enableACME = true;
-      # Public DNS points here; validate over HTTP without DNS API credentials
-      acmeRoot = "/var/lib/acme/acme-challenge";
       # Stream large Git/LFS uploads; Forgejo performs authentication itself
       extraConfig = "client_max_body_size 0;";
       locations = proxyLocations;
