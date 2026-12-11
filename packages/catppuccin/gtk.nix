@@ -72,10 +72,7 @@ lib.trivial.checkListOfEnum "${pname}: flavor"
       hash = "sha256-bSEWm62EWHC9zcYA+YoQp2cuSFt2FDsjalapnjYdoYU=";
     };
 
-    patches = [
-      ../patches/catppuccin/gtk/accent.patch
-      ../patches/catppuccin/gtk/rimless.patch
-    ];
+    patches = [ ../patches/catppuccin/gtk/rimless.patch ];
 
     nativeBuildInputs = [
       bash
@@ -89,7 +86,7 @@ lib.trivial.checkListOfEnum "${pname}: flavor"
       cd themes
       HOME="$TMPDIR" BATCH_MODE=true bash ./install.sh \
         --dest "$out/share/themes" \
-        --accent ${accent} \
+        -a ${accent} \
         --mode ${lib.strings.toLower color} \
         --size ${size} \
         ${lib.strings.optionalString (tweaks != [ ]) "--tweaks ${lib.strings.escapeShellArgs tweaks}"}
