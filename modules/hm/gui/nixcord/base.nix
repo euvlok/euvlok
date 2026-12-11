@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 {
@@ -34,11 +35,12 @@
     euvlok.home.nixcord.sunbird = {
       plugins = [
         "always-expand-roles"
-        "bigger-stream-preview"
         "disable-call-idle"
         "message-logger"
         "view-icons"
-      ];
+      ]
+      # Sunbird only hooks the user context menu on x86-64
+      ++ lib.lists.optional pkgs.stdenvNoCC.hostPlatform.isx86_64 "bigger-stream-preview";
       settings."message-logger" = {
         inherit (config.programs.nixcord.config.plugins.messageLogger) ignoreSelf ignoreBots;
       };
