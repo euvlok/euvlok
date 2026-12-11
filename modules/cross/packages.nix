@@ -88,10 +88,10 @@ let
       ;
 
     inherit (pkgs.unstable)
+      ffmpeg-full
       imagemagick
       mediainfo
       ;
-    inherit (pkgs.stable) ffmpeg-full;
 
     # Media
     inherit (pkgs.eupkgs)
