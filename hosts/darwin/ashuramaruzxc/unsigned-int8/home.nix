@@ -105,22 +105,24 @@ let
   socialPackages = lib.attrsets.attrValues {
     inherit (pkgs)
       signal-desktop
+      telegram-desktop
       whatsapp-for-mac
       ;
-    inherit (pkgs.stable) telegram-desktop;
   };
 
   multimediaPackages = lib.attrsets.attrValues {
-    inherit (pkgs) nicotine-plus qbittorrent;
+    inherit (pkgs)
+      nicotine-plus
+      qbittorrent
+      ;
   };
   productivityPackages = lib.attrsets.attrValues {
     inherit (pkgs)
       anki-bin
+      audacity
       euro-office-desktopeditors
       inkscape
-      # audacity
       ;
-    inherit (pkgs.eupkgs) helium-browser;
   };
 
   authPackages = lib.attrsets.attrValues {
@@ -137,9 +139,9 @@ let
     inherit (pkgs)
       osu-lazer-bin
       prismlauncher
+      ryubing
       winetricks
       ;
-    inherit (pkgs.stable) ryubing;
   };
 
   allPackages =
