@@ -27,12 +27,12 @@ in
       systemd-boot = {
         enable = true;
         # Keep rollback entries bounded without exposing an interactive
-        # kernel command editor.
+        # kernel command editor
         configurationLimit = lib.modules.mkDefault 10;
         editor = lib.modules.mkDefault false;
       }
       # bootCounting is newer than the release branch used by the Raspberry
-      # Pi host. Enable it when the evaluating Nixpkgs provides the option.
+      # Pi host. Enable it when the evaluating Nixpkgs provides the option
       // lib.attrsets.optionalAttrs bootCountingSupported {
         bootCounting.enable = lib.modules.mkDefault true;
       };

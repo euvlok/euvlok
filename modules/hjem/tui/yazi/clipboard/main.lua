@@ -1,8 +1,8 @@
--- Copy selected or hovered files to the system clipboard.
+-- Copy selected or hovered files to the system clipboard
 --
 -- Linux file managers disagree on clipboard metadata. The standard baseline is
 -- text/uri-list; GNOME/Nautilus expects x-special/gnome-copied-files. macOS
--- uses AppKit file URLs so Finder sees files rather than a blob of path text.
+-- uses AppKit file URLs so Finder sees files rather than a blob of path text
 
 local M = {}
 
@@ -14,7 +14,7 @@ M.getenv = os.getenv
 
 local state = ya.sync(function()
 	-- Values returned by ya.sync must not contain Yazi userdata. Both `File` and
-	-- `Url` are scoped userdata, so serialize them while the sync context is live.
+	-- `Url` are scoped userdata, so serialize them while the sync context is live
 	local paths = {}
 	for _, file in pairs(cx.active.selected) do
 		paths[#paths + 1] = tostring(file.url or file)
@@ -195,7 +195,7 @@ end
 
 function M.copy_macos_files(paths)
 	-- pbcopy only publishes text. AppKit's NSPasteboardWriting implementation for
-	-- NSURL publishes one public.file-url item per path, which Finder can paste.
+	-- NSURL publishes one public.file-url item per path, which Finder can paste
 	local script = [[
 ObjC.import("AppKit")
 function run(argv) {
@@ -268,7 +268,7 @@ function M.copy_linux(paths, args)
 	local wayland = M.env("WAYLAND_DISPLAY") ~= ""
 	local x11 = M.env("DISPLAY") ~= ""
 	-- Try the active display protocol first. Trying both also handles XWayland and
-	-- sparse environments where the session variables were not propagated.
+	-- sparse environments where the session variables were not propagated
 	local protocols = wayland and { "wayland", "x11" } or { "x11", "wayland" }
 	if not wayland and not x11 then
 		protocols = { "wayland", "x11" }

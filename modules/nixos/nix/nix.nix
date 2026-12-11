@@ -2,7 +2,7 @@
 {
 
   # Determinate's module redirects the NixOS-generated configuration to the
-  # supported /etc/nix/nix.custom.conf include.
+  # supported /etc/nix/nix.custom.conf include
   determinate.enable = true;
 
   nix = {
@@ -10,7 +10,7 @@
     daemonIOSchedPriority = lib.modules.mkDefault 7;
 
     # Determinate Nix 3.21 makes store optimisation multi-threaded. Running it
-    # periodically avoids imposing the cost on every build.
+    # periodically avoids imposing the cost on every build
     optimise = {
       automatic = true;
       dates = [ "weekly" ];

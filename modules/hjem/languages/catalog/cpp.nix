@@ -2,7 +2,7 @@
 let
   llvmPackages = pkgs.unstable.llvmPackages_latest;
   clangdArguments = [
-    # Query only the selected compiler wrappers for SDK and standard-library headers.
+    # Query only the selected compiler wrappers for SDK and standard-library headers
     "--query-driver=${lib.meta.getExe' llvmPackages.clang "clang"},${lib.meta.getExe' llvmPackages.clang "clang++"}"
   ];
 in

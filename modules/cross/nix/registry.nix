@@ -44,7 +44,7 @@ in
         {
           nix = {
             # Lock only the explicitly selected inputs while preserving
-            # unrelated host registry entries.
+            # unrelated host registry entries
             inherit registry;
             settings.nix-path = nixPathEntries;
           };

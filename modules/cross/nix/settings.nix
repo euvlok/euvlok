@@ -14,9 +14,9 @@ let
 
     # Preserve Determinate Nix's managed caches. nix.custom.conf is included
     # from its generated nix.conf, so bare list settings would replace the
-    # managed values instead of extending them.
+    # managed values instead of extending them
     #
-    # Let remote builders use the same binary caches as the coordinator.
+    # Let remote builders use the same binary caches as the coordinator
     builders-use-substitutes = true;
     extra-substituters = [
       "https://catppuccin.cachix.org"
@@ -44,17 +44,17 @@ in
     if isDarwin then
       {
         # The Determinate nix-darwin module disables nix-darwin's Nix config
-        # writer. Put all custom settings in its supported include instead.
+        # writer. Put all custom settings in its supported include instead
         determinateNix.customSettings = settings;
       }
     else
       {
         nix.settings = settings // {
-          # Do not mix the global registry with the locked per-host registry.
+          # Do not mix the global registry with the locked per-host registry
           flake-registry = "";
         };
 
-        # Channels are imperative state; flake inputs are the source of truth.
+        # Channels are imperative state; flake inputs are the source of truth
         nix.channel.enable = false;
       };
 }

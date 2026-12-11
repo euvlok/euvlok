@@ -31,7 +31,7 @@ in
       useGlobalPkgs = true;
       discord.krisp.enable = true;
       discord.vencord.enable = true;
-      discord.openASAR.enable = true; # openASAR currently breaks discord on linux. Waiting for upstream patch before re-enabling.
+      discord.openASAR.enable = true; # openASAR currently breaks discord on linux. Waiting for upstream patch before re-enabling
       # Phoenix installs beside the Electron client, and Sunbird carries the
       # plugins that Phoenix can run
       discord.phoenix = {

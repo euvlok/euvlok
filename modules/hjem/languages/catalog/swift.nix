@@ -6,7 +6,7 @@
       swift-format
       sourcekit-lsp
       ;
-    # The Darwin toolchain also ships clang. Prefer the standalone C++ wrapper.
+    # The Darwin toolchain also ships clang. Prefer the standalone C++ wrapper
     swift =
       if pkgs.stdenv.hostPlatform.isDarwin then
         lib.meta.setPrio (pkgs.unstable.llvmPackages_latest.clang.meta.priority + 1) pkgs.unstable.swift

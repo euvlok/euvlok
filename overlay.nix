@@ -261,7 +261,7 @@ in
 lib.fixedPoints.composeManyExtensions [
   # Establish the independent package sets before overlays that inspect or
   # extend the final package set. This keeps stdenv evaluation acyclic on
-  # custom platform bootstraps such as nixos-raspberrypi.
+  # custom platform bootstraps such as nixos-raspberrypi
   stableOverlay
   unstableOverlay
   eupkgsOverlay

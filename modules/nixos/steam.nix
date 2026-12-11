@@ -9,7 +9,7 @@
 
   config = lib.modules.mkIf config.euvlok.nixos.steam.enable {
     # nixpkgs.config replaces lists, so preserve host-specific exceptions while
-    # allowing the NW.js runtime required by games using its bundled Chromium.
+    # allowing the NW.js runtime required by games using its bundled Chromium
     nixpkgs.config.allowInsecurePredicate =
       pkg:
       lib.lists.elem (pkg.name or "${pkg.pname}-${pkg.version}") (

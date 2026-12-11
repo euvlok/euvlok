@@ -32,7 +32,7 @@
       }
     )
     // (lib.attrsets.optionalAttrs config.euvlok.nixos.gui.wlrootsWorkarounds {
-      # Hardware cursor and atomic mode escape hatches for wlroots compositors.
+      # Hardware cursor and atomic mode escape hatches for wlroots compositors
       WLR_NO_HARDWARE_CURSORS = "1";
       WLR_DRM_NO_ATOMIC = "1";
     })
