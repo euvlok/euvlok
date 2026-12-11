@@ -7,5 +7,6 @@
     };
   };
 
-  rum.programs.ghostty.settings.font-family = lib.modules.mkIf config.euvlok.home.codex.enable "Hack Nerd Font Mono";
+  rum.programs.ghostty.settings.font-family =
+    lib.modules.mkIf config.euvlok.home.codex.enable "Hack Nerd Font Mono";
 }

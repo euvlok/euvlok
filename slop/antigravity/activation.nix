@@ -99,8 +99,7 @@ in
     };
 
     programs.antigravity-cli.permissions =
-      lib.modules.mkIf
-        (hasDefaultPermissions && !app.mutableSettings && !(app.settings ? permissions))
+      lib.modules.mkIf (hasDefaultPermissions && !app.mutableSettings && !(app.settings ? permissions))
         {
           allow = lib.modules.mkDefault effectiveDefaultPermissions.allow;
           ask = lib.modules.mkDefault effectiveDefaultPermissions.ask;

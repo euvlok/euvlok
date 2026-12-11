@@ -67,7 +67,9 @@ let
     :::
   */
   generic = server: lib.attrsets.removeAttrs server [ "codex" ];
-  ompServers = lib.attrsets.mapAttrs (_: server: (import ../lib.nix).mcpTransport (generic server)) servers;
+  ompServers = lib.attrsets.mapAttrs (
+    _: server: (import ../lib.nix).mcpTransport (generic server)
+  ) servers;
   /**
     Add overridable Codex defaults to the shared MCP server settings
 

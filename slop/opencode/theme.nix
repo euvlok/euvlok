@@ -1,7 +1,21 @@
-{ config, lib, options, ... }:
+{
+  config,
+  lib,
+  options,
+  ...
+}:
 let
   cfg = config.catppuccin.opencode;
-  theme = if lib.elem cfg.flavor [ "frappe" "macchiato" ] then "catppuccin-${cfg.flavor}" else "catppuccin";
+  theme =
+    if
+      lib.elem cfg.flavor [
+        "frappe"
+        "macchiato"
+      ]
+    then
+      "catppuccin-${cfg.flavor}"
+    else
+      "catppuccin";
   v2 = lib.versionAtLeast (lib.getVersion config.programs.opencode.package) "2.0.0";
 in
 {
