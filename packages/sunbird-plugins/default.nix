@@ -31,7 +31,7 @@ let
     text = ''
       cd "$(git rev-parse --show-toplevel)"
       version=$(nix eval --raw --impure --no-write-lock-file --expr '
-        (builtins.getFlake (toString ./.)).inputs.nixcord.packages.${stdenvNoCC.hostPlatform.system}.sunbird.version
+        (builtins.getFlake ("git+file://" + toString ./.)).inputs.nixcord.packages.${stdenvNoCC.hostPlatform.system}.sunbird.version
       ')
       version="''${version%%-unstable-*}"
       directory=packages/sunbird-plugins
