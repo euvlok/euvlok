@@ -6,16 +6,18 @@
   operation ? "merge",
 }:
 let
-  python = pkgs.python3.withPackages (
-    p:
-    lib.optional (format == "json5") p.json5
-    ++ lib.optional (format == "toml") p.tomli-w
-    ++ lib.optional (format == "yaml") p.pyyaml
-  );
-  source = (pkgs.formats.json { }).generate "managed-settings.json" value;
+  library =
+    {
+      json5 = "json5";
+      toml = "tomli-w";
+      yaml = "pyyaml";
+    }
+    .${format} or null;
+  python = if library == null then pkgs.python3 else pkgs.python3.withPackages (p: [ p.${library} ]);
+  source = pkgs.writeText "managed-settings.json" (lib.strings.toJSON value);
 in
 lib.escapeShellArgs [
-  "${python}/bin/python3"
+  python.interpreter
   "${./mutable-settings.py}"
   format
   operation
