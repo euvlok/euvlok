@@ -94,12 +94,13 @@
   };
 
   networking = {
-    computerName = "Marie's Macbook Pro 16 M4 Max unsigned-int8";
+    computerName = "Maria's Macbook Pro 16 M4 Max unsigned-int8";
     hostName = "unsigned-int8";
     localHostName = "unsigned-int8";
     knownNetworkServices = [
       "Ethernet"
       "Thunderbolt Bridge"
+      "USB 10/100/1G/2.5G LAN"
       "Wi-Fi"
     ];
   };
