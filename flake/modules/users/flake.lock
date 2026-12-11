@@ -3,11 +3,11 @@
     "ai": {
       "flake": false,
       "locked": {
-        "lastModified": 1796825400,
-        "narHash": "sha256-h3U2TLN8rcEnn9HNzvYTE+z8ppOXbGPujGhU+vtTz60=",
+        "lastModified": 1796902335,
+        "narHash": "sha256-h575dEnGLWIkILKENxpACAf+Gjoj2dpTodi7uzPPjiY=",
         "owner": "4evy",
         "repo": "ai",
-        "rev": "ccbf560fae16dd029bbd95a464dfac954393c60e",
+        "rev": "c63388a165ef9039b4d869e4c7a89c8db30e48ca",
         "type": "github"
       },
       "original": {
@@ -68,17 +68,17 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796823900,
-        "narHash": "sha256-G9c+FCMeaaMpVwr0K1UebWUF0nMk8R+tSgFrpRYhnz8=",
+        "lastModified": 1796827793,
+        "narHash": "sha256-5qLQ0u7N4jt1+xb+gbPTEE+UK8WcD308i9HK1iVGBfk=",
         "owner": "4evy",
         "repo": "ghidra-nix",
-        "rev": "f12d344b7a9d95edc25701e6ec87e83bc78c8f91",
+        "rev": "ccf79d27b54798fedd6cb5db82afab1ae81414eb",
         "type": "github"
       },
       "original": {
         "owner": "4evy",
         "repo": "ghidra-nix",
-        "rev": "f12d344b7a9d95edc25701e6ec87e83bc78c8f91",
+        "rev": "ccf79d27b54798fedd6cb5db82afab1ae81414eb",
         "type": "github"
       }
     },

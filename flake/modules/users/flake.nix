@@ -129,7 +129,7 @@
     };
     ai-crane.url = "github:ipetkov/crane/5b11710bb76ad7a97764dc630775a89d34d8c019";
     ai-ghidra-nix = {
-      url = "github:4evy/ghidra-nix/f12d344b7a9d95edc25701e6ec87e83bc78c8f91";
+      url = "github:4evy/ghidra-nix/ccf79d27b54798fedd6cb5db82afab1ae81414eb";
       inputs.flake-parts.follows = "users-flake-parts";
     };
     ai-nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1135301.9166c1c574e3/nixexprs.tar.zst";
