@@ -211,13 +211,16 @@ in
     ];
     ports = [ "172.16.31.1:9091:9091/tcp" ];
     log-driver = "journald";
+    devices = [ "/dev/net/tun" ];
+    capabilities = {
+      NET_BIND_SERVICE = false;
+      NET_ADMIN = true;
+      MKNOD = true;
+    };
+    networks = [ "transmission_openvpn-default" ];
     extraOptions = [
-      "--device=/dev/net/tun"
-      "--cap-drop=NET_BIND_SERVICE"
-      "--cap-add=NET_ADMIN,MKNOD"
       "--security-opt=no-new-privileges"
       "--network-alias=transmission-ovpn"
-      "--network=transmission_openvpn-default"
     ];
   };
   systemd.services."podman-transmission_private" = {
