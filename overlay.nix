@@ -81,7 +81,7 @@ let
 
     # Examples
     :::{.example}
-    ## Pass sigtool codesign to Darwin LLDB 23.1.5
+    ## Pass sigtool codesign to Darwin LLDB 23
 
     ```nix
     (packageFixesOverlay final prev).llvmPackages_latest.lldb
@@ -111,12 +111,7 @@ let
         let
           llvm = prev.llvmPackages_latest;
         in
-        if
-          lib.lists.elem llvm.lldb.version [
-            "23.1.3"
-            "23.1.5"
-          ]
-        then
+        if lib.versions.major llvm.lldb.version == "23" then
           llvm
           // {
             lldb = llvm.lldb.overrideAttrs (old: {
