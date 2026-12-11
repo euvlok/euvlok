@@ -190,23 +190,22 @@ in
         assertions = [
           {
             assertion =
-              lib.length profiles == lib.length (lib.unique (map (p: p.id) profiles))
-              && lib.length (lib.filter (p: p.isDefault) profiles) == 1;
+              lib.lists.allUnique (map (p: p.id) profiles) && lib.lists.count (p: p.isDefault) profiles == 1;
             message = "${name} needs unique profile IDs and exactly one default profile";
           }
         ];
         files = lib.mkMerge (
           [
             {
-              "${cfg.configPath}/profiles.ini".text = lib.generators.toINI { } (
-                sections
-                // {
+              "${cfg.configPath}/profiles.ini" = {
+                generator = lib.generators.toINI { };
+                value = sections // {
                   General = {
                     StartWithLastProfile = 1;
                   }
                   // lib.optionalAttrs (!darwin) { Version = 2; };
-                }
-              );
+                };
+              };
             }
           ]
           ++ map (

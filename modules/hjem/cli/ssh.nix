@@ -13,15 +13,17 @@ let
     lib.types.int
     lib.types.bool
   ];
-  render = value: if builtins.isBool value then lib.boolToYesNo value else toString value;
+  directives = lib.generators.toKeyValue {
+    indent = "  ";
+    listsAsDuplicateKeys = true;
+    mkKeyValue =
+      key: value: "${key} ${if lib.trivial.isBool value then lib.boolToYesNo value else toString value}";
+  };
   hostBlock =
     name:
-    lib.concatLines (
-      [ (if lib.hasPrefix "Match " name || lib.hasPrefix "Host " name then name else "Host ${name}") ]
-      ++ lib.concatLists (
-        lib.mapAttrsToList (key: val: map (v: "  ${key} ${render v}") (lib.toList val)) cfg.settings.${name}
-      )
-    );
+    (if lib.hasPrefix "Match " name || lib.hasPrefix "Host " name then name else "Host ${name}")
+    + "\n"
+    + directives cfg.settings.${name};
   # SSH uses the first matching setting, so defaults must be last
   names = lib.remove "*" (builtins.attrNames cfg.settings) ++ lib.optional (cfg.settings ? "*") "*";
   socket =

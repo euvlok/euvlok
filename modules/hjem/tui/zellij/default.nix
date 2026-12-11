@@ -52,9 +52,12 @@ in
 
   config = lib.mkIf config.programs.zellij.enable {
     packages = [ pkgs.zellij ];
-    xdg.config.files."zellij/config.kdl".text = lib.concatLines (
-      lib.mapAttrsToList (k: v: "${k} ${builtins.toJSON v}") config.programs.zellij.settings
-    );
+    xdg.config.files."zellij/config.kdl" = {
+      generator = lib.generators.toKeyValue {
+        mkKeyValue = key: value: "${key} ${lib.strings.toJSON value}";
+      };
+      value = config.programs.zellij.settings;
+    };
     environment.sessionVariables =
       lib.mkIf
         (
