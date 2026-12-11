@@ -57,6 +57,7 @@
       "description": "Keep the exact FlakeHub release and the CI installer on the same Determinate version",
       "managerFilePatterns": [
         "/^flake\\/modules\\/inputs\\/core\\.nix$/",
+        "/^devenv\\.yaml$/",
         "/^\\.github\\/actions\\/nix\\/action\\.yml$/"
       ],
       "matchStrings": [
@@ -138,7 +139,9 @@
           "flake/modules/inputs/core.nix",
           "flake.nix",
           "flake/modules/users/flake.nix",
-          "flake.lock"
+          "flake.lock",
+          "devenv.yaml",
+          "devenv.lock"
         ],
         "executionMode": "branch"
       }

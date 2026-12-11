@@ -1,9 +1,13 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
 }:
+let
+  determinateNix = inputs.determinate.inputs.nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
   name = "euvlok development shell";
 
@@ -24,8 +28,24 @@
         time
         ;
     }
+    ++ [ determinateNix ]
     # The prefetch tool is for maintenance, not the development checks
-    ++ lib.lists.optional (!config.devenv.isTesting) pkgs.nix-prefetch-github;
+    ++ lib.lists.optional (!config.devenv.isTesting) (
+      pkgs.nix-prefetch-github.override {
+        nix = determinateNix;
+      }
+    );
+
+  enterTest = ''
+    nix_version="$(nix --version)"
+    case "$nix_version" in
+      "nix (Determinate Nix "*) ;;
+      *)
+        echo "Expected Determinate Nix in development shell, got: $nix_version" >&2
+        exit 1
+        ;;
+    esac
+  '';
 
   git-hooks = {
     excludes = [ ".devenv" ];

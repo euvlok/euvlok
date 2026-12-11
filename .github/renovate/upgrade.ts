@@ -22,6 +22,7 @@ const tasks = new Map<string, Task>([
       commands: [
         { command: "nix", args: ["run", ".#write-flake"] },
         { command: "nix", args: ["flake", "update", "determinate"] },
+        { command: "devenv", args: ["update", "determinate"] },
       ],
     },
   ],
