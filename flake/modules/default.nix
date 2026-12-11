@@ -81,13 +81,13 @@ in
     ];
 
     users = {
-      # Use the whole source tree so the contributor flake can import slop
-      extraInputsFlake =
-        let
-          inherit (inputs.self) narHash;
-          outPath = lib.strings.unsafeDiscardStringContext inputs.self.outPath;
-        in
-        "path:${outPath}?dir=flake/modules/users&narHash=${lib.strings.escapeURL narHash}";
+      # Use the whole source tree so the contributor flake can import slop;
+      # load via flake-compat to avoid Determinate Nix 3.21.9's nested ?dir= bug
+      extraInputs =
+        (import (inputs.flake-parts + "/vendor/flake-compat") {
+          src = "${inputs.self}/flake/modules/users";
+          system = throw "operating flake-compat in pure mode; system not allowed to be used";
+        }).outputs.inputs;
       module.imports = [ ./users/default.nix ];
     };
   };
