@@ -3,7 +3,7 @@
   fetchurl,
   fetchzip,
   nix-update-script,
-  stdenvNoCC,
+  runCommand,
 }:
 let
   # renovate: datasource=github-tags depName=nvidia-driver packageName=NVIDIA/open-gpu-kernel-modules
@@ -73,18 +73,7 @@ let
       pname,
       src,
     }:
-    stdenvNoCC.mkDerivation {
-      inherit pname version src;
-      dontUnpack = true;
-      dontConfigure = true;
-      dontBuild = true;
-      dontFixup = true;
-      installPhase = ''
-        runHook preInstall
-        mkdir -p "$out"
-        runHook postInstall
-      '';
-    };
+    runCommand "${pname}-${version}" { inherit pname version src; } ''mkdir -p "$out"'';
 
 in
 (mkPin {
