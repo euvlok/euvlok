@@ -15,6 +15,7 @@ let
   };
 
   userModules = [
+    ../../../../slop/hosts/ashuramaruzxc/unsigned-int8.nix
     {
       programs.ssh.settings = {
         "Match host tenjin.com localnetwork 192.168.50.0/24" = {
@@ -46,8 +47,6 @@ let
       rum.programs.mpv.enable = true;
       programs.nh.enable = true;
       euvlok.home = {
-        antigravity-cli.enable = true;
-        codex.enable = true;
         firefox = {
           zen-browser.enable = true;
           defaultSearchEngine = "kagi";

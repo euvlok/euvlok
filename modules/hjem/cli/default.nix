@@ -1,6 +1,6 @@
 {
   imports = [
-    (import ../../../slop.nix).hjem.cli
+    ../../../slop
     ./devenv.nix
     ./direnv.nix
     ./fastfetch

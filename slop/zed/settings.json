@@ -1,0 +1,28 @@
+{
+  "auto_install_extensions": {
+    "mcp-server-context7": false,
+    "mcp-server-github": false
+  },
+  "agent": {
+    "default_profile": "write",
+    "dock": "right",
+    "model_parameters": [],
+    "sandbox_permissions": { "allow_unsandboxed": true },
+    "show_turn_stats": true,
+    "threads_sidebar": { "position": "right" },
+    "use_modifier_to_send": true
+  },
+  "agent_servers": {
+    "Antigravity": {
+      "default_config_options": {
+        "model": "gemini-4-neon",
+        "mode": "auto",
+        "thought_level": "high"
+      },
+      "default_mode": "auto",
+      "favorite_config_option_values": { "model": ["gemini-pro-orchestrator-neon"] }
+    }
+  },
+  "disable_ai": false,
+  "edit_predictions": { "provider": "zed" }
+}

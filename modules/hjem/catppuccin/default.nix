@@ -35,9 +35,11 @@ in
 {
   imports = [
     (lib.modules.importApply ./options.nix { inherit euvlokInputs; })
-    (import ../../../slop.nix).hjem.catppuccin
-    ./firefox.nix
-    ./zen-browser.nix
+    ../../../slop/antigravity/theme.nix
+    ../../../slop/codex/theme.nix
+    ../../../slop/opencode/theme.nix
+    ./firefox/firefox.nix
+    ./zen.nix
   ];
 
   config = lib.mkIf (enable && autoEnable) (

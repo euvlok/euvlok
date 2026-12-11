@@ -81,7 +81,13 @@ in
     ];
 
     users = {
-      extraInputsFlake = ./users;
+      # Use the whole source tree so the contributor flake can import slop
+      extraInputsFlake =
+        let
+          inherit (inputs.self) narHash;
+          outPath = lib.strings.unsafeDiscardStringContext inputs.self.outPath;
+        in
+        "path:${outPath}?dir=flake/modules/users&narHash=${lib.strings.escapeURL narHash}";
       module.imports = [ ./users/default.nix ];
     };
   };

@@ -13,7 +13,7 @@ let
   // lib.optionalAttrs (config.rum.programs.starship.enable or false) { starship = ""; };
   plugins = {
     inherit (pkgs.unstable.yaziPlugins) diff smart-enter smart-paste;
-    system-clipboard = ./system-clipboard.yazi;
+    system-clipboard = ./clipboard;
   }
   // lib.mapAttrs (name: _: pkgs.unstable.yaziPlugins.${name}) setup;
 in

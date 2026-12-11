@@ -6,7 +6,7 @@
 }:
 let
   inherit (import ../lib.nix) mkSettingsDefaults;
-  inherit (import ./lib.nix) codexLib;
+  codexLib = import ./lib.nix;
 
   cfg = config.euvlok.home.codex;
   isDarwin = pkgs.stdenvNoCC.hostPlatform.isDarwin;
@@ -27,7 +27,7 @@ let
     else if chatgptPackage != null then
       chatgptPackage
     else
-      pkgs.callPackage ../chatgpt.nix { };
+      pkgs.callPackage ../chatgpt/package.nix { };
 
   resources = cfg.desktop.resourcesPath;
   desktopAvailable = cfg.desktop.enable && resources != null;
@@ -173,7 +173,7 @@ in
     };
     pluginsPackage = lib.options.mkOption {
       type = lib.types.package;
-      default = pkgs.callPackage ./bundled-plugins.nix {
+      default = pkgs.callPackage ./plugins.nix {
         chatgpt = bundledChatgpt;
         helium = heliumEnabled;
         inherit marketplaceName;

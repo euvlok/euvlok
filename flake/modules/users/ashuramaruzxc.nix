@@ -8,7 +8,7 @@ let
   personalModule = ../../../hosts/hjem/ashuramaruzxc;
   sharedHomeModule = config.flake.hjemModules.default;
   sharedNixosModule = config.flake.nixosModules.default;
-  tenjinCaModule = ../../../hosts/shared/tenjin-ca.nix;
+  tenjinCaModule = ../../../hosts/shared/tenjin.nix;
   catppuccinModule = lib.modules.importApply ../../../hosts/hjem/ashuramaruzxc/catppuccin.nix {
     catppuccinGtkModule = config.flake.hjemModules.catppuccin-gtk;
   };
@@ -16,36 +16,14 @@ let
     { euvlokData, ... }:
     {
       nixpkgs.overlays = [
-        (import ../../../hosts/hjem/ashuramaruzxc/jetbrains.nix {
+        (import ../../../hosts/hjem/ashuramaruzxc/jetbrains/jetbrains.nix {
           inherit euvlokData;
           jetbrainsPlugins = inputs.nix-jetbrains-plugins;
         })
       ];
     };
 
-  aiToolsModule = {
-    nixpkgs.overlays = [
-      (final: _: {
-        aiTools = import ../../../packages/ai-tools.nix {
-          inherit inputs;
-          inherit (final.stdenv.hostPlatform) system;
-        };
-      })
-    ];
-    hjem.users.ashuramaru =
-      { pkgs, ... }:
-      {
-        imports = [
-          (lib.modules.importApply ../../../hosts/hjem/ashuramaruzxc/ai.nix { inherit (inputs) ai; })
-        ];
-        sops.secrets = {
-          context7_api_key = { };
-          forjego_tenjin = { };
-        };
-        euvlok.home.antigravity-cli.package = pkgs.eupkgs.antigravity-cli;
-        packages = [ pkgs.eupkgs.omp ];
-      };
-  };
+  aiToolsModule = import ../../../slop/hosts/ashuramaruzxc/tools.nix { inherit inputs lib; };
 
   /**
     Build the selected cursor theme with its converter isolated on Python 3.14

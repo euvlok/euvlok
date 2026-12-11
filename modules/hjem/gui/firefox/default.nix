@@ -66,8 +66,8 @@ in
   imports = [
     (lib.modules.importApply ../tweezle.nix { inherit euvlokInputs; })
     ./profiles.nix
-    (lib.modules.importApply ./zen-browser.nix { inherit euvlokInputs; })
-    (lib.modules.importApply ./extension-policies.nix { inherit euvlokInputs; })
+    (lib.modules.importApply ./zen.nix { inherit euvlokInputs; })
+    (lib.modules.importApply ./policies.nix { inherit euvlokInputs; })
     ./tweezle.nix
   ];
 

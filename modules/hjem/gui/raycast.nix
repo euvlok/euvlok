@@ -51,7 +51,7 @@ in
 {
   imports = [
     (raycast + "/nix/modules/common.nix")
-    (import ../../../slop.nix).hjem.raycast
+    ../../../slop/raycast.nix
   ];
 
   packages = lib.mkIf cfg.enable [ cfg.package ];

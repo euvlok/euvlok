@@ -19,5 +19,5 @@
   packages = [
     pkgs.euro-office-desktopeditors
   ]
-  ++ lib.lists.optional (!config.euvlok.home.antigravity-cli.enable) pkgs.antigravity-cli;
+  ++ import ../../../slop/hosts/bigshaq9999/packages.nix { inherit config lib pkgs; };
 }

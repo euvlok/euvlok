@@ -12,6 +12,7 @@
     imports = [
       sharedModule
       personalModule
+      ../../../../slop/hosts/bigshaq9999/faputa.nix
       (lib.modules.importApply ../../../../modules/hjem/gui/raycast.nix {
         avatarId = "97749920";
         fallbackName = "nanachi-gh";
@@ -32,9 +33,6 @@
     rum.programs.mpv.enable = true;
     programs.nh.enable = true;
     euvlok.home = {
-      antigravity-cli.enable = true;
-      claude-code.enable = true;
-      codex.enable = true;
       chromium = {
         enable = true;
         browser = "helium-browser";
@@ -95,7 +93,6 @@
 
       # Utilities
       inherit (pkgs)
-        chatgpt
         qbittorrent
         anki-bin # Japenis
         audacity
@@ -104,10 +101,7 @@
         yubikey-manager # OTP
         ;
 
-      inherit (pkgs.eupkgs)
-        helium-browser
-        opencode
-        ;
+      inherit (pkgs.eupkgs) helium-browser;
 
       # Gaming
       inherit (pkgs) prismlauncher rbw;

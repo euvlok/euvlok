@@ -48,14 +48,12 @@ in
       personalModule
       ../../../hjem/ashuramaruzxc/graphics.nix
       ../../../hjem/ashuramaruzxc/workstation.nix
-      (lib.modules.importApply ./codex-desktop.nix { inherit codexDesktop; })
+      (lib.modules.importApply ../../../../slop/hosts/ashuramaruzxc/unsigned-int32.nix {
+        inherit codexDesktop;
+      })
       cursorModule
     ];
-    euvlok.home = {
-      antigravity-cli.enable = true;
-      codex.enable = true;
-      nixcord.enable = true;
-    };
+    euvlok.home.nixcord.enable = true;
     sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml;
     packages = allPackages ++ [ easyeffects ];
     systemd.services.easyeffects = {

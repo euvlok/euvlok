@@ -70,7 +70,6 @@ let
     };
     darwin = import ./darwin.nix {
       inherit applyEuvlokInputs;
-      euvlokInputs = inputs;
     };
     hjem = lib.attrsets.mapAttrs (_: module: {
       imports = [

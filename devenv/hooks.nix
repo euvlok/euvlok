@@ -20,7 +20,7 @@
   shellcheck.enable = true;
   shfmt = {
     enable = true;
-    files = "^hosts/hjem/ashuramaruzxc/scripts/.*\\.sh$";
+    files = "^hosts/hjem/ashuramaruzxc/video2gif\\.sh$";
     entry = "${lib.meta.getExe pkgs.shfmt} -d -i 2 -ci -bn";
   };
   statix.enable = true;

@@ -15,13 +15,13 @@
   catppuccin-gtk = {
     imports = [
       (applyEuvlokInputs ../../../modules/hjem/os)
-      ../../../modules/hjem/catppuccin-gtk.nix
+      ../../../modules/hjem/catppuccin/gtk.nix
     ];
   };
   sops = applyEuvlokInputs ../../../modules/hjem/sops.nix;
   slop.imports = [
     ../../../modules/hjem/shell/alias-options.nix
-    (import ../../../slop.nix).hjem.cli
+    ../../../slop
   ];
   cli.imports = [
     ../../../modules/hjem/shell/alias-options.nix

@@ -1,21 +1,18 @@
 { pkgs, lib, ... }:
 let
-  video2gif = pkgs.writeShellApplication {
-    name = "video2gif";
-    runtimeInputs = [
-      pkgs.coreutils
-      pkgs.fd
-      pkgs.ffmpeg
-      pkgs.gifski
-      pkgs.parallel
-    ];
-    text = lib.trivial.readFile ./scripts/video2gif.sh;
-  };
-  video2gifSimple = pkgs.writeShellApplication {
-    name = "video2gif_simple";
-    runtimeInputs = [ video2gif ];
-    text = lib.trivial.readFile ./scripts/video2gif_simple.sh;
-  };
+  mkVideo2gif =
+    name:
+    pkgs.writeShellApplication {
+      inherit name;
+      runtimeInputs = [
+        pkgs.coreutils
+        pkgs.fd
+        pkgs.ffmpeg
+        pkgs.gifski
+        pkgs.parallel
+      ];
+      text = lib.trivial.readFile ./video2gif.sh;
+    };
 
   editor = {
     nvim = "ms";
@@ -69,8 +66,8 @@ let
   };
 
   scripts = {
-    video2gif = lib.meta.getExe' video2gif "video2gif";
-    video2gif_simple = lib.meta.getExe' video2gifSimple "video2gif_simple";
+    video2gif = lib.meta.getExe' (mkVideo2gif "video2gif") "video2gif";
+    video2gif_simple = lib.meta.getExe' (mkVideo2gif "video2gif_simple") "video2gif_simple";
   };
 
   darwin = lib.attrsets.optionalAttrs pkgs.stdenvNoCC.hostPlatform.isDarwin {

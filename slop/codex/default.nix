@@ -1,48 +1,19 @@
 {
-  config,
-  lib,
   pkgs,
+  lib,
+  config,
   ...
 }:
 let
-  inherit (import ../lib.nix) mkSettingsDefaults writePython315;
-  inherit (import ./lib.nix) codexLib codexSettings;
-
+  codexLib = import ./lib.nix;
+  inherit (import ../lib.nix) mkSettingsDefaults;
+  codexSettings = import ./settings.nix;
   cfg = config.euvlok.home.codex;
   inherit (codexLib { inherit config lib pkgs; }) configDir environment;
-
-  launcherScript = writePython315 pkgs "codex-launcher.py" {
-    flakeIgnore = [
-      "E501"
-      "W503"
-    ];
-  } ./launcher.py;
-
-  launcherExecutable = pkgs.writeShellApplication {
-    name = "codex";
-    meta.mainProgram = "codex";
-    runtimeEnv = {
-      CODEX_REAL_BIN = lib.meta.getExe cfg.package;
-      CODEX_HOME = configDir;
-    };
-    text = ''
-      exec ${launcherScript} "$@"
-    '';
+  launcher = import ./launcher.nix {
+    inherit configDir lib pkgs;
+    inherit (cfg) package;
   };
-
-  launcher = pkgs.symlinkJoin {
-    name = "codex-euvlok";
-    version = lib.strings.getVersion cfg.package;
-    paths = [ cfg.package ];
-    postBuild = ''
-      # Replace only the original executable in the joined tree
-      ln -sfn ${lib.meta.getExe launcherExecutable} "$out/bin/codex"
-    '';
-    meta = cfg.package.meta // {
-      mainProgram = "codex";
-    };
-  };
-
   notify = pkgs.writeShellApplication {
     name = "codex-notify";
     meta.mainProgram = "codex-notify";
@@ -57,9 +28,10 @@ let
 in
 {
   imports = [
-    ./config.nix
+    ./profiles.nix
+    ./writable.nix
     ./desktop.nix
-    ./omp.nix
+    ../omp
   ];
 
   options.euvlok.home.codex = {

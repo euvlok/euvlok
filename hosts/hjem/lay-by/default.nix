@@ -6,7 +6,7 @@ _: {
     ./alacritty.nix
     ./kdeconnect.nix
     ./nixcord.nix
-    ./systemd-slice.nix
+    ./slice.nix
     ./rofi.nix
     ./ssh.nix
   ];

@@ -1,8 +1,4 @@
 let
-  codexEnabled.euvlok.home.codex.enable = true;
-  claudeCodeEnabled.euvlok.home.claude-code.enable = true;
-  antigravityCliEnabled.euvlok.home.antigravity-cli.enable = true;
-
   askSystemCommands = [
     "sudo"
     "rm"
@@ -207,11 +203,8 @@ in
     // server;
 
   inherit
-    antigravityCliEnabled
     askSystemCommands
     askVcsCommands
-    claudeCodeEnabled
-    codexEnabled
     mkSettingsDefaults
     posixEnvType
     wrapWithEnv

@@ -1,7 +1,7 @@
-{ applyEuvlokInputs, euvlokInputs }:
+{ applyEuvlokInputs }:
 {
   default = applyEuvlokInputs ../../../modules/darwin;
-  apple-intelligence = (import ../../../slop.nix).darwin { inherit euvlokInputs; };
+  apple-intelligence = applyEuvlokInputs ../../../slop/apple/intelligence.nix;
   hjem = applyEuvlokInputs ../../../modules/cross/hjem.nix;
   nix = ../../../modules/darwin/nix.nix;
   sops = applyEuvlokInputs ../../../modules/darwin/sops.nix;

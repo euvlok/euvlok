@@ -1,9 +1,9 @@
 _: {
   imports = [
     ### --- networking --- ###
-    ./forgejo.nix
+    ./forgejo/forgejo.nix
     ./nginx.nix
-    ./tenjin-tls.nix
+    ./tls.nix
     ### --- networking --- ###
 
     ### --- utilities --- ###
