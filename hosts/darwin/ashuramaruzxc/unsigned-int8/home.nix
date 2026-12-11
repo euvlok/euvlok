@@ -90,7 +90,6 @@ let
 
   macosPackages = lib.attrsets.attrValues {
     inherit (pkgs)
-      alt-tab-macos
       betterdisplay
       iina
       linearmouse

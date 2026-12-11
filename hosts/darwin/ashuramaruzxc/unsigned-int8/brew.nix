@@ -46,6 +46,7 @@
       "obs"
       ### --- Graphics --- ###
       ### --- Utilities --- ###
+      "alt-tab"
       "forklift"
       "gstreamer-development"
       "gstreamer-runtime"
