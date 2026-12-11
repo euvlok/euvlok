@@ -87,17 +87,17 @@ let
       };
     }
   );
-  enabledLanguages = lib.attrsets.filterAttrs (
-    _: language: language.enable
-  ) config.euvlok.home.languages;
+  enabledLanguages = lib.lists.filter (language: language.enable) (
+    lib.attrsets.attrValues config.euvlok.home.languages
+  );
   enabledLanguagePackages = lib.lists.concatMap (
     language: language.packages ++ language.extraPackages
-  ) (lib.attrsets.attrValues enabledLanguages);
+  ) enabledLanguages;
 in
 {
   imports = [
-    ./mitos.nix
-    ./zed.nix
+    (lib.modules.importApply ./mitos.nix { inherit enabledLanguages; })
+    (lib.modules.importApply ./zed.nix { inherit enabledLanguages; })
   ];
 
   options.euvlok.home = {
