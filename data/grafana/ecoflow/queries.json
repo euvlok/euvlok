@@ -1,0 +1,133 @@
+{
+  "deviceQuery": "label_values({job=\"ecoflow\",__name__=~\"ecolinker_.+\",device!=\"\"}, device)",
+  "queries": {
+    "2": {
+      "A": "{__name__=~\"ecolinker_inv[._]acInVol\",job=\"ecoflow\",device=\"$device\"} > 0",
+      "B": "{__name__=~\"ecolinker_bms_bmsStatus[._]vol\",job=\"ecoflow\",device=\"$device\"}",
+      "E": "{__name__=~\"ecolinker_inv[._]invOutVol\",job=\"ecoflow\",device=\"$device\"} > 0"
+    },
+    "4": {
+      "A": "{__name__=~\"ecolinker_inv[._]inputWatts\",job=\"ecoflow\",device=\"$device\"}",
+      "B": "{__name__=~\"ecolinker_inv[._]outputWatts\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "6": {
+      "A": "{__name__=~\"ecolinker_inv[._]outTemp\",job=\"ecoflow\",device=\"$device\"}",
+      "B": "{__name__=~\"ecolinker_pd[._]carTemp\",job=\"ecoflow\",device=\"$device\"}",
+      "C": "{__name__=~\"ecolinker_bms_bmsStatus[._]temp\",job=\"ecoflow\",device=\"$device\"}",
+      "D": "{__name__=~\"ecolinker_bms_bmsStatus[._]maxCellTemp\",job=\"ecoflow\",device=\"$device\"}",
+      "E": "{__name__=~\"ecolinker_bms_bmsStatus[._]minCellTemp\",job=\"ecoflow\",device=\"$device\"}",
+      "F": "{__name__=~\"ecolinker_bms_bmsStatus[._]maxMosTemp\",job=\"ecoflow\",device=\"$device\"}",
+      "G": "{__name__=~\"ecolinker_bms_bmsStatus[._]minMosTemp\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "8": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]f32ShowSoc\",job=\"ecoflow\",device=\"$device\"} or on(device) {__name__=~\"ecolinker_bms_emsStatus[._]f32LcdShowSoc\",job=\"ecoflow\",device=\"$device\"} or on(device) {__name__=~\"ecolinker_pd[._]soc\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "10": {
+      "C": "abs({__name__=~\"ecolinker_bms_emsStatus[._]chgRemainTime\",job=\"ecoflow\",device=\"$device\"})",
+      "D": "abs({__name__=~\"ecolinker_bms_emsStatus[._]dsgRemainTime\",job=\"ecoflow\",device=\"$device\"})"
+    },
+    "18": {
+      "A": "{__name__=~\"ecolinker_inv[._]acInAmp\",job=\"ecoflow\",device=\"$device\"}",
+      "B": "abs({__name__=~\"ecolinker_bms_bmsStatus[._]amp\",job=\"ecoflow\",device=\"$device\"})",
+      "E": "{__name__=~\"ecolinker_inv[._]invOutAmp\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "21": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]f32ShowSoc\",job=\"ecoflow\",device=\"$device\"} or on(device) {__name__=~\"ecolinker_bms_emsStatus[._]f32LcdShowSoc\",job=\"ecoflow\",device=\"$device\"} or on(device) {__name__=~\"ecolinker_pd[._]soc\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "23": {
+      "A": "{__name__=~\"ecolinker_inv[._]inputWatts\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "24": {
+      "A": "{__name__=~\"ecolinker_inv[._]outputWatts\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "26": {
+      "A": "{__name__=~\"ecolinker_inv[._]acInVol\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "27": {
+      "A": "{__name__=~\"ecolinker_inv[._]invOutVol\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "28": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]vol\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "29": {
+      "A": "{__name__=~\"ecolinker_inv[._]acInAmp\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "30": {
+      "A": "{__name__=~\"ecolinker_inv[._]invOutAmp\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "31": {
+      "A": "abs({__name__=~\"ecolinker_bms_bmsStatus[._]amp\",job=\"ecoflow\",device=\"$device\"})"
+    },
+    "32": {
+      "A": "{__name__=~\"ecolinker_bms_emsStatus[._]dsgRemainTime\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "33": {
+      "A": "{__name__=~\"ecolinker_bms_emsStatus[._]chgRemainTime\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "34": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]remainCap\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "35": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]minCellVol\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "36": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]maxCellVol\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "37": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]fullCap\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "38": {
+      "A": "{__name__=~\"ecolinker_inv[._]outTemp\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "39": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]maxCellTemp\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "40": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]minCellTemp\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "41": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]amp\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "42": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]cycles\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "44": {
+      "A": "{__name__=~\"ecolinker_pd[._]usb1Watts\",job=\"ecoflow\",device=\"$device\"}",
+      "C": "{__name__=~\"ecolinker_pd[._]typec1Watts\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "45": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]vol\",job=\"ecoflow\",device=\"$device\"}",
+      "B": "{__name__=~\"ecolinker_bms_bmsStatus[._]maxCellVol\",job=\"ecoflow\",device=\"$device\"}",
+      "C": "{__name__=~\"ecolinker_bms_bmsStatus[._]minCellVol\",job=\"ecoflow\",device=\"$device\"}"
+    },
+    "46": {
+      "A": "max(up{job=\"ecoflow\"}) or vector(0)"
+    },
+    "48": {
+      "A": "time() - ecolinker_collector_last_invocation{job=\"ecoflow\",device=\"$device\",kind=\"device_parameters\"}"
+    },
+    "55": {
+      "A": "{__name__=~\"ecolinker_mppt[._]inWatts\",job=\"ecoflow\",device=\"$device\"}",
+      "C": "({__name__=~\"ecolinker_mppt[._]inVol\",job=\"ecoflow\",device=\"$device\"} / 1000) * on(device) ({__name__=~\"ecolinker_mppt[._]inAmp\",job=\"ecoflow\",device=\"$device\"} / 1000)"
+    },
+    "61": {
+      "A": "{__name__=~\"ecolinker_mppt[._]inVol\",job=\"ecoflow\",device=\"$device\"} / 1000"
+    },
+    "63": {
+      "A": "{__name__=~\"ecolinker_mppt[._]inAmp\",job=\"ecoflow\",device=\"$device\"} / 1000"
+    },
+    "65": {
+      "A": "{__name__=~\"ecolinker_bms_bmsStatus[._]amp\",job=\"ecoflow\",device=\"$device\"} / 1000"
+    },
+    "67": {
+      "A": "increase({__name__=~\"ecolinker_pd[._]chgSunPower\",job=\"ecoflow\",device=\"$device\"}[$__range])",
+      "B": "increase({__name__=~\"ecolinker_pd[._]chgSunPower\",job=\"ecoflow\",device=\"$device\"}[24h])",
+      "E": "increase({__name__=~\"ecolinker_pd[._]chgSunPower\",job=\"ecoflow\",device=\"$device\"}[7d])",
+      "G": "increase({__name__=~\"ecolinker_pd[._]chgSunPower\",job=\"ecoflow\",device=\"$device\"}[30d])"
+    },
+    "69": {
+      "A": "({__name__=~\"ecolinker_bms_bmsStatus[._]vol\",job=\"ecoflow\",device=\"$device\"} / 1000) * on(device) ({__name__=~\"ecolinker_bms_bmsStatus[._]amp\",job=\"ecoflow\",device=\"$device\"} / 1000)",
+      "B": "({__name__=~\"ecolinker_mppt[._]inVol\",job=\"ecoflow\",device=\"$device\"} / 1000) * on(device) ({__name__=~\"ecolinker_mppt[._]inAmp\",job=\"ecoflow\",device=\"$device\"} / 1000)"
+    }
+  }
+}
