@@ -50,11 +50,6 @@
         )
       );
 
-  sops.secrets.minecraft = {
-    mode = "0640";
-    owner = config.users.users.nginx.name;
-    group = config.users.users.nginx.group;
-  };
   sops.secrets.cloudflare-api_token = {
     mode = "0640";
     owner = config.users.users.acme.name;

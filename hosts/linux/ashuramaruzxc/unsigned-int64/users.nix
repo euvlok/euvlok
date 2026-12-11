@@ -8,15 +8,6 @@
   users.mutableUsers = false;
   users.groups = {
     ashuramaru.gid = config.users.users.ashuramaru.uid;
-    minecraft = {
-      gid = config.users.users.minecraft.uid;
-      members = [
-        "ashuramaru"
-        "minecraft"
-        "nginx"
-      ];
-    };
-    nginx.members = [ "minecraft" ];
     password = {
       gid = config.users.users.password.uid;
       members = [
@@ -31,7 +22,6 @@
       group = "password";
       extraGroups = [ "ashuramaru" ];
     };
-    nginx.extraGroups = [ "minecraft" ];
     root = {
       initialHashedPassword = "";
       openssh.authorizedKeys.keys = config.users.users.ashuramaru.openssh.authorizedKeys.keys ++ [
@@ -49,7 +39,6 @@
         "ashuramaru"
         "wheel"
         "docker"
-        "minecraft"
       ];
       openssh.authorizedKeys.keys = import ../../../keys/ashuramaru.nix;
       shell = pkgs.zsh;

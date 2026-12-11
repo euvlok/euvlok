@@ -29,15 +29,9 @@ in
   # Load the environment for accounts that keep their own Zsh configuration
   programs.zsh.loginShellInit = ''
     case "$USER" in
-      ${lib.strings.concatMapStringsSep "\n"
-        (user: ''
-          ${user}) source ${config.hjem.users.${user}.euvlok.home.shell.session} ;;
-        '')
-        [
-          "ashuramaru"
-          "minecraft"
-        ]
-      }
+      ${lib.strings.concatMapStringsSep "\n" (user: ''
+        ${user}) source ${config.hjem.users.${user}.euvlok.home.shell.session} ;;
+      '') [ "ashuramaru" ]}
     esac
   '';
   hjem.extraModules = [ coreModule ];
@@ -49,7 +43,6 @@ in
       rum.programs.fzf.enable = true;
       rum.programs.zsh.enable = true;
     };
-    minecraft.imports = serverImports;
     ashuramaru = {
       imports = [
         sharedModule
