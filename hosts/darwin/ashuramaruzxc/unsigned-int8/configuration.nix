@@ -42,7 +42,15 @@
   launchd.daemons.tailscaled.serviceConfig.KeepAlive = true;
   environment.etc."resolver/ts.net".enable = false;
 
-  sops.secrets.tailscale_auth = { };
+  sops = {
+    age.plugins = [ pkgs.age-plugin-fido2-hmac ];
+    # sops-nix's Darwin module replaces PATH with only the plugin bin dir,
+    # dropping system tools (hdiutil, newfs_hfs, mount) used on macOS
+    environment.PATH = lib.modules.mkForce "${
+      lib.strings.makeBinPath [ pkgs.age-plugin-fido2-hmac ]
+    }:/usr/bin:/bin:/usr/sbin:/sbin";
+    secrets.tailscale_auth = { };
+  };
 
   # nix-darwin has no authKeyFile option. Retry until SOPS and tailscaled are ready
   launchd.daemons.tailscale-autoconnect = {

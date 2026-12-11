@@ -28,7 +28,19 @@ let
     };
     checkPhase = ''${installer} -check-mode=sopsfile "$out"'';
   };
-  install = "${installer} -ignore-passwd ${manifest}";
+  install =
+    if cfg.age.plugins == [ ] then
+      "${installer} -ignore-passwd ${manifest}"
+    else
+      lib.meta.getExe (
+        pkgs.writeShellApplication {
+          name = "sops-install-secrets-${config.user}";
+          runtimeInputs = cfg.age.plugins;
+          text = ''
+            exec ${installer} -ignore-passwd ${manifest}
+          '';
+        }
+      );
 in
 {
   imports = [ ./core.nix ];
@@ -44,6 +56,11 @@ in
         else
           "${config.xdg.config.directory}/sops/age/keys.txt";
       description = "Absolute runtime path to this user's private age key.";
+    };
+    age.plugins = lib.options.mkOption {
+      type = lib.types.listOf lib.types.package;
+      default = [ ];
+      description = "Age plugin packages added to PATH when decrypting this user's secrets.";
     };
     secrets = lib.options.mkOption {
       type = lib.types.attrsOf (

@@ -54,7 +54,10 @@ in
       cursorModule
     ];
     euvlok.home.nixcord.enable = true;
-    sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml;
+    sops = {
+      age.plugins = [ pkgs.age-plugin-fido2-hmac ];
+      defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml;
+    };
     packages = allPackages ++ [ easyeffects ];
     systemd.services.easyeffects = {
       description = "EasyEffects daemon";

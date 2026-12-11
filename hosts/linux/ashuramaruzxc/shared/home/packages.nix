@@ -34,7 +34,13 @@ let
 
     important =
       lib.attrsets.attrValues {
-        inherit (pkgs) bitwarden-desktop keepassxc;
+        inherit (pkgs)
+          age
+          age-plugin-fido2-hmac
+          bitwarden-desktop
+          keepassxc
+          sops
+          ;
       }
       ++ [
         (if pkgs.stdenvNoCC.hostPlatform.isx86_64 then pkgs.thunderbird-bin else pkgs.thunderbird)

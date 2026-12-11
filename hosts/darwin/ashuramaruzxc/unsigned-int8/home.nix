@@ -125,7 +125,13 @@ let
   };
 
   authPackages = lib.attrsets.attrValues {
-    inherit (pkgs) keepassxc yubikey-manager;
+    inherit (pkgs)
+      age
+      age-plugin-fido2-hmac
+      keepassxc
+      sops
+      yubikey-manager
+      ;
   };
 
   gamingPackages = lib.attrsets.attrValues {
@@ -166,7 +172,10 @@ in
       })
     ]
     ++ userModules;
-    sops.defaultSopsFile = sopsFile;
+    sops = {
+      age.plugins = [ pkgs.age-plugin-fido2-hmac ];
+      defaultSopsFile = sopsFile;
+    };
     packages = allPackages;
   };
 }
