@@ -37,7 +37,6 @@ check_shared() (
     let
       settings = builtins.fromJSON (builtins.readFile ./project.json);
       project = builtins.getFlake settings.project;
-      lib = project.inputs.nixpkgs.lib;
       perSystemOutputs = [
         "apps"
         "checks"
@@ -46,21 +45,20 @@ check_shared() (
         "legacyPackages"
         "packages"
       ];
-      hostOutputs = [
-        "nixosConfigurations"
-        "darwinConfigurations"
-        "nixosBuilds"
-        "hostChecks"
-        "hostChecksBySystem"
-      ];
     in
-    lib.attrsets.mapAttrs (
+    builtins.mapAttrs (
       output: value:
-      if lib.lists.elem output perSystemOutputs then
-        lib.attrsets.intersectAttrs { ${settings.system} = null; } value
+      if builtins.elem output perSystemOutputs then
+        builtins.intersectAttrs { ${settings.system} = null; } value
       else
         value
-    ) (lib.attrsets.removeAttrs project.outputs hostOutputs);
+    ) (builtins.removeAttrs project.outputs [
+      "nixosConfigurations"
+      "darwinConfigurations"
+      "nixosBuilds"
+      "hostChecks"
+      "hostChecksBySystem"
+    ]);
 }
 NIX
 
