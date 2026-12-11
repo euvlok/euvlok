@@ -68,7 +68,7 @@ let
         executable = "helium-browser";
         profileRoot = "net.imput.helium";
         macos = {
-          app_dir = "${package}/Applications/Helium.app";
+          app_dir = "${config.directory}/Applications/Nix User Apps/Helium.app";
           launcher_path = "Contents/MacOS/Helium";
         };
       };
