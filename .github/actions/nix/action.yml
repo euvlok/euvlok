@@ -55,7 +55,7 @@ runs:
     - name: Configure Cachix
       id: cachix
       # Read-only consumers may fall back to building locally, but builders
-      # that promise to populate Cachix must stop if upload setup fails.
+      # that promise to populate Cachix must stop if upload setup fails
       continue-on-error: ${{ inputs.cachix-skip-push == 'true' }}
       uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
       with:
@@ -64,7 +64,7 @@ runs:
         authToken: ${{ inputs.cachix-auth-token }}
         skipPush: ${{ inputs.cachix-skip-push }}
         # Push completed store paths immediately so soft timeouts retain all
-        # progress made by the runner.
+        # progress made by the runner
         useDaemon: true
 
     - name: Report optional Cachix configuration failure
