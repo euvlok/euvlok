@@ -24,7 +24,6 @@ let
 in
 {
   imports = [
-    ./keybindings.nix
     ./settings.nix
   ];
   config = lib.modules.mkIf cfg.enable {

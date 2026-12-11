@@ -1,0 +1,74 @@
+add_newline = false
+command_timeout = 1000
+continuation_prompt = "[∙](bright-black) "
+format = "[\\[](bold red)$username[@](bold green)$hostname $directory[\\]](bold red)$nix_shell $character "
+right_format = "$git_branch$git_status"
+scan_timeout = 30
+
+[character]
+error_symbol = "[\\$](bold red)"
+success_symbol = "[\\$](bold green)"
+vimcmd_symbol = "[\\$](bold yellow)"
+
+[directory]
+before_repo_root_style = "dimmed purple"
+disabled = false
+format = "[$path]($style)[$read_only]($read_only_style)"
+home_symbol = "~"
+read_only = " \uf023"
+read_only_style = "bold red"
+repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)"
+repo_root_style = "bold purple"
+style = "bold purple"
+truncate_to_repo = false
+truncation_length = 2
+truncation_symbol = "…/"
+use_logical_path = true
+use_os_path_sep = true
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "bold green"
+symbol = "\uf418 "
+truncation_length = 24
+truncation_symbol = "…"
+
+[git_status]
+ahead = "⇡${count}"
+behind = "⇣${count}"
+conflicted = "=${count}"
+deleted = "✘${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+format = "([\\[$all_status$ahead_behind\\]]($style))"
+modified = "!${count}"
+renamed = "»${count}"
+staged = "+${count}"
+stashed = "*${count}"
+style = "bold red"
+typechanged = "~${count}"
+untracked = "?${count}"
+
+[hostname]
+disabled = false
+format = "[$hostname]($style)"
+ssh_only = false
+ssh_symbol = "🌐 "
+style = "bold blue"
+trim_at = "."
+
+# Derivation-sized shell names obscure the useful prompt state
+[nix_shell]
+disabled = false
+format = " [$symbol$state]($style)"
+impure_msg = "[impure](bold red)"
+pure_msg = "[pure](bold green)"
+style = "bold blue"
+symbol = "❄ "
+unknown_msg = "[shell](bold yellow)"
+
+[username]
+disabled = false
+format = "[$user]($style)"
+show_always = true
+style_root = "bold red"
+style_user = "bold yellow"

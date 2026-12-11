@@ -1,0 +1,76 @@
+{
+  "clock": {
+    "format": " {:L%I:%M %p}",
+    "tooltip": true,
+    "tooltip-format": "<big>{:%A, %d.%B %Y }</big>\n<tt><small>{calendar}</small></tt>"
+  },
+  "cpu": {
+    "format": " {usage:2}%",
+    "interval": 1,
+    "tooltip": true
+  },
+  "custom/hyprbindings": {
+    "format": "󱕴",
+    "on-click": "sleep 0.1 && list-hypr-bindings",
+    "tooltip": false
+  },
+  "custom/music": {
+    "format": "󰎇 {} 󰎇",
+    "interval": 1,
+    "on-click": "playerctl -p Feishin play-pause"
+  },
+  "custom/nvidia": {
+    "format": " {}",
+    "interval": 1
+  },
+  "custom/startmenu": {
+    "format": "",
+    "on-click": "sleep 0.1 && rofi-launcher",
+    "tooltip": false
+  },
+  "custom/weather": {
+    "interval": 900
+  },
+  "disk": {
+    "format": " {free}",
+    "tooltip": true
+  },
+  "height": 14,
+  "hyprland/window": {
+    "max-length": 22,
+    "separate-outputs": false
+  },
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "format-icons": {
+      "active": " ",
+      "default": " ",
+      "urgent": " "
+    },
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "on-scroll-up": "hyprctl dispatch workspace e+1"
+  },
+  "layer": "top",
+  "memory": {
+    "format": " {}%",
+    "interval": 1,
+    "tooltip": true
+  },
+  "modules-center": [
+    "custom/music"
+  ],
+  "modules-left": [
+    "hyprland/workspaces",
+    "custom/weather"
+  ],
+  "modules-right": [
+    "custom/nvidia",
+    "cpu",
+    "memory",
+    "clock"
+  ],
+  "position": "top",
+  "tray": {
+    "spacing": 12
+  }
+}

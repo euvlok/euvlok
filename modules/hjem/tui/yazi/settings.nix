@@ -1,124 +1,24 @@
-_: {
-
-  rum.programs.yazi.settings = {
-    mgr = {
-      show_hidden = true;
-      sort_by = "mtime";
-      sort_dir_first = true;
-      sort_reverse = true;
-      sort_fallback = "alphabetical";
+{
+  euvlokData,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  keymap = lib.trivial.importTOML (euvlokData + "/yazi/shared/keymap.toml");
+in
+{
+  rum.programs.yazi = {
+    settings = lib.trivial.importTOML (euvlokData + "/yazi/shared/yazi.toml");
+    keymap = lib.attrsets.recursiveUpdate keymap {
+      mgr.prepend_keymap = map (
+        binding:
+        if binding ? on_darwin then
+          (lib.attrsets.removeAttrs binding [ "on_darwin" ])
+          // lib.attrsets.optionalAttrs pkgs.stdenvNoCC.hostPlatform.isDarwin { on = binding.on_darwin; }
+        else
+          binding
+      ) keymap.mgr.prepend_keymap;
     };
-
-    plugin.prepend_fetchers = [
-      {
-        url = "*";
-        run = "git";
-        group = "git";
-      }
-      {
-        url = "*/";
-        run = "git";
-        group = "git";
-      }
-    ];
-
-    open.rules = [
-      {
-        url = "*/";
-        use = [
-          "edit"
-          "open"
-          "reveal"
-        ];
-      }
-      {
-        mime = "text/*";
-        use = [
-          "edit"
-          "reveal"
-        ];
-      }
-      {
-        mime = "image/*";
-        use = [
-          "open"
-          "reveal"
-        ];
-      }
-      {
-        mime = "{audio,video}/*";
-        use = [
-          "play"
-          "reveal"
-        ];
-      }
-      {
-        mime = "application/{json,ndjson,javascript,wine-extension-ini}";
-        use = [
-          "edit"
-          "reveal"
-        ];
-      }
-      {
-        mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}";
-        use = [
-          "extract"
-          "reveal"
-        ];
-      }
-      {
-        mime = "application/{debian*-package,redhat-package-manager,rpm,android.package-archive}";
-        use = [
-          "extract"
-          "reveal"
-        ];
-      }
-      {
-        url = "*.{AppImage,appimage}";
-        use = [
-          "extract"
-          "reveal"
-        ];
-      }
-      {
-        mime = "application/{iso9660-image,qemu-disk,ms-wim,apple-diskimage}";
-        use = [
-          "extract"
-          "reveal"
-        ];
-      }
-      {
-        mime = "application/virtualbox-{vhd,vhdx}";
-        use = [
-          "extract"
-          "reveal"
-        ];
-      }
-      {
-        url = "*.{img,fat,ext,ext2,ext3,ext4,squashfs,ntfs,hfs,hfsx}";
-        use = [
-          "extract"
-          "reveal"
-        ];
-      }
-      {
-        mime = "inode/empty";
-        use = [
-          "edit"
-          "reveal"
-        ];
-      }
-      {
-        mime = "vfs/{absent,stale}";
-        use = "download";
-      }
-      {
-        url = "*";
-        use = [
-          "open"
-          "reveal"
-        ];
-      }
-    ];
   };
 }
