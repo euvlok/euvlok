@@ -54,7 +54,7 @@ jobs:
           - name: CI
             workflow: ci.yml
           - name: userstyles release
-            workflow: userstyles.yml
+            workflow: Build Catppuccin Userstyles
     steps:
       - name: Dispatch master workflow
         run: gh workflow run "$WORKFLOW" --repo "$GH_REPO" --ref master
