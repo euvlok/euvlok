@@ -219,6 +219,6 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "users-nixpkgs";
     };
-    users-nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    users-nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
   };
 }

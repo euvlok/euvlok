@@ -37,6 +37,10 @@ in
         }
       ];
     }
+    (lib.attrsets.optionalAttrs darwin {
+      # Keep .app-only user packages in per-user profiles for link-nix-apps
+      environment.pathsToLink = [ "/Applications" ];
+    })
     (lib.attrsets.optionalAttrs (!darwin) {
       systemd.services."hjem-activate@" = lib.modules.mkIf (config.hjem.linker != null && users != { }) {
         serviceConfig.ExecStartPost = afterLink;

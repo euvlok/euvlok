@@ -16,7 +16,7 @@
     nixcord.inputs.nix-darwin.follows = "nix-darwin";
     nixcord.inputs.nixpkgs.follows = "nixpkgs";
     nixcord.inputs.nixpkgs-ci.follows = "nixcord/nixpkgs-packages";
-    nixcord.inputs.nixpkgs-packages.follows = "nixpkgs-unstable";
+    nixcord.inputs.nixpkgs-packages.follows = "nixpkgs";
     nixcord.inputs.treefmt-nix.follows = "";
     nixcord.url = "github:4evy/nixcord";
     nvidia-patch.flake = false;

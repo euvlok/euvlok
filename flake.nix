@@ -137,7 +137,7 @@
     };
     eupkgs = {
       url = "github:euvlok/pkgs";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-file.url = "github:denful/flake-file";
     flake-parts = {
@@ -157,7 +157,7 @@
       };
     };
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+      url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixcord = {
@@ -167,12 +167,12 @@
         nix-darwin.follows = "nix-darwin";
         nixpkgs.follows = "nixpkgs";
         nixpkgs-ci.follows = "nixcord/nixpkgs-packages";
-        nixpkgs-packages.follows = "nixpkgs-unstable";
+        nixpkgs-packages.follows = "nixpkgs";
         treefmt-nix.follows = "";
       };
     };
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
-    nixpkgs-unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nvidia-patch = {
       url = "github:icewind1991/nvidia-patch-nixos";
       flake = false;

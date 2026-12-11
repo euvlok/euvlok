@@ -8,7 +8,7 @@
       nixpkgs-regression.follows = "";
     };
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
-    eupkgs.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    eupkgs.inputs.nixpkgs.follows = "nixpkgs";
     eupkgs.url = "github:euvlok/pkgs";
     flake-schemas.url = "https://flakehub.com/f/DeterminateSystems/flake-schemas/*.tar.gz";
     hjem.inputs.nixpkgs.follows = "nixpkgs";
@@ -21,9 +21,9 @@
       };
     };
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
-    nixpkgs-unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    nix-darwin.url = "github:nix-darwin/nix-darwin";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
     flake-parts.url = "github:hercules-ci/flake-parts";
