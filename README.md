@@ -31,7 +31,7 @@
 
 ---
 
-Our NixOS, nix-darwin, and Home Manager configs. We share modules and keep each
+Our NixOS, nix-darwin, and Hjem configs. We share modules and keep each
 person's machine settings in [`hosts/`](hosts/). These are the configs we use,
 including personal defaults and encrypted secrets.
 
@@ -48,9 +48,9 @@ including personal defaults and encrypted secrets.
       <a href="modules/darwin/"><kbd>Browse Darwin modules</kbd></a>
     </td>
     <td align="center" valign="top" width="33%">
-      <h3>Home Manager</h3>
+      <h3>Hjem</h3>
       <p>Shells, editors, and desktop apps</p>
-      <a href="modules/hm/"><kbd>Browse home modules</kbd></a>
+      <a href="modules/hjem/"><kbd>Browse home modules</kbd></a>
     </td>
   </tr>
 </table>
@@ -84,8 +84,8 @@ nix build .#nixosBuilds.blind-faith
 For Nanachi, use `nix build .#nixosBuilds.nanachi`. Its
 [hardware configuration](hosts/linux/bigshaq9999/nanachi/hardware-configuration.nix)
 retains the original LUKS, filesystem, and swap UUIDs. Verify these against the
-laptop before activation. Keep the system and Home Manager state versions at
-`25.05` when upgrading the existing installation.
+laptop before activation. Keep `system.stateVersion` at `25.05` when upgrading
+the existing installation.
 
 </details>
 
@@ -100,14 +100,14 @@ nix build .#darwinConfigurations.faputa.system
 
 ## Finding things
 
-| Path                               | What's there                                       |
-| ---------------------------------- | -------------------------------------------------- |
-| [`hosts/`](hosts/)                 | Machine configs and personal profiles              |
-| [`modules/`](modules/)             | Shared NixOS, nix-darwin, and Home Manager modules |
-| [`flake-modules/`](flake-modules/) | Flake outputs and host definitions                 |
-| [`packages/`](packages/)           | Local packages and the NVIDIA driver pin           |
-| [`lib/`](lib/)                     | Helpers and overlays                               |
-| [`secrets/`](secrets/)             | SOPS-encrypted secrets                             |
+| Path                               | What's there                               |
+| ---------------------------------- | ------------------------------------------ |
+| [`hosts/`](hosts/)                 | Machine configs and personal profiles      |
+| [`modules/`](modules/)             | Shared NixOS, nix-darwin, and Hjem modules |
+| [`flake-modules/`](flake-modules/) | Flake outputs and host definitions         |
+| [`packages/`](packages/)           | Local packages and the NVIDIA driver pin   |
+| [`lib/`](lib/)                     | Helpers and overlays                       |
+| [`secrets/`](secrets/)             | SOPS-encrypted secrets                     |
 
 To list hosts, owners, platforms, and CI runners:
 
@@ -121,15 +121,43 @@ CI uses the same inventory for its build matrix.
 
 Under `inputs.euvlok`, import the default module for your platform:
 
-| Platform                               | Module                   |
-| -------------------------------------- | ------------------------ |
-| NixOS                                  | `nixosModules.default`   |
-| nix-darwin                             | `darwinModules.default`  |
-| Standalone Home Manager                | `homeModules.default`    |
-| Home Manager under NixOS or nix-darwin | `homeModules.integrated` |
+| Platform   | System module           | Hjem integration      |
+| ---------- | ----------------------- | --------------------- |
+| NixOS      | `nixosModules.default`  | `nixosModules.hjem`   |
+| nix-darwin | `darwinModules.default` | `darwinModules.hjem`  |
 
-For integrated Home Manager, set `home-manager.useGlobalPkgs = true`. Individual
-modules are available too; run `nix flake show` to browse them.
+Import both modules for your platform, then configure the existing OS account.
+The integration includes [Hjem Rum](https://snugnug.github.io/hjem-rum/), so
+you can use its `rum.programs` options directly:
+
+```nix
+hjem.users.alice = {
+  imports = [ inputs.euvlok.hjemModules.default ];
+  rum.programs.fastfetch.enable = true;
+};
+```
+
+For a standalone home, export a Hjem configuration instead:
+
+```nix
+hjemConfigurations.alice = inputs.euvlok.lib.hjemConfiguration {
+  system = "x86_64-linux";
+  user = "alice";
+  directory = "/home/alice";
+  modules = [ inputs.euvlok.hjemModules.default ];
+};
+```
+
+Run `nix run .#hjemConfigurations.alice.activate` as Alice. This switches the
+standalone Hjem generation, then runs the profile's post-link commands. Put
+`$HOME/.local/state/hjem/standalone/current-profile/bin` on `PATH`.
+
+**First switch from Home Manager:** keep the previous system generation for
+rollback. Back up your home, including mutable settings. Inspect existing
+managed links and move aside any conflicting paths before activation; Hjem
+does not inherit Home Manager's file inventory. Do not enable global clobbering
+to resolve conflicts. Remove obsolete links only after checking the new
+profile. On rollback, restore any paths moved aside during the cutover.
 
 ---
 

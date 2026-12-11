@@ -204,24 +204,46 @@
         "url": "https://flakehub.com/f/DeterminateSystems/flake-schemas/%2A.tar.gz"
       }
     },
-    "home-manager": {
+    "hjem": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796789813,
-        "narHash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "2020811f261f0a8257e5da64fcff740fb11e6b2e",
+        "lastModified": 1796609731,
+        "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
+        "owner": "feel-co",
+        "repo": "hjem",
+        "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
         "type": "github"
       },
       "original": {
-        "owner": "nix-community",
-        "ref": "release-26.11",
-        "repo": "home-manager",
+        "owner": "feel-co",
+        "repo": "hjem",
+        "type": "github"
+      }
+    },
+    "hjem-rum": {
+      "inputs": {
+        "hjem": [
+          "hjem"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796063107,
+        "narHash": "sha256-PHaKSEcssMntyKZ5gKUyxAOm88nnohORnZuMdxBOiaA=",
+        "owner": "snugnug",
+        "repo": "hjem-rum",
+        "rev": "6f21464228a7d1a7349424b6878f5cb85cc6d3c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "snugnug",
+        "repo": "hjem-rum",
         "type": "github"
       }
     },
@@ -285,9 +307,7 @@
     },
     "nixcord": {
       "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
+        "home-manager": [],
         "nix-darwin": [
           "nix-darwin"
         ],
@@ -436,7 +456,8 @@
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "flake-schemas": "flake-schemas",
-        "home-manager": "home-manager",
+        "hjem": "hjem",
+        "hjem-rum": "hjem-rum",
         "nix-darwin": "nix-darwin",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_3",
@@ -495,9 +516,7 @@
         "flake-parts": [
           "flake-parts"
         ],
-        "home-manager": [
-          "home-manager"
-        ],
+        "home-manager": [],
         "nix-darwin": [
           "nix-darwin"
         ],

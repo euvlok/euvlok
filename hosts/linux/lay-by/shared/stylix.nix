@@ -15,7 +15,7 @@ in
       url = "https://raw.githubusercontent.com/lay-by/wallpapers/00fb754880396b15a536964499bcce25208fae48/starfighter2.png";
       hash = "sha256-eDeJpTVmEt6Ty0HL7KVKe+O6Sgcv8lKX2FlLQwm+v+I";
     };
-    base16Scheme = ../../../hm/lay-by/tokyo-night-terminal-dark.yaml;
+    base16Scheme = ../../../hjem/lay-by/tokyo-night-terminal-dark.yaml;
     cursor = {
       package = pkgs.kdePackages.breeze;
       name = "Breeze-Dark";

@@ -97,7 +97,7 @@ let
   mkSettingsDefaults = lib: lib.attrsets.mapAttrsRecursive (_: lib.modules.mkDefault);
 
   /**
-    Build a Home Manager option type for shell-exported environment overrides
+    Build an option type for shell-exported environment overrides
 
     # Inputs
 
@@ -199,6 +199,13 @@ let
     };
 in
 {
+  mcpTransport =
+    server:
+    {
+      type = if server ? url then "http" else "stdio";
+    }
+    // server;
+
   inherit
     antigravityCliEnabled
     askSystemCommands

@@ -114,9 +114,10 @@ in
 {
   packages.chatgpt = import ./slop/chatgpt.nix;
 
-  homeManager = {
+  hjem = {
     cli = {
       imports = [
+        ./slop/mcp.nix
         ./slop/codex
         ./slop/claude-code.nix
         ./slop/antigravity-cli

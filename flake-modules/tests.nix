@@ -36,46 +36,46 @@ let
     ];
   };
 
-  standaloneHome = providerInputs.home-manager.lib.homeManagerConfiguration {
-    inherit pkgs;
-    modules = [
-      config.flake.homeModules.default
-      {
-        home = {
-          username = "consumer";
-          homeDirectory = "/home/consumer";
-          stateVersion = "26.11";
-        };
-        euvlok.home.languages.rust.enable = true;
-      }
-    ];
+  standaloneArgs = {
+    system = linuxSystem;
+    user = "consumer";
+    directory = "/home/consumer";
   };
+  standaloneHome = config.flake.lib.hjemConfiguration (
+    standaloneArgs
+    // {
+      modules = [
+        config.flake.hjemModules.default
+        { euvlok.home.languages.rust.enable = true; }
+      ];
+    }
+  );
 
-  serverHome = providerInputs.home-manager.lib.homeManagerConfiguration {
-    inherit pkgs;
-    modules = [
-      config.flake.homeModules.nixpkgs
-      config.flake.homeModules.server
-      {
-        home = {
-          username = "consumer";
-          homeDirectory = "/home/consumer";
-          stateVersion = "26.11";
-        };
-        programs.fastfetch.enable = true;
-        programs.nh.enable = true;
-        euvlok.home = {
-          mitos.enable = true;
-          yazi.enable = true;
-        };
-      }
-    ];
-  };
+  serverHome = config.flake.lib.hjemConfiguration (
+    standaloneArgs
+    // {
+      modules = [
+        config.flake.hjemModules.server
+        ({ config, options, ... }: {
+          assertions = [
+            {
+              assertion = !(options.euvlok.home ? languages) && !config.rum.programs.ghostty.enable;
+              message = "The server profile must not import workstation modules.";
+            }
+          ];
+          rum.programs.fastfetch.enable = true;
+          programs.nh.enable = true;
+          euvlok.home.mitos.enable = true;
+          rum.programs.yazi.enable = true;
+        })
+      ];
+    }
+  );
 
   integratedNixos = providerInputs.nixpkgs.lib.nixosSystem {
     modules = [
       config.flake.nixosModules.default
-      providerInputs.home-manager.nixosModules.home-manager
+      config.flake.nixosModules.hjem
       {
         nixpkgs.hostPlatform = linuxSystem;
         nixpkgs.overlays = [
@@ -86,24 +86,13 @@ let
           isNormalUser = true;
           home = "/home/consumer";
         };
-        home-manager = {
-          useGlobalPkgs = true;
-          sharedModules = [ config.flake.homeModules.integrated ];
-          users.consumer =
-            { pkgs, ... }:
-            {
-              assertions = [
-                {
-                  assertion = pkgs.euvlokPkgsIdentity;
-                  message = "integrated Home Manager must use the parent system pkgs";
-                }
-              ];
-              home = {
-                username = "consumer";
-                homeDirectory = "/home/consumer";
-                stateVersion = "26.11";
-              };
-            };
+        hjem = {
+          extraModules = [ config.flake.hjemModules.default ];
+          users.consumer = { pkgs, ... }: {
+            files.".pkgs-identity".text =
+              assert pkgs.euvlokPkgsIdentity;
+              "shared";
+          };
         };
       }
     ];
@@ -129,14 +118,13 @@ let
 
   results =
     assert hasDesktopPackages;
-    assert !(serverHome.config.euvlok.home ? languages);
-    assert !serverHome.config.programs.ghostty.enable;
+    assert integratedNixos.config.hjem.users.consumer.files.".pkgs-identity".text == "shared";
     {
       darwinSystem = darwinConsumer.system.drvPath;
-      integratedHome = integratedNixos.config.home-manager.users.consumer.home.activationPackage.drvPath;
+      integratedHome = integratedNixos.config.systemd.units."hjem-activate@.service".unit.drvPath;
       nixosSystem = nixosConsumer.config.system.build.toplevel.drvPath;
-      serverHome = serverHome.activationPackage.drvPath;
-      standaloneHome = standaloneHome.activationPackage.drvPath;
+      serverHome = serverHome.activate.drvPath;
+      standaloneHome = standaloneHome.activate.drvPath;
     };
 in
 {

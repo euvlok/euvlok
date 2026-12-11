@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 {
 
-  home.packages = lib.attrsets.attrValues {
+  packages = lib.attrsets.attrValues {
     inherit (pkgs) corefonts photocraft;
     inherit (pkgs.unstable)
       # Base apps

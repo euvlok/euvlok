@@ -1,23 +1,11 @@
 {
-  aiModule,
-  homeManagerModule,
+  hjemModule,
   personalModule,
-  raycastModule,
-  raycastPackage,
+  raycast,
   sharedModule,
 }:
 { lib, pkgs, ... }:
 let
-  commonImports = [
-    { home.stateVersion = "26.11"; }
-    aiModule
-    ../../../hm/ashuramaruzxc/aliases.nix
-    ../../../hm/ashuramaruzxc/git.nix
-    ../../../hm/ashuramaruzxc/mitos.nix
-    ../../../hm/ashuramaruzxc/ssh.nix
-    ../../../hm/ashuramaruzxc/starship.nix
-  ];
-
   catppuccinConfig = {
     catppuccin = {
       enable = true;
@@ -26,15 +14,8 @@ let
     };
   };
 
-  hmModuleConfig = [
+  userModules = [
     {
-      programs.ai = {
-        omp.enable = true;
-        farstep = {
-          enable = true;
-          desktop.enable = true;
-        };
-      };
       programs.ssh.settings = {
         "Match host tenjin.com localnetwork 192.168.50.0/24" = {
           ProxyCommand = "/usr/bin/nc -4 -b en0 -G 10 %h %p";
@@ -59,9 +40,10 @@ let
           User = "ashuramaru";
         };
       };
-      programs.fastfetch.enable = true;
-      programs.ghostty.enable = true;
-      programs.mpv.enable = true;
+      rum.programs.fastfetch.enable = true;
+      rum.programs.ghostty.enable = true;
+      rum.programs.yazi.enable = true;
+      rum.programs.mpv.enable = true;
       programs.nh.enable = true;
       euvlok.home = {
         antigravity-cli.enable = true;
@@ -72,7 +54,6 @@ let
         };
         mitos.enable = true;
         nixcord.enable = true;
-        yazi.enable = true;
         zellij.enable = true;
         languages = {
           cpp.enable = true;
@@ -106,17 +87,7 @@ let
     }
   ];
 
-  sopsConfig = [
-    {
-      sops = {
-        defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
-        secrets = {
-          context7_api_key = { };
-          forjego_tenjin = { };
-        };
-      };
-    }
-  ];
+  sopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
 
   macosPackages = lib.attrsets.attrValues {
     inherit (pkgs)
@@ -182,26 +153,23 @@ let
         ;
     });
 
-  userExtras = [ { home.packages = allPackages; } ];
-
-  ashuramaru = commonImports ++ [ catppuccinConfig ] ++ sopsConfig ++ hmModuleConfig ++ userExtras;
 in
 {
-  imports = [ homeManagerModule ];
+  imports = [ hjemModule ];
 
-  home-manager = {
-    useUserPackages = true;
-    useGlobalPkgs = true;
-    backupFileExtension = "bak";
-    sharedModules = [ sharedModule ];
-    users.ashuramaru.imports = [
+  hjem.users.ashuramaru = {
+    imports = [
+      sharedModule
       personalModule
-      (lib.modules.importApply ../../../../modules/hm/gui/raycast.nix {
+      catppuccinConfig
+      (lib.modules.importApply ../../../../modules/hjem/gui/raycast.nix {
         avatarId = "72100551";
         fallbackName = "ashuramaruzxc";
-        inherit raycastModule raycastPackage;
+        inherit raycast;
       })
     ]
-    ++ ashuramaru;
+    ++ userModules;
+    sops.defaultSopsFile = sopsFile;
+    packages = allPackages;
   };
 }

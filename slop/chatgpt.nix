@@ -242,8 +242,8 @@ buildFHSEnv (
       substituteInPlace "$out/share/applications/chatgpt.desktop" \
         --replace-fail 'Exec=chatgpt %U' "Exec=$out/bin/chatgpt %U"
 
-      # Home Manager launches Node REPL from this resource path outside
-      # ChatGPT, so its dynamically linked Node also needs an FHS entry
+      # The CLI launches Node REPL from this resource path outside ChatGPT,
+      # so its dynamically linked Node also needs an FHS entry
       cp -rs ${payload}/lib "$out/lib"
       chmod u+w "$out/lib/chatgpt/resources/cua_node/bin"
       rm "$out/lib/chatgpt/resources/cua_node/bin/node"

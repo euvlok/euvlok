@@ -1,102 +1,70 @@
 {
   catppuccinModule,
   coreModule,
-  homeManagerModule,
+  hjemModule,
   personalModule,
   serverModule,
   serverPersonalModule,
   sharedModule,
 }:
-_:
+{ config, lib, ... }:
 let
-  baseImports = [
-    { home.stateVersion = "26.11"; }
-  ];
-
-  workstationImports = [
-    catppuccinModule
-    sharedModule
-    personalModule
-  ];
-
-  rootHmConfig = {
-    programs.bash.enable = true;
-    programs.direnv.enable = true;
-    programs.fastfetch.enable = true;
-    programs.fzf.enable = true;
+  common = {
+    rum.environment.hideWarning = true;
+    rum.programs.fastfetch.enable = true;
     programs.nh.enable = true;
-    programs.zsh.enable = true;
-    euvlok.home = {
-      mitos.enable = true;
-      yazi.enable = true;
-    };
+    euvlok.home.mitos.enable = true;
+    rum.programs.yazi.enable = true;
+    sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_unsigned-int64.yaml;
   };
-
-  serverHmConfig = {
-    programs.fastfetch.enable = true;
-    programs.nh.enable = true;
-    euvlok.home = {
-      mitos.enable = true;
-      yazi.enable = true;
-    };
-  };
-
-  workstationHmConfig = [
-    ({ osConfig, ... }: {
-      programs.fastfetch.enable = true;
-      programs.ghostty.enable = true;
-      programs.nh.enable = true;
-      euvlok.home = {
-        mitos.enable = true;
-        yazi.enable = true;
-      };
-      euvlok.catppuccinGtk = {
-        enable = true;
-        inherit (osConfig.catppuccin) accent flavor;
-        size = "standard";
-        rimless = true;
-      };
-    })
-  ];
-
-  globalImports = [
+  serverImports = [
+    serverModule
+    serverPersonalModule
+    common
     ../shared/home/aliases.nix
-    { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_unsigned-int64.yaml; }
   ];
 in
 {
-  imports = [ homeManagerModule ];
-
-  home-manager = {
-    useUserPackages = true;
-    useGlobalPkgs = true;
-    backupFileExtension = "bak";
-    sharedModules = [ coreModule ];
-  };
-
-  home-manager.users.root = {
-    imports =
-      baseImports
-      ++ [
-        serverModule
-        serverPersonalModule
-      ]
-      ++ globalImports
-      ++ [ rootHmConfig ];
-  };
-
-  home-manager.users.ashuramaru = {
-    imports = baseImports ++ workstationImports ++ globalImports ++ workstationHmConfig;
-  };
-
-  home-manager.users.minecraft = {
-    imports =
-      baseImports
-      ++ [
-        serverModule
-        serverPersonalModule
-      ]
-      ++ globalImports
-      ++ [ serverHmConfig ];
+  imports = [ hjemModule ];
+  # Load the environment for accounts that keep their own Zsh configuration
+  programs.zsh.loginShellInit = ''
+    case "$USER" in
+      ${lib.strings.concatMapStringsSep "\n"
+        (user: ''
+          ${user}) source ${config.hjem.users.${user}.euvlok.home.shell.session} ;;
+        '')
+        [
+          "ashuramaru"
+          "minecraft"
+        ]
+      }
+    esac
+  '';
+  hjem.extraModules = [ coreModule ];
+  hjem.users = {
+    root = {
+      imports = serverImports;
+      programs.bash.enable = true;
+      rum.programs.direnv.enable = true;
+      rum.programs.fzf.enable = true;
+      rum.programs.zsh.enable = true;
+    };
+    minecraft.imports = serverImports;
+    ashuramaru = {
+      imports = [
+        sharedModule
+        personalModule
+        catppuccinModule
+        common
+        ../shared/home/aliases.nix
+      ];
+      rum.programs.ghostty.enable = true;
+      euvlok.catppuccinGtk = {
+        enable = true;
+        inherit (config.catppuccin) accent flavor;
+        size = "standard";
+        rimless = true;
+      };
+    };
   };
 }

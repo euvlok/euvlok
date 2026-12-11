@@ -6,38 +6,6 @@
 }:
 let
   /**
-    Partially apply a repository module with provider inputs and any extra
-    arguments before adding it to a module catalog
-
-    # Inputs
-
-    `module`
-    : Module file with an outer argument set
-
-    `args`
-    : Extra outer arguments, which can override `euvlokInputs`
-
-    # Type
-
-    ```
-    applyEuvlokInputsWith :: Path -> AttrSet -> Module
-    ```
-
-    # Examples
-    :::{.example}
-    ## Publish a module without extra arguments
-
-    ```nix
-    applyEuvlokInputsWith ../modules/darwin/sops.nix { }
-    => a module with the provider inputs already applied
-    ```
-
-    :::
-  */
-  applyEuvlokInputsWith =
-    module: args: lib.modules.importApply module ({ euvlokInputs = inputs; } // args);
-
-  /**
     Partially apply a repository module with only the provider inputs
 
     # Inputs
@@ -57,12 +25,12 @@ let
 
     ```nix
     applyEuvlokInputs ../modules/darwin/sops.nix
-    => applyEuvlokInputsWith ../modules/darwin/sops.nix { }
+    => a module with euvlokInputs bound to the provider inputs
     ```
 
     :::
   */
-  applyEuvlokInputs = module: applyEuvlokInputsWith module { };
+  applyEuvlokInputs = module: lib.modules.importApply module { euvlokInputs = inputs; };
 
   /**
     Include the shared services alongside a desktop-specific NixOS module
@@ -104,9 +72,16 @@ let
       inherit applyEuvlokInputs;
       euvlokInputs = inputs;
     };
-    homeManager = import ./modules/home-manager.nix {
-      inherit applyEuvlokInputs applyEuvlokInputsWith;
-    };
+    hjem = lib.attrsets.mapAttrs (_: module: {
+      imports = [
+        {
+          key = "${inputs.hjem-rum}/modules/hjem.nix";
+          imports = [ inputs.hjem-rum.hjemModules.default ];
+        }
+        ../modules/hjem/core.nix
+        module
+      ];
+    }) (import ./modules/hjem.nix { inherit applyEuvlokInputs; });
   };
 in
 {
@@ -118,6 +93,6 @@ in
     # Conventional aliases reuse the merged catalogs for consumers and hosts
     nixosModules = config.flake.modules.nixos;
     darwinModules = config.flake.modules.darwin;
-    homeModules = config.flake.modules.homeManager;
+    hjemModules = config.flake.modules.hjem;
   };
 }

@@ -22,7 +22,6 @@ let
   euvlokModule = {
     imports = [
       inputs.flake-parts.flakeModules.modules
-      inputs.home-manager.flakeModules.default
       inputs.nix-darwin.flakeModules.default
       (lib.modules.importApply ./hosts.nix {
         providerInputs = inputs;
@@ -87,11 +86,9 @@ in
     };
   };
 
-  # `flake.modules` is the typed source of truth. The conventional
-  # nixosModules/darwinModules/homeModules aliases are the public interface
+  # The public module catalogs reuse the class-checked flake.modules values
   touchup.attr = {
     flakeModule.enable = false;
-    homeConfigurations.enable = false;
     modules.enable = false;
   };
 

@@ -6,13 +6,13 @@
       url = "git+https://codeberg.org/wvhulle/bootvine";
     };
     tweezle.inputs.flake-parts.follows = "flake-parts";
-    tweezle.inputs.home-manager.follows = "home-manager";
+    tweezle.inputs.home-manager.follows = "";
     tweezle.inputs.nix-darwin.follows = "nix-darwin";
     tweezle.inputs.nixpkgs.follows = "nixpkgs";
     tweezle.url = "github:4evy/tweezle";
     catppuccin.inputs.nixpkgs.follows = "nixpkgs";
     catppuccin.url = "github:catppuccin/nix";
-    nixcord.inputs.home-manager.follows = "home-manager";
+    nixcord.inputs.home-manager.follows = "";
     nixcord.inputs.nix-darwin.follows = "nix-darwin";
     nixcord.inputs.nixpkgs.follows = "nixpkgs";
     nixcord.inputs.nixpkgs-ci.follows = "nixcord/nixpkgs-packages";

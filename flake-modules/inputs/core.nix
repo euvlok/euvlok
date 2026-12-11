@@ -11,8 +11,15 @@
     eupkgs.inputs.nixpkgs.follows = "nixpkgs-unstable";
     eupkgs.url = "github:euvlok/pkgs";
     flake-schemas.url = "https://flakehub.com/f/DeterminateSystems/flake-schemas/*.tar.gz";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    home-manager.url = "github:nix-community/home-manager/release-26.11";
+    hjem.inputs.nixpkgs.follows = "nixpkgs";
+    hjem.url = "github:feel-co/hjem";
+    hjem-rum = {
+      url = "github:snugnug/hjem-rum";
+      inputs = {
+        hjem.follows = "hjem";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";

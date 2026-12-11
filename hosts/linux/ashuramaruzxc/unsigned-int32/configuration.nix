@@ -189,7 +189,6 @@
 
   nix.settings.extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
 
-  # This must describe the installation, not follow the current nixpkgs
-  # release. Keep it aligned with this host's Home Manager state version.
+  # Keep the installation's state version when updating Nixpkgs
   system.stateVersion = "26.11";
 }

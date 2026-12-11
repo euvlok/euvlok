@@ -16,9 +16,10 @@
         sharedModule = config.flake.nixosModules.default;
         stylixModule = inputs.stylix.nixosModules.stylix;
         homeModule = lib.modules.importApply ../../hosts/linux/lay-by/blind-faith/home.nix {
-          homeManagerModule = inputs.home-manager.nixosModules.home-manager;
-          personalModule = ../../hosts/hm/lay-by;
-          sharedModule = config.flake.homeModules.integrated;
+          hjemModule = config.flake.nixosModules.hjem;
+          personalModule = ../../hosts/hjem/lay-by;
+          sharedModule = config.flake.hjemModules.default;
+          inherit (inputs) stylix;
           spicetify = inputs.spicetify-nix;
         };
       })

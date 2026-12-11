@@ -18,11 +18,10 @@
           config.flake.darwinModules.zsh
         ];
         homeModule = lib.modules.importApply ../../hosts/darwin/bigshaq9999/faputa/home.nix {
-          homeManagerModule = inputs.home-manager.darwinModules.home-manager;
-          personalModule = ../../hosts/hm/bigshaq9999;
-          raycastModule = inputs.raycast.homeManagerModules.default;
-          raycastPackage = inputs.raycast.packages.aarch64-darwin.raycast;
-          sharedModule = config.flake.homeModules.integrated;
+          hjemModule = config.flake.darwinModules.hjem;
+          personalModule = ../../hosts/hjem/bigshaq9999;
+          inherit (inputs) raycast;
+          sharedModule = config.flake.hjemModules.default;
         };
       })
     ];
@@ -37,9 +36,9 @@
       (lib.modules.importApply ../../hosts/linux/bigshaq9999/nanachi {
         sharedModule = config.flake.nixosModules.default;
         homeModule = lib.modules.importApply ../../hosts/linux/bigshaq9999/nanachi/home.nix {
-          homeManagerModule = inputs.home-manager.nixosModules.home-manager;
-          personalModule = ../../hosts/hm/bigshaq9999;
-          sharedModule = config.flake.homeModules.integrated;
+          hjemModule = config.flake.nixosModules.hjem;
+          personalModule = ../../hosts/hjem/bigshaq9999;
+          sharedModule = config.flake.hjemModules.default;
         };
       })
     ];

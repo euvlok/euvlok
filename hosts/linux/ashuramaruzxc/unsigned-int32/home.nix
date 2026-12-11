@@ -1,9 +1,8 @@
 {
-  aiModule,
   animeCursorsPackage,
   catppuccinModule,
-  codexDesktopModule,
-  homeManagerModule,
+  codexDesktop,
+  hjemModule,
   personalModule,
   sharedModule,
 }:
@@ -21,52 +20,7 @@ let
     iconPackage = pkgs.kdePackages.breeze-icons;
   };
 
-  baseImports = [
-    { home.stateVersion = "26.11"; }
-    catppuccinModule
-  ];
-
-  ashuramaruHmConfig = [
-    personalModule
-    aiModule
-    codexDesktopModule
-    ../../../hm/ashuramaruzxc/graphics.nix
-    ../../../hm/ashuramaruzxc/workstation.nix
-    (
-      { config, ... }:
-      {
-        programs = {
-          ai = {
-            omp.enable = true;
-            farstep = {
-              enable = true;
-              desktop.enable = true;
-            };
-          };
-          codexDesktopLinux = {
-            enable = true;
-            computerUseUi.enable = true;
-            remoteMobileControl.enable = true;
-            linuxFeatures = [
-              "appshots"
-              "codex-micro"
-              "pet-overlay"
-              "tray-usage"
-              "ui-tweaks"
-              "read-aloud"
-            ];
-            cliPackage = config.euvlok.home.codex.package;
-          };
-        };
-        euvlok.home = {
-          antigravity-cli.enable = true;
-          codex.enable = true;
-          nixcord.enable = true;
-        };
-      }
-    )
-  ];
-
+  easyeffects = pkgs.easyeffects.override { qt6 = pkgs.kdePackages; };
   allPackages =
     homePackages.mkPackages [
       "important"
@@ -85,40 +39,45 @@ let
     ];
 in
 {
-  imports = [ homeManagerModule ];
+  imports = [ hjemModule ];
 
-  home-manager = {
-    useUserPackages = true;
-    useGlobalPkgs = true;
-    backupFileExtension = "bak";
-    overwriteBackup = true;
-    sharedModules = [ sharedModule ];
-  };
-
-  home-manager.users.ashuramaru = {
-    imports =
-      baseImports
-      ++ [
-        {
-          sops = {
-            defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
-            secrets = {
-              context7_api_key = { };
-              forjego_tenjin = { };
-            };
-          };
-        }
-      ]
-      ++ ashuramaruHmConfig
-      ++ [
-        { home.packages = allPackages; }
-        cursorModule
-        {
-          services.easyeffects = {
-            enable = true;
-            package = pkgs.easyeffects.override { qt6 = pkgs.kdePackages; };
-          };
-        }
+  hjem.users.ashuramaru = {
+    imports = [
+      sharedModule
+      catppuccinModule
+      personalModule
+      ../../../hjem/ashuramaruzxc/graphics.nix
+      ../../../hjem/ashuramaruzxc/workstation.nix
+      (lib.modules.importApply ./codex-desktop.nix { inherit codexDesktop; })
+      cursorModule
+    ];
+    euvlok.home = {
+      antigravity-cli.enable = true;
+      codex.enable = true;
+      nixcord.enable = true;
+    };
+    sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
+    packages = allPackages ++ [ easyeffects ];
+    systemd.services.easyeffects = {
+      description = "EasyEffects daemon";
+      after = [
+        "graphical-session.target"
+        "pipewire.service"
       ];
+      wants = [ "pipewire.service" ];
+      partOf = [
+        "graphical-session.target"
+        "pipewire.service"
+      ];
+      wantedBy = [ "graphical-session.target" ];
+      serviceConfig = {
+        ExecStart = "${lib.meta.getExe easyeffects} --hide-window --service-mode";
+        ExecStop = "${lib.meta.getExe easyeffects} --quit";
+        KillMode = "mixed";
+        Restart = "on-failure";
+        RestartSec = 5;
+        TimeoutStopSec = 10;
+      };
+    };
   };
 }

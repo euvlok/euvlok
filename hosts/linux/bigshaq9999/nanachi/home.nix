@@ -1,5 +1,5 @@
 {
-  homeManagerModule,
+  hjemModule,
   personalModule,
   sharedModule,
 }:
@@ -9,32 +9,24 @@
   ...
 }:
 {
-  imports = [ homeManagerModule ];
+  imports = [ hjemModule ];
 
-  home-manager = {
-    useUserPackages = true;
-    useGlobalPkgs = true;
-    sharedModules = [
+  hjem.users.nanachi = {
+    imports = [
       sharedModule
       personalModule
     ];
-  };
-
-  home-manager.users.nanachi = {
-    home.stateVersion = "25.05";
+    rum.programs.ghostty.enable = true;
+    rum.programs.yazi.enable = true;
+    rum.programs.mpv.enable = true;
     programs = {
       # Keep the pre-XDG profile location used by the original installation
       firefox.configPath = ".mozilla/firefox";
-      fastfetch.enable = true;
-      ghostty.enable = true;
-      mpv.enable = true;
-      nushell = {
-        enable = true;
-        # Keep the existing env.nu ownership
-        loadSessionVariables = false;
-      };
-      zsh.enable = true;
     };
+
+    rum.programs.fastfetch.enable = true;
+    rum.programs.nushell.enable = true;
+    rum.programs.zsh.enable = true;
 
     catppuccin = {
       enable = true;
@@ -56,10 +48,9 @@
         defaultEditor = true;
       };
       nixcord.enable = true;
-      yazi.enable = true;
     };
 
-    home.packages = lib.attrsets.attrValues {
+    packages = lib.attrsets.attrValues {
       inherit (pkgs.stable) telegram-desktop;
     };
   };

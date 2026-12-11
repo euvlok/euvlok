@@ -5,16 +5,16 @@
   ...
 }:
 let
-  personalModule = ../../hosts/hm/ashuramaruzxc;
-  sharedHomeModule = config.flake.homeModules.integrated;
+  personalModule = ../../hosts/hjem/ashuramaruzxc;
+  sharedHomeModule = config.flake.hjemModules.default;
   sharedNixosModule = config.flake.nixosModules.default;
   tenjinCaModule = ../../hosts/shared/tenjin-ca.nix;
-  catppuccinModule = lib.modules.importApply ../../hosts/hm/ashuramaruzxc/catppuccin.nix {
-    catppuccinGtkModule = config.flake.homeModules.catppuccin-gtk;
+  catppuccinModule = lib.modules.importApply ../../hosts/hjem/ashuramaruzxc/catppuccin.nix {
+    catppuccinGtkModule = config.flake.hjemModules.catppuccin-gtk;
   };
   jetbrainsModule = {
     nixpkgs.overlays = [
-      (import ../../hosts/hm/ashuramaruzxc/jetbrains.nix {
+      (import ../../hosts/hjem/ashuramaruzxc/jetbrains.nix {
         jetbrainsPlugins = inputs.nix-jetbrains-plugins;
       })
     ];
@@ -23,25 +23,24 @@ let
   aiToolsModule = {
     nixpkgs.overlays = [
       (final: _: {
-        aiTools =
-          let
-            # Keep 4evy/ai's runtime and Home Manager integrations
-            packages = inputs.ai.packages.${final.stdenv.hostPlatform.system};
-          in
-          packages
-          // {
-            # Prefer the configured Codex, Claude and omp launchers in the profile
-            ai-tools = lib.meta.lowPrio packages.ai-tools;
-            # Prefer the configured Bun over Farstep's bundled runtime in the profile
-            farstep = lib.meta.lowPrio packages.farstep;
-          };
+        aiTools = import ../../packages/ai-tools.nix {
+          inherit inputs;
+          inherit (final.stdenv.hostPlatform) system;
+        };
       })
     ];
-    home-manager.users.ashuramaru =
+    hjem.users.ashuramaru =
       { pkgs, ... }:
       {
+        imports = [
+          (lib.modules.importApply ../../hosts/hjem/ashuramaruzxc/ai.nix { inherit (inputs) ai; })
+        ];
+        sops.secrets = {
+          context7_api_key = { };
+          forjego_tenjin = { };
+        };
         euvlok.home.antigravity-cli.package = pkgs.eupkgs.antigravity-cli;
-        home.packages = [ pkgs.eupkgs.omp ];
+        packages = [ pkgs.eupkgs.omp ];
       };
   };
 
@@ -99,49 +98,16 @@ let
     in
     (cursorPackages.cursors.override { themes = [ "hakurei-reimu" ]; }).variants.hakurei-reimu;
 
-  /**
-    Apply the shared and personal Home Manager modules and cursor package to
-    a host's Home Manager integration
-
-    # Inputs
-
-    `path`
-    : Host Home Manager module file
-
-    `homeManagerModule`
-    : Home Manager's platform integration module
-
-    `extraArgs`
-    : Additional outer arguments for that host, or `{ }` for none
-
-    # Type
-
-    ```
-    mkHomeModule :: Path -> Module -> AttrSet -> Module
-    ```
-
-    # Examples
-    :::{.example}
-    ## Apply the NixOS integration without extra inputs
-
-    ```nix
-    mkHomeModule ../../hosts/linux/ashuramaruzxc/unsigned-int16/home.nix
-      inputs.home-manager.nixosModules.home-manager { }
-    => the unsigned-int16 Home Manager module with its outer arguments applied
-    ```
-
-    :::
-  */
   mkHomeModule =
-    path: homeManagerModule: extraArgs:
+    path: extraArgs:
     lib.modules.importApply path (
       {
         inherit
           animeCursorsPackage
           catppuccinModule
-          homeManagerModule
           personalModule
           ;
+        hjemModule = config.flake.nixosModules.hjem;
         sharedModule = sharedHomeModule;
       }
       // extraArgs
@@ -160,10 +126,7 @@ in
         jetbrainsModule
         (lib.modules.importApply ../../hosts/linux/ashuramaruzxc/unsigned-int16 {
           sharedModule = sharedNixosModule;
-          homeModule =
-            mkHomeModule ../../hosts/linux/ashuramaruzxc/unsigned-int16/home.nix
-              inputs.home-manager.nixosModules.home-manager
-              { };
+          homeModule = mkHomeModule ../../hosts/linux/ashuramaruzxc/unsigned-int16/home.nix { };
           diskoModule = inputs.disko-rpi.nixosModules.disko;
           flatpakModule = inputs.flatpak-declarative.nixosModules.default;
           raspberryPiModules = [
@@ -188,13 +151,9 @@ in
         aiToolsModule
         (lib.modules.importApply ../../hosts/linux/ashuramaruzxc/unsigned-int32 {
           sharedModule = sharedNixosModule;
-          homeModule =
-            mkHomeModule ../../hosts/linux/ashuramaruzxc/unsigned-int32/home.nix
-              inputs.home-manager.nixosModules.home-manager
-              {
-                aiModule = inputs.ai.homeManagerModules.default;
-                codexDesktopModule = inputs.codex-desktop-linux.homeManagerModules.default;
-              };
+          homeModule = mkHomeModule ../../hosts/linux/ashuramaruzxc/unsigned-int32/home.nix {
+            codexDesktop = inputs.codex-desktop-linux.packages.x86_64-linux.codex-desktop;
+          };
           flatpakModule = inputs.flatpak-declarative.nixosModules.default;
         })
       ];
@@ -215,10 +174,10 @@ in
               catppuccinModule
               personalModule
               ;
-            coreModule = config.flake.homeModules.core;
-            homeManagerModule = inputs.home-manager.nixosModules.home-manager;
-            serverModule = config.flake.homeModules.server;
-            serverPersonalModule = ../../hosts/hm/ashuramaruzxc/server.nix;
+            coreModule = config.flake.hjemModules.core;
+            hjemModule = config.flake.nixosModules.hjem;
+            serverModule = config.flake.hjemModules.server;
+            serverPersonalModule = ../../hosts/hjem/ashuramaruzxc/server.nix;
             sharedModule = sharedHomeModule;
           };
         })
@@ -242,10 +201,8 @@ in
           ];
           homeModule = lib.modules.importApply ../../hosts/darwin/ashuramaruzxc/unsigned-int8/home.nix {
             inherit personalModule;
-            aiModule = inputs.ai.homeManagerModules.default;
-            homeManagerModule = inputs.home-manager.darwinModules.home-manager;
-            raycastModule = inputs.raycast.homeManagerModules.default;
-            raycastPackage = inputs.raycast.packages.aarch64-darwin.raycast;
+            inherit (inputs) raycast;
+            hjemModule = config.flake.darwinModules.hjem;
             sharedModule = sharedHomeModule;
           };
           homebrewModule = inputs.nix-homebrew.darwinModules.nix-homebrew;

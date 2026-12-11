@@ -72,19 +72,13 @@ in
   };
 
   config = lib.modules.mkIf cfg.enable {
-    home.packages = lib.lists.optional cfg.opencode.enable pkgs.unstable.opencode;
-    home.sessionVariables = environment;
-    home.shellAliases.cx = "codex";
+    packages = lib.lists.optional cfg.opencode.enable pkgs.unstable.opencode;
+    environment.sessionVariables = environment;
+    euvlok.home.shell.aliases.cx = "codex";
 
     programs.codex = {
       enable = true;
       package = lib.modules.mkDefault launcher;
-      # Home Manager's merger resolves XDG config paths under the home
-      # directory, so retain writable copies for an external XDG root
-      mutableSettings = lib.modules.mkDefault (
-        !config.home.preferXdgDirectories
-        || lib.strings.hasPrefix "${config.home.homeDirectory}/" config.xdg.configHome
-      );
       settings = lib.modules.mkMerge [
         (mkSettingsDefaults lib codexSettings)
         (lib.modules.mkIf pkgs.stdenvNoCC.hostPlatform.isDarwin (

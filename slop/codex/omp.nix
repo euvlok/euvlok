@@ -99,13 +99,13 @@ in
       skillRoots = [
         "${codexDir}/plugins/cache"
         "${claudeDir}/skills/synced"
-        "${config.home.homeDirectory}/.gemini/antigravity/skills"
-        "${config.home.homeDirectory}/.gemini/antigravity-cli/skills"
+        "${config.directory}/.gemini/antigravity/skills"
+        "${config.directory}/.gemini/antigravity-cli/skills"
       ];
     };
 
-    home.packages = [ cfg.package ];
-    home.file.".omp/agent/APPEND_SYSTEM.md".text = ''
+    packages = [ cfg.package ];
+    files.".omp/agent/APPEND_SYSTEM.md".text = ''
       Use plain, concise language and plain-text command descriptions.
       Do not use emojis in responses, commands, command titles, shell output
       labels, or commit messages. Use ordinary text for progress and results.
@@ -119,18 +119,15 @@ in
       checks, and report the result and any remaining limitations directly.
     '';
     # Replaces the file `omp mcp add` would otherwise edit in place
-    home.file.".omp/agent/mcp.json" = lib.modules.mkIf (cfg.mcpServers != { }) {
-      source = mcpFile;
-      force = true;
-    };
-    home.activation.ompSettings =
-      lib.hm.dag.entryAfter
-        [
-          "linkGeneration"
-          "codexBundledPlugins"
-        ]
-        ''
-          run ${lib.meta.getExe syncSettings}
-        '';
+    files.".omp/agent/mcp.json" =
+      lib.modules.mkIf (cfg.mcpServers != { } && !(config.programs.ai.omp.enable or false))
+        {
+          source = mcpFile;
+          clobber = true;
+        };
+    # Discover skills only after Codex installs its bundled plugins
+    euvlok.home.activation = lib.mkAfter ''
+      ${lib.meta.getExe syncSettings}
+    '';
   };
 }

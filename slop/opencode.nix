@@ -8,9 +8,10 @@ let
   inherit (import ./lib.nix) askSystemCommands askVcsCommands;
 
   cfg = config.euvlok.home.opencode;
-  # OpenCode uses the last matching rule, so place read-only gh rules
-  # after the general gh permission
-  ghAllow = lib.hm.dag.entryAfter [ "gh *" ] "allow";
+  app = config.programs.opencode;
+  json = pkgs.formats.json { };
+  # JSON attrsets serialize in lexical order: "*" and "gh *" precede the
+  # more specific read-only rules, as required by last-match precedence
   readOnlyGh = lib.attrsets.genAttrs' (lib.attrsets.cartesianProduct {
     resource = [
       "pr"
@@ -23,7 +24,7 @@ let
       "view"
       "list"
     ];
-  }) ({ resource, action }: lib.attrsets.nameValuePair "gh ${resource} ${action}*" ghAllow);
+  }) ({ resource, action }: lib.attrsets.nameValuePair "gh ${resource} ${action}*" "allow");
   askBash =
     lib.lists.concatMap (command: [
       command
@@ -33,9 +34,37 @@ let
 in
 {
   options.euvlok.home.opencode.enable = lib.options.mkEnableOption "OpenCode";
+  options.programs.opencode = {
+    enable = lib.mkEnableOption "OpenCode";
+    package = lib.mkPackageOption pkgs "opencode" { };
+    settings = lib.mkOption {
+      inherit (json) type;
+      default = { };
+    };
+    tui = lib.mkOption {
+      inherit (json) type;
+      default = { };
+    };
+    cli = lib.mkOption {
+      inherit (json) type;
+      default = { };
+    };
+  };
 
-  config = lib.modules.mkIf cfg.enable {
-    programs.opencode = {
+  config = {
+    packages = lib.mkIf app.enable [ app.package ];
+    xdg.config.files = lib.mkIf app.enable {
+      "opencode/opencode.json" = lib.mkIf (app.settings != { }) {
+        text = builtins.toJSON ({ "$schema" = "https://opencode.ai/config.json"; } // app.settings);
+      };
+      "opencode/tui.json" = lib.mkIf (app.tui != { }) {
+        text = builtins.toJSON ({ "$schema" = "https://opencode.ai/tui.json"; } // app.tui);
+      };
+      "opencode/cli.json" = lib.mkIf (app.cli != { }) {
+        text = builtins.toJSON ({ "$schema" = "https://opencode.ai/v2/cli.json"; } // app.cli);
+      };
+    };
+    programs.opencode = lib.mkIf cfg.enable {
       enable = true;
       package = lib.modules.mkDefault pkgs.unstable.opencode;
       settings = {

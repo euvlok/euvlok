@@ -6,26 +6,18 @@
 }:
 let
   inherit (import ../lib.nix) mkSettingsDefaults;
-  inherit (import ./lib.nix) codexLib;
-
-  cfg = config.euvlok.home.codex;
-  inherit (codexLib { inherit config lib pkgs; })
-    configDir
-    configKeyDir
-    settings
-    ;
-
+  cfg = config.programs.codex;
+  toml = pkgs.formats.toml { };
+  mergeSettings = import ../mutable-settings.nix { inherit lib pkgs; };
   servers =
-    lib.attrsets.optionalAttrs (
-      config.programs.codex.enableMcpIntegration && config.programs.mcp.enable
+    lib.optionalAttrs (
+      cfg.enableMcpIntegration && config.programs.mcp.enable
     ) config.programs.mcp.servers
-    // (settings.mcp_servers or { });
-
+    // (cfg.settings.mcp_servers or { });
+  settings = cfg.settings // lib.optionalAttrs (servers != { }) { mcp_servers = servers; };
   policies = {
     safe = {
-      server = {
-        default_tools_approval_mode = "prompt";
-      };
+      server.default_tools_approval_mode = "prompt";
       settings = {
         approval_policy = "on-request";
         approvals_reviewer = "user";
@@ -34,9 +26,7 @@ let
       };
     };
     review = {
-      server = {
-        enabled = false;
-      };
+      server.enabled = false;
       settings = {
         approval_policy = "never";
         default_permissions = ":read-only";
@@ -45,123 +35,83 @@ let
       };
     };
   };
-
-  # Home Manager merges the main config when mutableSettings is enabled.
-  # Profiles still need writable copies for app-server config/batchWrite.
-  configFileKeys =
-    lib.attrsets.mapAttrs' (
-      name: _: lib.attrsets.nameValuePair "${configKeyDir}/${name}.config.toml" null
-    ) config.programs.codex.profiles
-    // lib.attrsets.optionalAttrs (!config.programs.codex.mutableSettings) {
-      "${configKeyDir}/config.toml" = null;
-    };
-
-  configFiles = lib.attrsets.filterAttrs (_: file: file.enable) (
-    lib.attrsets.intersectAttrs configFileKeys config.home.file
-  );
-
-  writeConfig = pkgs.writeShellApplication {
-    name = "codex-write-config";
-    meta.mainProgram = "codex-write-config";
-    runtimeInputs = [ pkgs.coreutils ];
-    text = ''
-      destination=$2
-      mkdir -p -- "$(dirname -- "$destination")"
-      candidate=$(mktemp -- "$destination.XXXXXX")
-      trap 'rm -f -- "$candidate"' EXIT
-      install -m 600 -- "$1" "$candidate"
-      mv -fT -- "$candidate" "$destination"
-    '';
+  # The desktop app writes profile changes through app-server config/batchWrite
+  writable = name: value: {
+    relativeTo = cfg.configDir;
+    target = name;
+    type = "copy";
+    source = toml.generate name value;
+    permissions = "0600";
+    clobber = true;
   };
-
-  /**
-    Render the activation command for a generated Home Manager config file
-
-    # Inputs
-
-    `file` (attribute set)
-    : `source` (required)
-      : Generated config file, coercible to a path string
-
-      `target` (required)
-      : Absolute destination or path relative to `config.home.homeDirectory`
-
-    # Type
-    ```
-    copyConfig :: { source :: PathLike; target :: String; } -> String
-    ```
-
-    # Examples
-    :::{.example}
-    ## `copyConfig` usage example
-    ```nix
-    copyConfig { source = "/tmp/config"; target = "/home/me/.codex/config.toml"; }
-    => "run ${lib.meta.getExe writeConfig} /tmp/config /home/me/.codex/config.toml\n"
-    ```
-    :::
-  */
-  copyConfig =
-    file:
-    let
-      source = lib.strings.escapeShellArg "${file.source}";
-      destination = lib.strings.escapeShellArg (
-        if lib.strings.hasPrefix "/" file.target then
-          file.target
-        else
-          "${config.home.homeDirectory}/${file.target}"
-      );
-    in
-    ''
-      run ${lib.meta.getExe writeConfig} ${source} ${destination}
-    '';
 in
 {
-  # The pinned Home Manager module uses /<relative XDG path> as file keys
-  # Correct their default targets for configs, skills, hooks, and plugins
-  options.home.file = lib.options.mkOption {
-    type = lib.types.attrsOf (
-      lib.types.submodule (
-        { name, ... }:
-        {
-          config = lib.modules.mkIf cfg.enable {
-            # Beat Home Manager's mkDefault target while allowing explicit
-            # targets to win with their normal priority of 100
-            target =
-              lib.modules.mkIf
-                (
-                  config.home.preferXdgDirectories
-                  && (name == configKeyDir || lib.strings.hasPrefix "${configKeyDir}/" name)
-                )
-                (
-                  lib.modules.mkOverride 900 (
-                    if name == configKeyDir then
-                      configDir
-                    else
-                      "${configDir}/${lib.strings.removePrefix "${configKeyDir}/" name}"
-                  )
-                );
-            force = lib.modules.mkIf (lib.attrsets.hasAttr name configFileKeys) (lib.modules.mkDefault true);
-          };
-        }
-      )
-    );
+  options.programs.codex = {
+    enable = lib.mkEnableOption "Codex";
+    package = lib.mkPackageOption pkgs "codex" { nullable = true; };
+    configDir = lib.mkOption {
+      type = lib.types.path;
+      default = "${config.directory}/.codex";
+      description = "The writable Codex home used by the CLI and desktop integrations.";
+    };
+    settings = lib.mkOption {
+      inherit (toml) type;
+      default = { };
+    };
+    profiles = lib.mkOption {
+      type = lib.types.attrsOf toml.type;
+      default = { };
+    };
+    skills = lib.mkOption {
+      type = lib.types.attrsOf lib.types.path;
+      default = { };
+    };
+    mutableSettings = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+    };
+    enableMcpIntegration = lib.mkEnableOption "shared MCP servers in Codex";
   };
 
-  config = lib.modules.mkIf cfg.enable {
-    programs.codex.profiles = lib.attrsets.mapAttrs (
-      _: policy:
-      mkSettingsDefaults lib (
-        policy.settings
-        // {
-          web_search = "cached";
-          mcp_servers = lib.attrsets.mapAttrs (_: _: policy.server) servers;
-          plugins."unified-computer-use@openai-bundled".mcp_servers.cua_repl = policy.server;
-        }
-      )
-    ) policies;
-
-    home.activation.codexWritableConfig = lib.hm.dag.entryAfter [
-      "linkGeneration"
-    ] (lib.strings.concatMapStrings copyConfig (lib.attrsets.attrValues configFiles));
-  };
+  config = lib.mkMerge [
+    (lib.mkIf config.euvlok.home.codex.enable {
+      programs.codex.profiles = lib.mapAttrs (
+        _: policy:
+        mkSettingsDefaults lib (
+          policy.settings
+          // {
+            web_search = "cached";
+            mcp_servers = lib.mapAttrs (_: _: policy.server) servers;
+            plugins."unified-computer-use@openai-bundled".mcp_servers.cua_repl = policy.server;
+          }
+        )
+      ) policies;
+    })
+    (lib.mkIf cfg.enable {
+      packages = lib.optional (cfg.package != null) cfg.package;
+      files =
+        lib.mapAttrs' (
+          name: value: lib.nameValuePair "codex/profile/${name}" (writable "${name}.config.toml" value)
+        ) cfg.profiles
+        // lib.mapAttrs' (
+          name: source:
+          lib.nameValuePair "codex/skills/${name}" {
+            inherit source;
+            relativeTo = cfg.configDir;
+            target = "skills/${name}";
+          }
+        ) cfg.skills
+        // lib.optionalAttrs (!cfg.mutableSettings && settings != { }) {
+          "codex/config.toml" = writable "config.toml" settings;
+        };
+      euvlok.home.activation = lib.mkIf (cfg.mutableSettings && settings != { }) (
+        lib.mkBefore (mergeSettings {
+          path = "${cfg.configDir}/config.toml";
+          format = "toml";
+          operation = "codex";
+          value = settings;
+        })
+      );
+    })
+  ];
 }

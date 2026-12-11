@@ -5,8 +5,8 @@
   deadnix = {
     enable = true;
     excludes = [
-      "^hosts/hm/ashuramaruzxc/firefox/extensions\\.nix$"
-      "^modules/hm/gui/firefox/extensions\\.nix$"
+      "^hosts/hjem/ashuramaruzxc/firefox/extensions\\.nix$"
+      "^modules/hjem/gui/firefox/extensions\\.nix$"
     ];
     settings.noLambdaPatternNames = true;
   };
@@ -24,7 +24,7 @@
   shellcheck.enable = true;
   shfmt = {
     enable = true;
-    files = "^hosts/hm/ashuramaruzxc/scripts/.*\\.sh$";
+    files = "^hosts/hjem/ashuramaruzxc/scripts/.*\\.sh$";
     entry = "${lib.meta.getExe pkgs.shfmt} -d -i 2 -ci -bn";
   };
   statix.enable = true;

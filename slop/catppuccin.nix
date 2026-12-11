@@ -11,6 +11,18 @@ let
 
   codexCfg = config.catppuccin.codex;
   agyCfg = config.catppuccin.antigravity-cli;
+  openCfg = config.catppuccin.opencode;
+  openTheme =
+    if
+      lib.elem openCfg.flavor [
+        "frappe"
+        "macchiato"
+      ]
+    then
+      "catppuccin-${openCfg.flavor}"
+    else
+      "catppuccin";
+  openV2 = lib.versionAtLeast (lib.getVersion config.programs.opencode.package) "2.0.0";
   inherit (codexLib { inherit config lib pkgs; }) configDir;
   darkFlavor = if codexCfg.flavor == "latte" then "frappe" else codexCfg.flavor;
   palette = lib.trivial.importJSON "${config.catppuccin.sources.palette}/palette.json";
@@ -108,6 +120,16 @@ in
       };
     };
 
+    opencode = {
+      enable = lib.mkEnableOption "Catppuccin for OpenCode" // {
+        default = config.catppuccin.autoEnable;
+      };
+      flavor = lib.mkOption {
+        type = lib.types.enum flavors;
+        default = config.catppuccin.flavor;
+      };
+    };
+
     antigravity-cli = {
       enable = lib.options.mkEnableOption "Catppuccin for Antigravity CLI" // {
         default = config.catppuccin.autoEnable;
@@ -129,12 +151,13 @@ in
   };
 
   config = lib.modules.mkMerge (
-    [
+    lib.optionals (options ? programs.codex.settings) [
       (lib.modules.mkIf (config.catppuccin.enable && codexCfg.enable && config.programs.codex.enable) {
-        home.file = lib.attrsets.mapAttrs' (
+        files = lib.attrsets.mapAttrs' (
           _:
           { flavor, ... }:
-          lib.attrsets.nameValuePair "${configDir}/themes/catppuccin-${flavor}.tmTheme" {
+          lib.attrsets.nameValuePair "themes/catppuccin-${flavor}.tmTheme" {
+            relativeTo = configDir;
             source = "${config.catppuccin.sources.bat}/Catppuccin ${lib.strings.toSentenceCase flavor}.tmTheme";
           }
         ) appearances;
@@ -150,6 +173,8 @@ in
           ) appearances;
         };
       })
+    ]
+    ++ lib.optionals (options ? programs.antigravity-cli.settings) [
       (lib.modules.mkIf
         (config.catppuccin.enable && agyCfg.enable && config.programs.antigravity-cli.enable)
         {
@@ -162,6 +187,12 @@ in
         }
       )
     ]
+    ++ lib.optional (options ? programs.opencode.cli) (
+      lib.mkIf (config.catppuccin.enable && openCfg.enable && config.programs.opencode.enable) {
+        programs.opencode.cli.theme.name = lib.mkIf openV2 openTheme;
+        programs.opencode.tui.theme = lib.mkIf (!openV2) openTheme;
+      }
+    )
     ++ lib.lists.optional (options ? euvlok.home.antigravity-cli) (
       lib.modules.mkIf
         (config.catppuccin.enable && agyCfg.enable && config.programs.antigravity-cli.enable)

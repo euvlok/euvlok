@@ -1,7 +1,7 @@
 {
   animeCursorsPackage,
   catppuccinModule,
-  homeManagerModule,
+  hjemModule,
   personalModule,
   sharedModule,
 }:
@@ -19,16 +19,6 @@ let
     iconPackage = pkgs.kdePackages.breeze-icons;
   };
 
-  baseImports = [
-    { home.stateVersion = "26.11"; }
-    catppuccinModule
-  ];
-
-  ashuramaruHmConfig = [
-    personalModule
-    ../../../hm/ashuramaruzxc/workstation.nix
-  ];
-
   allPackages = homePackages.mkPackages [
     "important"
     "multimedia"
@@ -39,25 +29,17 @@ let
   ];
 in
 {
-  imports = [ homeManagerModule ];
+  imports = [ hjemModule ];
 
-  home-manager = {
-    useUserPackages = true;
-    useGlobalPkgs = true;
-    backupFileExtension = "bak";
-    sharedModules = [ sharedModule ];
-  };
-
-  home-manager.users.ashuramaru = {
-    imports =
-      baseImports
-      ++ [
-        { sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml; }
-      ]
-      ++ ashuramaruHmConfig
-      ++ [
-        { home.packages = allPackages; }
-        cursorModule
-      ];
+  hjem.users.ashuramaru = {
+    imports = [
+      sharedModule
+      catppuccinModule
+      personalModule
+      ../../../hjem/ashuramaruzxc/workstation.nix
+      cursorModule
+    ];
+    sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
+    packages = allPackages;
   };
 }

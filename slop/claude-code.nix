@@ -16,10 +16,8 @@ let
   configDir =
     if (environment.CLAUDE_CONFIG_DIR or "") != "" then
       environment.CLAUDE_CONFIG_DIR
-    else if config.home.preferXdgDirectories then
-      "${config.xdg.configHome}/claude"
     else
-      "${config.home.homeDirectory}/.claude";
+      "${config.directory}/.claude";
   # Export startup-only variables before Claude reads settings
   launcher = wrapWithEnv {
     inherit lib pkgs;
@@ -32,6 +30,8 @@ let
   };
 in
 {
+  imports = [ ./claude-config.nix ];
+
   options.euvlok.home.claude-code = {
     enable = lib.options.mkEnableOption "Claude Code";
     package = lib.options.mkPackageOption pkgs "claude-code" {

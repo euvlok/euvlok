@@ -117,10 +117,29 @@
   inputs = {
     ai = {
       url = "github:4evy/ai";
+      flake = false;
+    };
+    ai-bun2nix = {
+      url = "github:nix-community/bun2nix/0f2a1f0b6f42cebe3b149bf62d38754c5e0e9729";
       inputs = {
         flake-parts.follows = "users-flake-parts";
-        nix-darwin.follows = "";
+        nixpkgs.follows = "ai-nixpkgs";
+        treefmt-nix.follows = "ai-treefmt-nix";
       };
+    };
+    ai-crane.url = "github:ipetkov/crane/5b11710bb76ad7a97764dc630775a89d34d8c019";
+    ai-ghidra-nix = {
+      url = "github:4evy/ghidra-nix/f12d344b7a9d95edc25701e6ec87e83bc78c8f91";
+      inputs.flake-parts.follows = "users-flake-parts";
+    };
+    ai-nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1135301.9166c1c574e3/nixexprs.tar.zst";
+    ai-rust-overlay = {
+      url = "github:oxalica/rust-overlay/d1fd66043cfadc7c1ab50a42772ca4db7a4aa2c0";
+      inputs.nixpkgs.follows = "ai-nixpkgs";
+    };
+    ai-treefmt-nix = {
+      url = "github:numtide/treefmt-nix/a6b1779a5e91ce6f4533c1dba3317c5f2d71510a";
+      inputs.nixpkgs.follows = "ai-nixpkgs";
     };
     anime-cursors-source = {
       url = "github:4evy/anime-cursors";

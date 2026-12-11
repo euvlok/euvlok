@@ -152,6 +152,7 @@ in
       flakeModules =
         mkValueSchema "Importable flake-parts modules." "flake-parts module"
           lib.types.deferredModule.check;
+      hjemModules = mkValueSchema "Hjem user modules." "Hjem module" lib.types.deferredModule.check;
       hostChecks = pathSchema;
       hostChecksBySystem = pathsBySystemSchema;
       hostMetadata = mkValueSchema "Typed host inventory." "host metadata" isHost;

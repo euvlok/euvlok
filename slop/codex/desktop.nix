@@ -17,10 +17,10 @@ let
 
   desktopPackage = lib.lists.findFirst (
     package: (package.meta.mainProgram or "") == "codex-desktop"
-  ) null config.home.packages;
+  ) null config.packages;
   chatgptPackage = lib.lists.findFirst (
     package: lib.strings.getName package == "chatgpt"
-  ) null config.home.packages;
+  ) null config.packages;
   bundledChatgpt =
     if isDarwin then
       null
@@ -150,7 +150,7 @@ let
     if isDarwin then
       "Library/Application Support/net.imput.helium/NativeMessagingHosts"
     else
-      "${config.xdg.configHome}/net.imput.helium/NativeMessagingHosts";
+      "net.imput.helium/NativeMessagingHosts";
 in
 {
   options.euvlok.home.codex.desktop = {
@@ -249,8 +249,11 @@ in
       }
     );
 
-    systemd.user.sessionVariables = lib.modules.mkIf (!isDarwin) environment;
-    home.file."${nativeHostDirectory}/com.openai.codexextension.json" = lib.modules.mkIf heliumEnabled {
+    xdg.config.files."environment.d/10-codex.conf" = lib.mkIf (!isDarwin) {
+      text = lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "${name}=${value}") environment);
+    };
+    files."${nativeHostDirectory}/com.openai.codexextension.json" = lib.modules.mkIf heliumEnabled {
+      relativeTo = if isDarwin then config.directory else config.xdg.config.directory;
       text = lib.strings.toJSON {
         name = "com.openai.codexextension";
         description = "ChatGPT browser native messaging host for Helium";
@@ -262,15 +265,8 @@ in
         ];
       };
     };
-    home.activation.codexBundledPlugins = lib.modules.mkIf desktopAvailable (
-      lib.hm.dag.entryAfter
-        [
-          "codexMutableSettings"
-          "codexWritableConfig"
-        ]
-        ''
-          run ${lib.meta.getExe syncPlugins}
-        ''
-    );
+    euvlok.home.activation = lib.mkIf desktopAvailable ''
+      ${lib.meta.getExe syncPlugins}
+    '';
   };
 }
