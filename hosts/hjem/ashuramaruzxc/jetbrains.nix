@@ -1,5 +1,5 @@
 { jetbrainsPlugins }:
-final: prev:
+final: _:
 let
   # Plugin metadata must cover these IDEs' exact pname/version pairs
   # Keep flake-modules/users/flake.lock's nix-jetbrains-plugins pin in sync
@@ -30,8 +30,8 @@ let
     ## Leave Linux packages unchanged
 
     ```nix
-    patchedDarwinIde pkgs.jetbrains.clion clionPin
-    => pkgs.jetbrains.clion # on Linux
+    patchedDarwinIde pkgs.clion clionPin
+    => pkgs.clion # on Linux
     ```
     :::
   */
@@ -53,11 +53,23 @@ let
         passthru = old.passthru // {
           inherit buildNumber;
         };
-        # This release fixes CVE-2026-111497. Keep any other advisories
         meta = old.meta // {
-          knownVulnerabilities = pkgs.lib.lists.filter (
-            advisory: !pkgs.lib.strings.hasPrefix "CVE-2026-111497;" advisory
-          ) (old.meta.knownVulnerabilities or [ ]);
+          knownVulnerabilities =
+            let
+              # Match the fixed releases documented by Nixpkgs
+              # https://redirect.github.com/NixOS/nixpkgs/issues/590447
+              fixedIn = {
+                CVE-2026-111497 = "2026.3.0.1";
+                CVE-2026-114938 = "2026.3.0.2";
+              };
+            in
+            pkgs.lib.lists.filter (
+              advisory:
+              let
+                cve = pkgs.lib.lists.head (pkgs.lib.strings.splitString ";" advisory);
+              in
+              !(fixedIn ? ${cve}) || pkgs.lib.strings.versionOlder version fixedIn.${cve}
+            ) (old.meta.knownVulnerabilities or [ ]);
         };
       })
     else
@@ -103,8 +115,8 @@ let
     :::{.example}
     ## `withPlugins` usage example
     ```nix
-    (withPlugins pkgs.jetbrains.idea { }).meta.mainProgram
-    => pkgs.jetbrains.idea.meta.mainProgram
+    (withPlugins pkgs.intellij-idea { }).meta.mainProgram
+    => pkgs.intellij-idea.meta.mainProgram
     ```
     :::
   */
@@ -185,14 +197,14 @@ let
       }
     );
 
-  riderPackage = patchedDarwinIde pkgs.jetbrains.rider {
+  riderPackage = patchedDarwinIde pkgs.rider {
     version = "2026.3.0.2";
     url = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.0.2-aarch64.dmg";
     hash = "sha256-CcQc4POqXcPff9FMwALypz4EkOXIX4aa1ykt5E4JO7w=";
     buildNumber = "263.7307.355";
   };
 
-  clionPackage = patchedDarwinIde pkgs.jetbrains.clion {
+  clionPackage = patchedDarwinIde pkgs.clion {
     version = "2026.3.0.3";
     url = "https://download.jetbrains.com/cpp/CLion-2026.3.0.3-aarch64.dmg";
     hash = "sha256-Z2xc18morfUQI5Ju1Rhfh/2W+hu04hwvyoPfQblxo9U=";
@@ -200,47 +212,45 @@ let
   };
 in
 {
-  jetbrains = prev.jetbrains // {
-    rider = withPlugins riderPackage {
-      bundledPlugins = [ "com.jetbrains.plugins.ini4idea" ];
-      extraPlugins = [
-        "org.toml.lang"
-        "PythonCore"
-      ];
-    };
+  rider = withPlugins riderPackage {
+    bundledPlugins = [ "com.jetbrains.plugins.ini4idea" ];
+    extraPlugins = [
+      "org.toml.lang"
+      "PythonCore"
+    ];
+  };
 
-    clion = withPlugins clionPackage {
-      bundledPlugins = [ "com.jetbrains.plugins.ini4idea" ];
-      extraPlugins = [
-        "artsiomch.cmake"
-        "artsiomch.cmake.plus"
-        "com.falsepattern.zigbrains"
-        "com.redhat.devtools.lsp4ij"
-      ];
-    };
+  clion = withPlugins clionPackage {
+    bundledPlugins = [ "com.jetbrains.plugins.ini4idea" ];
+    extraPlugins = [
+      "artsiomch.cmake"
+      "artsiomch.cmake.plus"
+      "com.falsepattern.zigbrains"
+      "com.redhat.devtools.lsp4ij"
+    ];
+  };
 
-    idea = withPlugins pkgs.jetbrains.idea {
-      extraPluginPackages = pkgs.callPackage ./jetbrains-idea-plugins.nix { };
-      extraPlugins = [
-        "boo.fox.haskelllsp"
-        # Clojure LSP requires GUI bootstrap and breaks IDEA's headless formatter
-        "com.github.clojure-lsp"
-        "com.laamella.nim"
-        "com.perl5"
-        "com.redhat.devtools.lsp4ij"
-        "com.jetbrains.php"
-        "Dart"
-        "io.flutter"
-        "dev.j-a.swift"
-        "org.elixir_lang"
-        "org.jetbrains.plugins.ruby"
-        "reasonml"
-        "com.demonwav.minecraft-dev"
-        "org.intellij.scala"
-        "org.jetbrains.plugins.go"
-        "PythonCore"
-        "Pythonid"
-      ];
-    };
+  intellij-idea = withPlugins pkgs.intellij-idea {
+    extraPluginPackages = pkgs.callPackage ./jetbrains-idea-plugins.nix { };
+    extraPlugins = [
+      "boo.fox.haskelllsp"
+      # Clojure LSP requires GUI bootstrap and breaks IDEA's headless formatter
+      "com.github.clojure-lsp"
+      "com.laamella.nim"
+      "com.perl5"
+      "com.redhat.devtools.lsp4ij"
+      "com.jetbrains.php"
+      "Dart"
+      "io.flutter"
+      "dev.j-a.swift"
+      "org.elixir_lang"
+      "org.jetbrains.plugins.ruby"
+      "reasonml"
+      "com.demonwav.minecraft-dev"
+      "org.intellij.scala"
+      "org.jetbrains.plugins.go"
+      "PythonCore"
+      "Pythonid"
+    ];
   };
 }

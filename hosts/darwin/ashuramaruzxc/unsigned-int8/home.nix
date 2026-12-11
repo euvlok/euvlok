@@ -145,13 +145,11 @@ let
     ++ authPackages
     ++ productivityPackages
     ++ gamingPackages
-    ++ (lib.attrsets.attrValues {
-      inherit (pkgs.jetbrains)
-        # rider
-        # clion
-        idea
-        ;
-    });
+    ++ [
+      # pkgs.rider
+      # pkgs.clion
+      pkgs.intellij-idea
+    ];
 
 in
 {
