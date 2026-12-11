@@ -10,6 +10,7 @@
     ./nix.nix
     (lib.modules.importApply ./sops.nix { inherit euvlokInputs; })
     ./system.nix
+    ./xdg.nix
     (lib.modules.importApply ../../slop/apple/intelligence.nix { inherit euvlokInputs; })
   ];
 }

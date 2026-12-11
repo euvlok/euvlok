@@ -10,6 +10,7 @@ let
     min-free = lib.modules.mkDefault (8 * 1024 * 1024 * 1024);
     max-free = lib.modules.mkDefault (12 * 1024 * 1024 * 1024);
 
+    use-xdg-base-directories = true;
     warn-dirty = false;
 
     # Preserve Determinate Nix's managed caches. nix.custom.conf is included

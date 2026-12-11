@@ -7,6 +7,9 @@
 let
   cfg = config.rum.programs.zsh;
   darwin = pkgs.stdenv.hostPlatform.isDarwin;
+  zshCacheDir = "${config.xdg.cache.directory}/zsh";
+  zshConfigDir = "${config.xdg.config.directory}/zsh";
+  zshStateDir = "${config.xdg.state.directory}/zsh";
   plugins =
     if darwin then
       [
@@ -31,23 +34,40 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
-    # Rum already writes .zshenv for plain variables; include PATH and the SSH socket
-    files.".zshenv".source = lib.mkForce config.euvlok.home.shell.session;
-    files.".zprofile" = lib.mkIf darwin {
-      text = ". ${config.euvlok.home.shell.session}";
+    environment.sessionVariables.ZDOTDIR = lib.modules.mkDefault zshConfigDir;
+    # Relocate Rum's default home-directory zsh files under ZDOTDIR; keep
+    # ~/.zshenv on Linux so login shells without /etc/zshenv still pick up ZDOTDIR
+    files = {
+      ".zshenv" =
+        if darwin then
+          { enable = lib.modules.mkForce false; }
+        else
+          { source = lib.modules.mkForce config.euvlok.home.shell.session; };
+      ".zshrc".enable = lib.modules.mkForce false;
+    };
+    xdg.config.files = {
+      "zsh/.zshenv".source = config.euvlok.home.shell.session;
+      "zsh/.zprofile" = lib.mkIf darwin {
+        text = ". ${config.euvlok.home.shell.session}";
+      };
+      "zsh/.zshrc" = lib.mkIf (config.files.".zshrc".text != null) {
+        inherit (config.files.".zshrc") text;
+      };
     };
     rum.programs.zsh.initConfig = lib.mkMerge [
       (lib.mkBefore ''
         ZSH=${pkgs.oh-my-zsh}/share/oh-my-zsh
         ZSH_CACHE_DIR=${lib.escapeShellArg "${config.xdg.cache.directory}/oh-my-zsh"}
-        mkdir -p -- "$ZSH_CACHE_DIR"
+        ZSH_COMPDUMP=${lib.escapeShellArg "${zshCacheDir}/zcompdump"}-"''${HOST}-''${ZSH_VERSION}"
+        mkdir -p -- "$ZSH_CACHE_DIR" ${lib.escapeShellArg zshCacheDir}
         plugins=(${lib.escapeShellArgs plugins})
         source "$ZSH/oh-my-zsh.sh"
         setopt autocd
         ${lib.optionalString (!darwin) ''
           HISTSIZE=10000
           SAVEHIST=10000
-          HISTFILE=$HOME/.zsh_history
+          HISTFILE=${lib.escapeShellArg "${zshStateDir}/history"}
+          mkdir -p -- "''${HISTFILE:h}"
           setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
           source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
           source ${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh

@@ -5,17 +5,19 @@
   ...
 }:
 let
-  paths = map (directory: "${config.directory}/${directory}/bin") [
-    ".bun"
-    ".npm"
-    ".local"
-    ".cargo"
-    ".go"
+  paths = [
+    "${config.directory}/.local/bin"
+    "${config.xdg.data.directory}/pnpm"
+  ]
+  ++ map (directory: "${config.xdg.data.directory}/${directory}/bin") [
+    "bun"
+    "cargo"
+    "deno"
+    "gem"
     "go"
-    ".yarn"
-    ".deno"
-    ".ghcup"
-    ".local/share/pnpm"
+    "npm"
+    "python"
+    "yarn"
   ];
 in
 {

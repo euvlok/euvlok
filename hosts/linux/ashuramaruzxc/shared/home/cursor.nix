@@ -69,8 +69,5 @@ in
     XCURSOR_SIZE = toString size;
     XCURSOR_PATH = "/etc/profiles/per-user/${config.user}/share/icons\${XCURSOR_PATH:+:$XCURSOR_PATH}";
     GTK_CSD = "0";
-    GOPATH = "${config.directory}/.go";
-    GEM_HOME = "${config.directory}/.gems";
-    GEM_PATH = "${config.directory}/.gems";
   };
 }

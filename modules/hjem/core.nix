@@ -1,6 +1,9 @@
 { lib, ... }:
 {
-  imports = [ ../data.nix ];
+  imports = [
+    ../data.nix
+    ./xdg.nix
+  ];
 
   options.euvlok.home.activation = lib.options.mkOption {
     type = lib.types.lines;

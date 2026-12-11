@@ -42,5 +42,6 @@
   terminal = ../../../modules/hjem/terminal;
   tui = ../../../modules/hjem/tui;
   wm = ../../../modules/hjem/wm;
+  xdg = ../../../modules/hjem/xdg.nix;
   zellij = ../../../modules/hjem/tui/zellij;
 }

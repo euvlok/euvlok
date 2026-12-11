@@ -9,6 +9,7 @@
     XDG_DATA_HOME = "\${HOME}/.local/share";
     XDG_CACHE_HOME = "\${HOME}/.cache";
     XDG_CONFIG_HOME = "\${HOME}/.config";
+    XDG_STATE_HOME = "\${HOME}/.local/state";
     XDG_DATA_DIRS = [ "\${HOME}/.local/share/.icons" ];
   };
 
