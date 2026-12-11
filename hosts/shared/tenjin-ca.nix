@@ -22,7 +22,7 @@ in
   # SOPS owns the final bundle, keeping the private CA out of the store
   security.pki.installCACerts = false;
   sops.secrets.tenjin_ca = {
-    sopsFile = ../../secrets/tenjin-ca.yaml;
+    sopsFile = ../../secrets/tenjin.yaml;
     mode = "0444";
   };
   sops.templates."tenjin-ca-bundle.crt" = {

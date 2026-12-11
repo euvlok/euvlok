@@ -56,7 +56,7 @@ in
       codex.enable = true;
       nixcord.enable = true;
     };
-    sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
+    sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml;
     packages = allPackages ++ [ easyeffects ];
     systemd.services.easyeffects = {
       description = "EasyEffects daemon";

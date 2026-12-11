@@ -10,7 +10,7 @@
 # Keep generated data out of GitHub's language statistics.
 *.lock linguist-generated
 hosts/**/hardware-configuration.nix linguist-generated
-secrets/*.yaml linguist-generated
+secrets/**/*.yaml linguist-generated
 
 # Hidden repository configuration is first-party source.
 .github/** -linguist-vendored

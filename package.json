@@ -8,7 +8,7 @@
   "workspaces": [
     ".github/renovate",
     ".github/scripts",
-    "packages/catppuccin-userstyles"
+    "packages/catppuccin/userstyles"
   ],
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

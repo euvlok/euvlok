@@ -1,6 +1,6 @@
 { lib, pkgs }:
 let
-  inherit ((pkgs.callPackage ../../../lib/firefox-addons.nix { })) buildFirefoxXpiAddon;
+  inherit ((pkgs.callPackage ../../../lib/firefox/addons.nix { })) buildFirefoxXpiAddon;
 in
 buildFirefoxXpiAddon {
   pname = "catppuccin-web-file-icons";

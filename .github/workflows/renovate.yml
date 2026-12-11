@@ -57,7 +57,7 @@ jobs:
           bun-version: 1.4.5
 
       - name: Install Nix
-        uses: ./.github/actions/setup-nix # zizmor: ignore[self-repository]
+        uses: ./.github/actions/nix/setup # zizmor: ignore[self-repository]
         with:
           github-token: ${{ github.token }}
 
@@ -75,7 +75,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p "${RUNNER_TEMP}/renovate-tools"
-          install -m755 .github/renovate/postUpgrade.ts \
+          install -m755 .github/renovate/upgrade/post.ts \
             "${RUNNER_TEMP}/renovate-tools/euvlokRenovatePostUpgrade.ts"
           echo "${RUNNER_TEMP}/renovate-tools" >>"${GITHUB_PATH}"
 

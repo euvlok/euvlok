@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.euvlok.catppuccinGtk;
-  package = pkgs.callPackage ../../packages/catppuccin-gtk.nix {
+  package = pkgs.callPackage ../../packages/catppuccin/gtk.nix {
     inherit (cfg)
       accent
       flavor

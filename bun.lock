@@ -30,7 +30,7 @@
         "@types/node": "26.6.11",
       },
     },
-    "packages/catppuccin-userstyles": {
+    "packages/catppuccin/userstyles": {
       "name": "@euvlok/catppuccin-userstyles",
       "version": "0.1.0",
       "bin": {
@@ -147,7 +147,7 @@
 
     "@containerbase/base": ["@containerbase/base@15.1.22", "", { "dependencies": { "semver": "^7.8.5" }, "peerDependencies": { "zod": "^4.0.0" }, "optionalPeers": ["zod"] }, "sha512-y3E3PWH+Az+QgoFS9yGDIzIXie2ciBCzezVyqgg1uic3r9GVxpkpqhGVA+9NMs5wL85MsEXw4sln6byZVphogg=="],
 
-    "@euvlok/catppuccin-userstyles": ["@euvlok/catppuccin-userstyles@workspace:packages/catppuccin-userstyles"],
+    "@euvlok/catppuccin-userstyles": ["@euvlok/catppuccin-userstyles@workspace:packages/catppuccin/userstyles"],
 
     "@euvlok/github-scripts": ["@euvlok/github-scripts@workspace:.github/scripts"],
 

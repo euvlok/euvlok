@@ -7,8 +7,8 @@
 }:
 let
   cfg = config.euvlok.home.firefox;
-  unbrandedFirefox = pkgs.callPackage ../../../../lib/firefox-unbranded/firefox-unbranded.nix { };
-  addons = pkgs.callPackage ../../../../lib/firefox-addons.nix { };
+  unbrandedFirefox = pkgs.callPackage ../../../../lib/firefox/unbranded { };
+  addons = pkgs.callPackage ../../../../lib/firefox/addons.nix { };
   extensionType = lib.types.submodule {
     freeformType = (pkgs.formats.json { }).type;
     options.id = lib.options.mkOption {
@@ -321,7 +321,7 @@ in
               pname = "firefox-unbranded";
               hasMozSystemDirPatch = false;
             };
-        floorp = pkgs.wrapFirefox (pkgs.callPackage ../../../../packages/floorp.nix { }) {
+        floorp = pkgs.wrapFirefox (pkgs.callPackage ../../../../packages/floorp { }) {
           pname = "floorp-bin";
           extraPolicies.DisableAppUpdate = true;
         };

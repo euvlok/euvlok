@@ -108,7 +108,7 @@ let
     "sync.services.mozilla.com"
   ];
 
-  inherit (pkgs.callPackage ../../../../lib/firefox-addons.nix { })
+  inherit (pkgs.callPackage ../../../../lib/firefox/addons.nix { })
     buildFirefoxXpiAddon
     toTweezleExtension
     ;

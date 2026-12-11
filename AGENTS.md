@@ -20,7 +20,7 @@ AI agents may edit this file only with explicit human permission.
 
 ### Open a bot PR
 
-The [Open PR workflow](.github/workflows/open-pr.yml) opens a PR as
+The [Open PR workflow](.github/workflows/open.yml) opens a PR as
 `github-actions[bot]` against `master` using the repository template.
 
 1. Check that the workflow is on both `master` and the feature branch.
@@ -31,11 +31,11 @@ The [Open PR workflow](.github/workflows/open-pr.yml) opens a PR as
    the user requests extra text.
 
    ```sh
-   gh workflow run open-pr.yml -R euvlok/euvlok --ref "$branch" -f title="$title"
+   gh workflow run open.yml -R euvlok/euvlok --ref "$branch" -f title="$title"
    ```
 
 4. If the dispatch returns no URL, find the run for the dispatched SHA with
-   `gh run list -w open-pr.yml -b "$branch"`. Don't dispatch again.
+   `gh run list -w open.yml -b "$branch"`. Don't dispatch again.
 
 5. Track CI with `gh run watch "$run_id" --exit-status`. Inspect failures
    with `gh run view "$run_id" --log-failed`.
@@ -54,6 +54,13 @@ The [Open PR workflow](.github/workflows/open-pr.yml) opens a PR as
 ## Documentation
 
 Create Markdown files or edit `README.md` only when explicitly asked.
+
+## File naming
+
+- Group related files under a shared directory, such as `foo/{foo,bar,boom}`.
+  Let the directory carry the shared name instead of repeating it as a prefix.
+- Keep an established or descriptive compound name, such as `foo-bar` or
+  `fooBar`, when a directory would add nesting without grouping related files.
 
 ## Formatting
 

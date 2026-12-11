@@ -87,7 +87,7 @@ let
     }
   ];
 
-  sopsFile = ../../../../secrets/ashuramaruzxc_shared.yaml;
+  sopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml;
 
   macosPackages = lib.attrsets.attrValues {
     inherit (pkgs)

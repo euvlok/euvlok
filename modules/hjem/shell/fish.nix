@@ -68,7 +68,7 @@ let
       description = "Update contributor flake inputs";
       body = ''
         set flake_path (path resolve /etc/nixos)
-        nix flake update --flake "$flake_path/flake-modules/users" $argv
+        nix flake update --flake "$flake_path/flake/modules/users" $argv
       '';
     };
   };

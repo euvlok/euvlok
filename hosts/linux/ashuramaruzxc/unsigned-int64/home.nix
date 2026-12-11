@@ -15,7 +15,7 @@ let
     programs.nh.enable = true;
     euvlok.home.mitos.enable = true;
     rum.programs.yazi.enable = true;
-    sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc_unsigned-int64.yaml;
+    sops.defaultSopsFile = ../../../../secrets/ashuramaruzxc/unsigned-int64.yaml;
   };
   serverImports = [
     serverModule
