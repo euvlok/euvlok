@@ -6,26 +6,19 @@
 }:
 let
   cfg = config.rum.programs.yazi;
+  setup = {
+    full-border = "";
+  }
+  // lib.optionalAttrs (config.rum.programs.git.enable or false) { git = "{ order = 1500 }"; }
+  // lib.optionalAttrs (config.rum.programs.starship.enable or false) { starship = ""; };
   plugins = {
-    inherit (pkgs.unstable.yaziPlugins)
-      diff
-      full-border
-      smart-enter
-      smart-paste
-      ;
+    inherit (pkgs.unstable.yaziPlugins) diff smart-enter smart-paste;
     system-clipboard = ./system-clipboard.yazi;
   }
-  // lib.attrsets.optionalAttrs (config.rum.programs.git.enable or false) {
-    inherit (pkgs.unstable.yaziPlugins) git;
-  }
-  // lib.attrsets.optionalAttrs (config.rum.programs.starship.enable or false) {
-    inherit (pkgs.unstable.yaziPlugins) starship;
-  };
+  // lib.mapAttrs (name: _: pkgs.unstable.yaziPlugins.${name}) setup;
 in
 {
-  imports = [
-    ./settings.nix
-  ];
+  imports = [ ./settings.nix ];
   config = lib.modules.mkIf cfg.enable {
     rum.programs.yazi.package = lib.modules.mkDefault pkgs.unstable.yazi;
     packages = [
@@ -41,24 +34,9 @@ in
         name: source: lib.nameValuePair "yazi/plugins/${name}.yazi" { inherit source; }
       ) plugins
       // {
-        "yazi/init.lua".text = ''
-          local function setup_plugin(name, opts)
-            local ok, plugin = pcall(require, name)
-            if ok and type(plugin.setup) == "function" then
-              if opts == nil then
-                plugin:setup()
-              else
-                plugin:setup(opts)
-              end
-            end
-          end
-
-          setup_plugin("full-border")
-          ${lib.strings.optionalString (config.rum.programs.git.enable or false
-          ) ''setup_plugin("git", { order = 1500 })''}
-          ${lib.strings.optionalString (config.rum.programs.starship.enable or false
-          ) ''setup_plugin("starship")''}
-        '';
+        "yazi/init.lua".text = lib.concatLines (
+          lib.mapAttrsToList (name: args: ''require("${name}"):setup(${args})'') setup
+        );
       };
   };
 }
