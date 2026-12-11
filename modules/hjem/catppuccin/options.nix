@@ -9,17 +9,10 @@ let
   cfg = config.catppuccin;
   source = euvlokInputs.catppuccin;
   sources = (import source { inherit pkgs; }).packages;
-  locks = lib.importJSON (source + /pkgs/sources.json);
-  # These sources are read at evaluation time, not built by a derivation
-  tree =
-    repo:
-    fetchTree {
-      type = "github";
-      owner = "catppuccin";
-      inherit repo;
-      inherit (locks.${repo}) rev;
-      narHash = locks.${repo}.hash;
-    };
+  fetchSource = import ../../../lib/catppuccin.nix {
+    inherit lib;
+    inherit (euvlokInputs) catppuccin;
+  };
   flavor = lib.types.enum [
     "latte"
     "frappe"
@@ -65,9 +58,9 @@ in
         overrides:
         sources
         // {
-          palette = tree "palette";
-          starship = "${tree "starship"}/themes";
-          gitui = "${tree "gitui"}/themes";
+          palette = fetchSource "palette";
+          starship = "${fetchSource "starship"}/themes";
+          gitui = "${fetchSource "gitui"}/themes";
         }
         // overrides;
     };
