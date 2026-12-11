@@ -33,6 +33,7 @@ let
       version=$(nix eval --raw --impure --no-write-lock-file --expr '
         (builtins.getFlake (toString ./.)).inputs.nixcord.packages.${stdenvNoCC.hostPlatform.system}.sunbird.version
       ')
+      version="''${version%%-unstable-*}"
       directory=packages/sunbird-plugins
       if [[ $version == "$(jq -er .version "$directory/sources.json")" ]]; then
         exit 0
@@ -52,8 +53,9 @@ let
       printf '%s  %s\n' "$digest" "$temporary/site.tar.gz" | sha256sum --check
       tar -xOf "$temporary/site.tar.gz" plugins/index.json > "$temporary/catalog.json"
       hash=$(nix hash convert --hash-algo sha256 --to sri "$digest")
-      jq -n --arg version "$version" --arg hash "$hash" \
-        '{ version: $version, hash: $hash }' > "$temporary/sources.json"
+      loader=$(tar -xOf "$temporary/site.tar.gz" version.json | jq -er .loader)
+      jq -n --arg version "$version" --arg hash "$hash" --arg loader "$loader" \
+        '{ version: $version, hash: $hash, loader: $loader }' > "$temporary/sources.json"
       mv -fT -- "$temporary/catalog.json" "$directory/catalog.json"
       mv -fT -- "$temporary/sources.json" "$directory/sources.json"
     '';
@@ -63,15 +65,18 @@ stdenvNoCC.mkDerivation {
   pname = "sunbird-plugins";
   inherit (source) version;
 
-  # The release's published site; its plugins match the Sunbird loader built
-  # from the same tag
+  # The stable archive records the loader it was built for
+  # Development builds have no version-specific archive
   src = fetchurl {
     url = "https://github.com/sunbird-tools/sunbird/releases/download/v${source.version}/site.tar.gz";
     inherit (source) hash;
     name = "sunbird-${source.version}-site.tar.gz";
   };
 
-  nativeBuildInputs = [ diffutils ];
+  nativeBuildInputs = [
+    diffutils
+    jq
+  ];
   sourceRoot = ".";
   dontConfigure = true;
   dontBuild = true;
@@ -79,8 +84,9 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    # Keep the catalog hosts evaluate in step with the pinned release
+    # Check the metadata used by host evaluations against the archive
     cmp plugins/index.json ${./catalog.json}
+    test "$(jq -er .loader version.json)" = ${lib.strings.escapeShellArg source.loader}
     mkdir -p "$out"
     for artifact in ${lib.strings.escapeShellArgs (lib.attrsets.attrValues artifacts)}; do
       cp "plugins/$artifact" "$out/"
@@ -91,6 +97,7 @@ stdenvNoCC.mkDerivation {
 
   passthru = {
     inherit artifacts catalog;
+    loaderVersion = source.loader;
     # Follows the Sunbird version locked through the nixcord input
     updateScript = lib.meta.getExe updater;
   };

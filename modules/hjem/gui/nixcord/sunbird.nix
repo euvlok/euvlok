@@ -9,6 +9,7 @@ let
   package = pkgs.callPackage ../../../../packages/sunbird-plugins { };
   inherit (package) artifacts catalog;
   discord = config.programs.nixcord.discord;
+  runtimeVersion = discord.phoenix.sunbird.package.SUNBIRD_VERSION;
   inherit (pkgs.stdenvNoCC) hostPlatform;
   os = if hostPlatform.isDarwin then "macos" else hostPlatform.parsed.kernel.name;
   arch = hostPlatform.parsed.cpu.name;
@@ -144,10 +145,11 @@ in
         message = "euvlok.home.nixcord.sunbird requires programs.nixcord.discord.phoenix.sunbird.enable";
       }
       {
-        assertion = !havePlugins || (package.version == discord.phoenix.sunbird.package.version);
+        # Sunbird compares build stamps lexicographically when gating plugin updates
+        assertion = !havePlugins || runtimeVersion >= package.loaderVersion;
         message =
-          "Sunbird plugins ${package.version} do not match the Sunbird runtime "
-          + "${discord.phoenix.sunbird.package.version}; run `nix run .#update-sunbird-plugins`";
+          "Sunbird plugins ${package.version} require loader ${package.loaderVersion} or newer "
+          + "(found ${runtimeVersion}); update Sunbird or run `nix run .#update-sunbird-plugins`";
       }
       {
         assertion = undeclared == [ ];
