@@ -18,6 +18,9 @@
             {
               forceSSL = lib.modules.mkForce false;
               onlySSL = !config.rejectSSL;
+              # Port 80 is closed; for security reasons
+              # inherit Cloudflare DNS-01 from security.acme.defaults
+              acmeRoot = lib.modules.mkDefault null;
               quic = true;
               listen =
                 map
@@ -63,7 +66,6 @@
       email = "ashuramaru@tenjin-dk.com";
       dnsResolver = "1.1.1.1:53";
       dnsProvider = "cloudflare";
-      # This secret contains CLOUDFLARE_DNS_API_TOKEN=<token>, not a raw token
       environmentFile = config.sops.secrets.cloudflare-api_token.path;
     };
   };
@@ -94,28 +96,5 @@
       rejectSSL = true;
       extraConfig = "return 444;";
     };
-  };
-  users.groups.minecraft = {
-    gid = config.users.users.minecraft.uid;
-    members = [
-      "ashuramaru"
-      "minecraft"
-      "nginx"
-    ];
-  };
-  users.groups.nginx.members = [ "minecraft" ];
-  users.users.nginx.extraGroups = [ "minecraft" ];
-  users.users.minecraft = {
-    uid = 5333;
-    isNormalUser = true;
-    home = "/var/lib/minecraft";
-    initialHashedPassword = "";
-    extraGroups = [
-      "minecraft"
-      "ashuramaru"
-      "nginx"
-    ];
-    openssh.authorizedKeys.keys = config.users.users.ashuramaru.openssh.authorizedKeys.keys;
-    shell = pkgs.zsh;
   };
 }
