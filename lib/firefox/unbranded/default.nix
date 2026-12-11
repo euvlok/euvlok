@@ -13,7 +13,7 @@ let
       locale = "en-US";
     }) sources.platforms;
   };
-  binary = pkgs.callPackage "${pkgs.path}/pkgs/applications/networking/browsers/firefox-bin" {
+  binary = pkgs.firefox-bin-unwrapped.override {
     inherit generated;
     applicationName = "Nightly";
   };
