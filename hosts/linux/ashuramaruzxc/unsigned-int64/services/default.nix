@@ -2,6 +2,7 @@ _: {
   imports = [
     ### --- networking --- ###
     ./forgejo/forgejo.nix
+    ./mail/mail.nix
     ./nginx.nix
     ./tls.nix
     ### --- networking --- ###

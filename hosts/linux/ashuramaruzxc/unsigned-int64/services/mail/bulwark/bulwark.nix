@@ -1,0 +1,90 @@
+{ pkgs, ... }:
+let
+  inherit (pkgs) bulwark-plugins;
+
+  plugins = [
+    {
+      package = bulwark-plugins.pgp-true-end-to-end;
+      config.allowPersistentKeys = true;
+    }
+    {
+      package = bulwark-plugins.smime;
+    }
+    {
+      package = bulwark-plugins.external-link-warning;
+      forceEnabled = true;
+      config.trustedDomains = "tenjin-dk.com, tenjin.com";
+    }
+    {
+      package = bulwark-plugins.external-mail-warning;
+      forceEnabled = true;
+      config.safeDomains = "tenjin-dk.com, tenjin.com";
+    }
+    {
+      package = bulwark-plugins.spam-score;
+      forceEnabled = true;
+    }
+    {
+      package = bulwark-plugins.impersonation-notice;
+      forceEnabled = true;
+      config = {
+        returnUrl = "https://mail.tenjin-dk.com/admin";
+        returnLabel = "Back to Stalwart Admin";
+      };
+    }
+    {
+      package = bulwark-plugins.calendar-agenda;
+    }
+    {
+      package = bulwark-plugins.quick-notes;
+    }
+  ];
+in
+{
+  services.bulwark = {
+    enable = true;
+    # Stalwart 1.x needs Bulwark >= 1.18 (Nixpkgs has 1.14.2)
+    package = pkgs.callPackage ./package.nix { };
+    hostname = "127.0.0.1";
+    port = 3000;
+    updateCheck.enabled = false;
+    inherit plugins;
+    settings = {
+      jmapServerUrl = "https://mail.tenjin-dk.com";
+      stalwartFeaturesEnabled = true;
+      stalwartAdminAccess = "auto";
+      branding.appName = "Tenjin Mail";
+    };
+    policies = {
+      approvedPlugins = map (plugin: plugin.package.pluginName) plugins;
+      features = {
+        pluginsEnabled = true;
+        requirePluginApproval = true;
+        smimeEnabled = true;
+        contactsEnabled = true;
+        calendarTasksEnabled = true;
+        customKeywordsEnabled = true;
+        templatesEnabled = true;
+        folderIconsEnabled = true;
+        hoverActionsConfigEnabled = true;
+        externalContentEnabled = true;
+        crossUnreadViewEnabled = true;
+        crossStarredViewEnabled = true;
+        crossAllViewEnabled = true;
+        unifiedCrossAccountEnabled = true;
+        filesEnabled = false;
+        debugModeEnabled = false;
+      };
+      restrictions.debugMode = {
+        hidden = true;
+        locked = true;
+      };
+      themePolicy.defaultThemeId = "builtin-catppuccin";
+    };
+  };
+
+  systemd.services.bulwark = {
+    after = [ "stalwart.service" ];
+    environment.PLUGIN_SECRETS_DIR = "/var/lib/bulwark/plugin-secrets";
+  };
+}
