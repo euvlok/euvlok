@@ -69,31 +69,43 @@ NIX
   echo '::endgroup::'
 )
 
-if [[ "${selection}" != host ]]; then
-  check_shared
-fi
+check_host() {
+  local host="$1" system="$2" drv_path
+  echo "::group::Host ${host} (${system})"
+  # Unlike flake check --no-build, eval can materialize sources on a cold store
+  drv_path="$(nix eval --raw --no-eval-cache --no-update-lock-file \
+    --option eval-cores 1 --option allow-import-from-derivation false \
+    "${project_root}#hostChecksBySystem.${system}.${host}")"
+  printf '%s\n' "${drv_path}"
+  echo '::endgroup::'
+}
 
-if [[ "${selection}" != shared ]]; then
-  host_metadata="$(nix eval --json --no-update-lock-file "${project_root}#hostMetadata")"
-  hosts="$(jq -r --arg system "${native_system}" --arg name "${2:-}" '
-    to_entries[] |
-    select(if $name == "" then .value.system == $system else .key == $name end) |
-    [.key, .value.system] | @tsv
-  ' <<<"${host_metadata}")"
-
-  if [[ "${selection}" == host && -z "${hosts}" ]]; then
-    echo "Unknown host: $2" >&2
-    exit 1
+check_hosts() {
+  local name="${1:-}" hosts host system
+  hosts="$(nix eval --json --no-update-lock-file --option eval-cores 1 \
+    "${project_root}#hostMetadata" |
+    jq -r --arg system "${native_system}" --arg name "${name}" '
+      to_entries[] |
+      select(if $name == "" then .value.system == $system else .key == $name end) |
+      [.key, .value.system] | @tsv
+    ')"
+  if [[ -n "${name}" && -z "${hosts}" ]]; then
+    echo "Unknown host: ${name}" >&2
+    return 1
   fi
 
+  # Release one host’s evaluator heap before starting the next
   while IFS=$'\t' read -r host system; do
     [[ -n "${host}" ]] || continue
-    echo "::group::Host ${host} (${system})"
-    # Unlike flake check --no-build, eval can materialize sources on a cold store
-    drv_path="$(nix eval --raw --no-eval-cache --no-update-lock-file \
-      --option allow-import-from-derivation false \
-      "${project_root}#hostChecksBySystem.${system}.${host}")"
-    printf '%s\n' "${drv_path}"
-    echo '::endgroup::'
+    check_host "${host}" "${system}"
   done <<<"${hosts}"
-fi
+}
+
+case "${selection}" in
+  all)
+    check_shared
+    check_hosts
+    ;;
+  shared) check_shared ;;
+  host) check_hosts "$2" ;;
+esac

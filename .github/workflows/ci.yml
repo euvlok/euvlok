@@ -211,7 +211,7 @@ jobs:
       - name: Discover native hosts to evaluate
         id: hosts
         run: |
-          metadata="$(nix eval --json .#hostMetadata)"
+          metadata="$(nix eval --json --no-update-lock-file --option eval-cores 1 .#hostMetadata)"
           matrix="$(jq --compact-output '{include: (to_entries | map(.value + {name: .key}))}' <<<"${metadata}")"
           echo "matrix=${matrix}" >>"${GITHUB_OUTPUT}"
 
