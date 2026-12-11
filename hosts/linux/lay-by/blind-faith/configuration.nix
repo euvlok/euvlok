@@ -113,9 +113,7 @@
 
   nix = {
     daemonCPUSchedPolicy = "batch";
-    daemonIOSchedClass = "idle";
     settings = {
-      # max-jobs = 12;
       trusted-users = [
         "hushh"
         "@wheel"

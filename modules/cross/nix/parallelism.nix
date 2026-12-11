@@ -16,14 +16,14 @@ in
   options.euvlok.nix.buildParallelism = {
     maxJobs = lib.options.mkOption {
       type = lib.types.either lib.types.ints.positive (lib.types.enum [ "auto" ]);
-      default = "auto";
-      description = "Maximum number of builds Nix may execute concurrently; auto preserves Determinate's managed default.";
+      default = 1;
+      description = "Maximum number of simultaneous local builds; auto lets Nix choose from the CPU count.";
     };
 
     cores = lib.options.mkOption {
       type = lib.types.ints.unsigned;
-      default = 0;
-      description = "CPU cores available to each build; zero leaves Nix's all-cores default unchanged.";
+      default = 2;
+      description = "CPU cores requested per build; zero leaves Nix's all-cores default unchanged.";
     };
   };
 
