@@ -157,14 +157,17 @@ in
 
     # Nixcord installs plugins as .js; preserve the catalog's actual extension
     # and replace copies installed or updated from Phoenix's catalog
-    files = lib.attrsets.listToAttrs (
-      map (name: {
-        name = lib.removePrefix "${config.directory}/" "${pluginDir}/${artifacts.${name}}";
-        value = {
-          source = "${package}/${artifacts.${name}}";
+    files = lib.attrsets.genAttrs' installed (
+      name:
+      let
+        artifact = artifacts.${name};
+      in
+      lib.attrsets.nameValuePair
+        (lib.strings.removePrefix "${config.directory}/" "${pluginDir}/${artifact}")
+        {
+          source = "${package}/${artifact}";
           clobber = true;
-        };
-      }) installed
+        }
     );
 
     euvlok.home.activation = lib.mkIf (discord.phoenix.enable && discord.phoenix.sunbird.enable) ''

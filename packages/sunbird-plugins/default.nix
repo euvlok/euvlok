@@ -14,8 +14,8 @@
 let
   source = lib.trivial.importJSON ./sources.json;
   # The release's catalog entries, keyed by plugin name
-  catalog = lib.attrsets.listToAttrs (
-    map (entry: lib.attrsets.nameValuePair entry.name entry) (lib.trivial.importJSON ./catalog.json)
+  catalog = lib.attrsets.genAttrs' (lib.trivial.importJSON ./catalog.json) (
+    entry: lib.attrsets.nameValuePair entry.name entry
   );
   artifacts = lib.attrsets.mapAttrs (name: entry: "${name}.${entry.format or "js"}") catalog;
   updater = writeShellApplication {
