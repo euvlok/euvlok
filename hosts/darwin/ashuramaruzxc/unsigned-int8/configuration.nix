@@ -9,6 +9,18 @@
   imports = [
     ../../../linux/ashuramaruzxc/shared/system/fonts.nix
     ../../../../slop/hosts/ashuramaruzxc/darwin.nix
+    {
+      # Extend nix-darwin's host key types without replacing its generator
+      options.services.openssh.hostKeys = lib.options.mkOption {
+        type = lib.types.listOf (
+          lib.types.submodule {
+            options.type = lib.options.mkOption {
+              type = lib.types.enum [ "mldsa44-ed25519" ];
+            };
+          }
+        );
+      };
+    }
   ];
   system.primaryUser = "ashuramaru";
 
@@ -17,27 +29,13 @@
   security.pam.services.sudo_local.touchIdAuth = true;
   services.openssh = {
     enable = true;
-    # nix-darwin's hostKeys enum does not accept mldsa44-ed25519 yet;
-    # skip classical host keys and manage the hybrid PQ host key explicitly
-    hostKeys = [ ];
-    extraConfig = ''
-      HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
-    '';
+    hostKeys = [
+      {
+        type = "mldsa44-ed25519";
+        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+      }
+    ];
   };
-  system.activationScripts.openssh.text = ''
-    if ! [[ -s /etc/ssh/ssh_host_mldsa44_ed25519_key ]]; then
-      if ! [[ -L /etc/ssh/ssh_host_mldsa44_ed25519_key ]]; then
-        rm -f /etc/ssh/ssh_host_mldsa44_ed25519_key
-      fi
-      mkdir -p /etc/ssh
-      chmod 0755 /etc/ssh
-      ${lib.meta.getExe' pkgs.openssh "ssh-keygen"} \
-        -t mldsa44-ed25519 \
-        -C "" \
-        -f /etc/ssh/ssh_host_mldsa44_ed25519_key \
-        -N ""
-    fi
-  '';
   services.tailscale.enable = true;
   launchd.daemons.tailscaled.serviceConfig.KeepAlive = true;
   environment.etc."resolver/ts.net".enable = false;
