@@ -19,13 +19,18 @@ let
     mkKeyValue =
       key: value: "${key} ${if lib.trivial.isBool value then lib.boolToYesNo value else toString value}";
   };
-  hostBlock =
-    name:
-    (if lib.hasPrefix "Match " name || lib.hasPrefix "Host " name then name else "Host ${name}")
-    + "\n"
-    + directives cfg.settings.${name};
-  # SSH uses the first matching setting, so defaults must be last
-  names = lib.remove "*" (builtins.attrNames cfg.settings) ++ lib.optional (cfg.settings ? "*") "*";
+  sshConfig =
+    settings:
+    let
+      # SSH uses the first matching setting, so defaults must be last
+      names = lib.remove "*" (builtins.attrNames settings) ++ lib.optional (settings ? "*") "*";
+    in
+    lib.concatMapStringsSep "\n" (
+      name:
+      (if lib.hasPrefix "Match " name || lib.hasPrefix "Host " name then name else "Host ${name}")
+      + "\n"
+      + directives settings.${name}
+    ) names;
   socket =
     if isDarwin then
       "$(${lib.getExe pkgs.getconf} DARWIN_USER_TEMP_DIR)/ssh-agent"
@@ -35,22 +40,7 @@ let
   # Keep the existing service identity and socket across the migration
   label = "org.nix-community.home.ssh-agent";
   plist = "Library/LaunchAgents/${label}.plist";
-  launchAgent = pkgs.writeText "${label}.plist" (
-    lib.generators.toPlist { escape = true; } {
-      Label = label;
-      ProgramArguments = [
-        (lib.getExe pkgs.bash)
-        "-c"
-        ''exec ${binary} -D -a "${socket}"''
-      ];
-      RunAtLoad = true;
-      KeepAlive = {
-        Crashed = true;
-        SuccessfulExit = false;
-      };
-      ProcessType = "Background";
-    }
-  );
+  launchAgent = config.files.${plist}.source;
 in
 {
   imports = [ ../core.nix ];
@@ -78,7 +68,10 @@ in
     (lib.mkIf cfg.enable {
       packages = [ cfg.package ];
       programs.ssh.settings."*".AddKeysToAgent = "yes";
-      files.".ssh/config".text = lib.concatMapStringsSep "\n" hostBlock names;
+      files.".ssh/config" = {
+        generator = sshConfig;
+        value = cfg.settings;
+      };
     })
     (lib.optionalAttrs isLinux {
       systemd.services.ssh-agent = lib.mkIf agent.enable {
@@ -93,8 +86,23 @@ in
     (lib.mkIf (agent.enable && isDarwin) {
       files.${plist} = {
         type = "copy";
-        source = launchAgent;
         permissions = "0644";
+        generator =
+          value: pkgs.writeText "${label}.plist" (lib.generators.toPlist { escape = true; } value);
+        value = {
+          Label = label;
+          ProgramArguments = [
+            (lib.getExe pkgs.bash)
+            "-c"
+            ''exec ${binary} -D -a "${socket}"''
+          ];
+          RunAtLoad = true;
+          KeepAlive = {
+            Crashed = true;
+            SuccessfulExit = false;
+          };
+          ProcessType = "Background";
+        };
       };
       euvlok.home.activation = ''
         (

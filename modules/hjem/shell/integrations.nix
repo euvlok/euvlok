@@ -85,9 +85,9 @@ lib.concatLines [
       ''
   ))
   (when (!fish) (
-    lib.concatLines (
-      lib.mapAttrsToList (name: value: "alias -- ${name}=${lib.escapeShellArg value}") aliases
-    )
+    lib.concatMapAttrsStringSep "" (
+      name: value: "alias -- ${name}=${lib.escapeShellArg value}\n"
+    ) aliases
   ))
   (when (enabled "yazi") (
     if fish then
