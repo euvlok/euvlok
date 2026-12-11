@@ -56,7 +56,6 @@ let
     ];
   };
   profile = os.config.hjem.users.${user};
-  failures = lib.lists.filter (entry: !entry.assertion) profile.assertions;
   files = lib.lists.concatMap lib.attrsets.attrValues [
     profile.files
     profile.xdg.cache.files
@@ -76,21 +75,20 @@ let
     builtins.fromJSON ${lib.strings.escapeNixString (lib.strings.toJSON standalone)}
   '';
 in
-assert lib.asserts.assertMsg (failures == [ ]) (
-  lib.strings.concatMapStringsSep "\n" (a: a.message) failures
-);
-standalone
-// {
-  activate = pkgs.writeShellScriptBin "activate" ''
-    set -e
-    if [[ $(id -un) != ${lib.strings.escapeShellArg user} || $HOME != ${lib.strings.escapeShellArg directory} ]]; then
-      echo 'Refusing to activate a profile for a different account or home directory' >&2
-      exit 1
-    fi
-    ${lib.meta.getExe os.config.hjem.cli.package} standalone switch --config ${source}
-    cd "$HOME"
-    source ${profile.environment.loadEnv}
-    export PATH=${lib.strings.escapeShellArg "${profile.xdg.state.directory}/hjem/standalone/current-profile/bin"}:"$PATH"
-    ${profile.euvlok.home.activation}
-  '';
-}
+lib.asserts.checkAssertWarn profile.assertions profile.warnings (
+  standalone
+  // {
+    activate = pkgs.writeShellScriptBin "activate" ''
+      set -e
+      if [[ $(id -un) != ${lib.strings.escapeShellArg user} || $HOME != ${lib.strings.escapeShellArg directory} ]]; then
+        echo 'Refusing to activate a profile for a different account or home directory' >&2
+        exit 1
+      fi
+      ${lib.meta.getExe os.config.hjem.cli.package} standalone switch --config ${source}
+      cd "$HOME"
+      source ${profile.environment.loadEnv}
+      export PATH=${lib.strings.escapeShellArg "${profile.xdg.state.directory}/hjem/standalone/current-profile/bin"}:"$PATH"
+      ${profile.euvlok.home.activation}
+    '';
+  }
+)

@@ -38,11 +38,9 @@ in
       ];
     }
     (lib.attrsets.optionalAttrs (!darwin) {
-      systemd.services."hjem-activate@" =
-        lib.modules.mkIf (config.hjem.users != { } && config.hjem.linker != null)
-          {
-            serviceConfig.ExecStartPost = afterLink;
-          };
+      systemd.services."hjem-activate@" = lib.modules.mkIf (config.hjem.linker != null && users != { }) {
+        serviceConfig.ExecStartPost = afterLink;
+      };
     })
   ];
   options = lib.attrsets.optionalAttrs darwin {
