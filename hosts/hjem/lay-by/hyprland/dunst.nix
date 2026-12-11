@@ -6,6 +6,7 @@
   ...
 }:
 let
+  dunst = config.rum.programs.dunst.package;
   colors = osConfig.lib.stylix.colors.withHashtag;
   inherit (osConfig.stylix) fonts opacity;
   alpha = lib.toHexString (builtins.floor (opacity.popups * 255 + 0.5));
@@ -47,7 +48,7 @@ in
 {
   rum.programs.dunst.enable = true;
   xdg.data.files."dbus-1/services/org.knopwob.dunst.service".source =
-    "${pkgs.dunst}/share/dbus-1/services/org.knopwob.dunst.service";
+    "${dunst}/share/dbus-1/services/org.knopwob.dunst.service";
   rum.programs.dunst.settings =
     lib.attrsets.mapAttrsRecursive
       (_: value: if builtins.isString value then builtins.toJSON value else value)
@@ -83,8 +84,8 @@ in
     serviceConfig = {
       Type = "dbus";
       BusName = "org.freedesktop.Notifications";
-      ExecStart = "${pkgs.dunst}/bin/dunst";
-      ExecReload = "${pkgs.dunst}/bin/dunstctl reload";
+      ExecStart = lib.meta.getExe dunst;
+      ExecReload = "${lib.meta.getExe' dunst "dunstctl"} reload";
     };
   };
 }

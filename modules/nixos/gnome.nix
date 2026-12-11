@@ -25,24 +25,9 @@ in
     };
 
     services = {
-      dbus.packages = [ (pkgs.gcr_3 or pkgs.gcr) ];
-      udev.packages = lib.attrsets.attrValues { inherit (pkgs) gnome-settings-daemon; };
       displayManager.gdm.enable = true;
       desktopManager.gnome.enable = true;
-      gnome = {
-        gnome-keyring.enable = true;
-        gnome-settings-daemon.enable = true;
-        at-spi2-core.enable = true;
-        core-developer-tools.enable = true;
-        core-apps.enable = true;
-        localsearch.enable = true;
-        tinysparql.enable = true;
-        glib-networking.enable = true;
-        gnome-browser-connector.enable = true;
-        gnome-online-accounts.enable = true;
-        gnome-remote-desktop.enable = true;
-        sushi.enable = true;
-      };
+      gnome.core-developer-tools.enable = true;
     };
 
     environment = {
@@ -50,9 +35,7 @@ in
         lib.attrsets.attrValues {
           inherit (pkgs)
             apostrophe # Markdown Editor
-            decibels # Audio Player
             gnome-obfuscate # Censor Private Info
-            loupe # Image Viewer
             mousai # Shazam-like
             resources # Task Manager
             textpieces

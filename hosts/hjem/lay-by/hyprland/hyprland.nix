@@ -1,21 +1,20 @@
-{ osConfig, pkgs, ... }:
+{
+  config,
+  lib,
+  osConfig,
+  pkgs,
+  ...
+}:
 let
   colors = osConfig.lib.stylix.colors;
+  polkitUnit = lib.mkIf config.systemd.enable {
+    source = "${pkgs.hyprpolkitagent}/lib/systemd/user/hyprpolkitagent.service";
+  };
 in
 {
-  systemd.services.hyprpolkitagent = {
-    description = "Hyprland PolicyKit Agent";
-    after = [ "graphical-session.target" ];
-    partOf = [ "graphical-session.target" ];
-    wantedBy = [ "graphical-session.target" ];
-    unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
-    serviceConfig = {
-      ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
-      Slice = "session.slice";
-      TimeoutStopSec = "5sec";
-      Restart = "on-failure";
-    };
-  };
+  # Link the known unit directly so evaluation need not scan Linux outputs
+  xdg.config.files."systemd/user/hyprpolkitagent.service" = polkitUnit;
+  xdg.config.files."systemd/user/graphical-session.target.wants/hyprpolkitagent.service" = polkitUnit;
   packages = [ pkgs.unstable.wlsunset ];
   systemd.services.wlsunset = {
     description = "Day/night gamma adjustments";
