@@ -2,15 +2,15 @@
 {
   # Enroll the key as your normal user with:
   # pamu2fcfg --pin-verification --no-user-presence
-  # Store its output in ~/.config/Yubico/u2f_keys.
+  # Store its output in ~/.config/Yubico/u2f_keys
   environment.systemPackages = [ pkgs.pam_u2f ];
 
   security = {
     polkit.adminIdentities = [ "unix-group:wheel" ];
     pam = {
       u2f = {
-        # A successful key authentication replaces the account password.
-        # Missing keys and failed attempts fall through to pam_unix.
+        # A successful key authentication replaces the account password
+        # Missing keys and failed attempts fall through to pam_unix
         control = "sufficient";
         settings = {
           pinverification = 1;
@@ -48,7 +48,7 @@
   };
 
   # NixOS only adds these helper permissions automatically when U2F is
-  # enabled globally; we enable it for selected PAM services instead.
+  # enabled globally; we enable it for selected PAM services instead
   systemd.services."polkit-agent-helper@".serviceConfig = {
     PrivateDevices = false;
     DeviceAllow = [

@@ -22,7 +22,7 @@
 
   sops.secrets.tailscale_auth = { };
 
-  # nix-darwin has no authKeyFile option. Retry until SOPS and tailscaled are ready.
+  # nix-darwin has no authKeyFile option. Retry until SOPS and tailscaled are ready
   launchd.daemons.tailscale-autoconnect = {
     path = [ pkgs.jq ];
     script = ''

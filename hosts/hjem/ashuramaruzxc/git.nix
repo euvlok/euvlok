@@ -5,7 +5,7 @@
   ...
 }:
 let
-  # GUI applications may inherit Apple's agent socket instead of the configured agent.
+  # GUI applications may inherit Apple's agent socket instead of the configured agent
   sshCommand =
     if pkgs.stdenv.hostPlatform.isDarwin then
       lib.meta.getExe (

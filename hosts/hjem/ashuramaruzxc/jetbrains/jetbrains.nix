@@ -138,7 +138,7 @@ let
               pkgs.unzip
               pkgs.zip
             ];
-            # Noctule's RPC providers need an explicit dependency for module classloader visibility.
+            # Noctule's RPC providers need an explicit dependency for module classloader visibility
             postInstall = (old.postInstall or "") + ''
               for module in noctule.core.backend noctule.core.tooling.backend; do
                 jar="$out/lib/modules/$module.jar"

@@ -12,12 +12,12 @@ let
         proxy_send_timeout 600s;
       '';
     };
-    # Forgejo serves uploaded avatars before its normal sign-in middleware.
+    # Forgejo serves uploaded avatars before its normal sign-in middleware
     "~ ^/(avatars|repo-avatars)/" = {
       proxyPass = lib.strings.removeSuffix "/" cfg.settings.server.LOCAL_ROOT_URL;
       extraConfig = ''
         auth_request /_forgejo_auth;
-        # headers-more preserves the inherited security headers.
+        # headers-more preserves the inherited security headers
         more_set_headers "Cache-Control: private, no-store";
       '';
     };
@@ -33,7 +33,7 @@ let
       '';
     };
     "@forgejo_login_required".return = "403";
-    # These endpoints are exclusively for the local Prometheus and runner.
+    # These endpoints are exclusively for the local Prometheus and runner
     "= /metrics".return = "404";
     "^~ /metrics/".return = "404";
     "^~ /api/actions/".return = "404";
@@ -44,9 +44,9 @@ in
   services.nginx.virtualHosts = {
     ${cfg.settings.server.DOMAIN} = {
       enableACME = true;
-      # Public DNS points here; validate over HTTP without DNS API credentials.
+      # Public DNS points here; validate over HTTP without DNS API credentials
       acmeRoot = "/var/lib/acme/acme-challenge";
-      # Stream large Git/LFS uploads; Forgejo performs authentication itself.
+      # Stream large Git/LFS uploads; Forgejo performs authentication itself
       extraConfig = "client_max_body_size 0;";
       locations = proxyLocations;
     };
@@ -54,7 +54,7 @@ in
       sslCertificate = "/etc/ssl/self/tenjin.com/tenjin.com.crt";
       sslCertificateKey = "/etc/ssl/self/tenjin.com/tenjin.com.key";
       sslTrustedCertificate = "/etc/ssl/self/tenjin.com/ca.crt";
-      # Private DNS alone does not stop requests with a forged Host/SNI name.
+      # Private DNS alone does not stop requests with a forged Host/SNI name
       extraConfig = ''
         client_max_body_size 0;
         allow 127.0.0.1;

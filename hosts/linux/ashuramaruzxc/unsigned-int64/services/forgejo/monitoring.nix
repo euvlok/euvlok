@@ -33,7 +33,7 @@ in
       ${lib.meta.getExe' config.services.prometheus.package.cli "promtool"} check config /etc/prometheus/prometheus.yaml
     '';
   };
-  # Credential paths exist only in the service namespace; preStart validates them.
+  # Credential paths exist only in the service namespace; preStart validates them
   services.prometheus.checkConfig = "syntax-only";
   services.prometheus.enableReload = true;
   services.prometheus.scrapeConfigs = [

@@ -65,7 +65,7 @@
         inherit (pkgs) opentabletdriver;
       };
       extraRules = ''
-        # Prevent USB devices from waking the machine from suspend.
+        # Prevent USB devices from waking the machine from suspend
         ACTION=="add|change", SUBSYSTEM=="usb", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
 
         # XP-Pen CT1060

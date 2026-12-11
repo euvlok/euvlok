@@ -53,7 +53,7 @@
       };
 
       # Higher-throughput queues sized for 16 Zen 4 cores. CPU-heavy queues
-      # stay below the core count, and VA-API conversion remains conservative.
+      # stay below the core count, and VA-API conversion remains conservative
       job = {
         backgroundTask.concurrency = 8;
         faceDetection.concurrency = 4;
@@ -72,7 +72,7 @@
   };
 
   # Immich uses Redis for its BullMQ job queues. Keep it private on a Unix
-  # socket, preserve queued work across restarts, and never evict queue keys.
+  # socket, preserve queued work across restarts, and never evict queue keys
   services.redis = {
     vmOverCommit = true;
     servers.immich = {

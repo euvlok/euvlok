@@ -1,5 +1,5 @@
 (defsrc
-  ;; Define all physical keys we intend to intercept and manage.
+  ;; Define all physical keys we intend to intercept and manage
   ;; Order matters for deflayer mapping!
   ;; 1    2     3   4   5   6   7   8   9   10  11  12  13
   esc    caps  a   s   d   f   e   h   j   k   l   ;   o
@@ -23,21 +23,21 @@
 
 ;; Layers
 (deflayer base
-  ;; Default active layer with home row mods active.
-  ;; 'e' key uses the '@e-conditional-arrows' alias.
+  ;; Default active layer with home row mods active
+  ;; 'e' key uses the '@e-conditional-arrows' alias
   ;; defsrc: esc    caps  a   s   d   f   e                      h   @j  @k  @l  @;  @o-mods-on
   caps   esc   a   s   d   f  e   h   j   k   l   ;   @o-mods-off
 )
 
 (deflayer base-no-mods
-  ;; Layer active when home row mods are toggled OFF.
-  ;; 'e' key uses the same '@e-conditional-arrows' alias.
+  ;; Layer active when home row mods are toggled OFF
+  ;; 'e' key uses the same '@e-conditional-arrows' alias
   ;; defsrc: esc    caps  a   s   d   f   e                      h   j   k   l   ;   @o-mods-off
   caps   esc   @a  @s  @d  @f  @e-conditional-arrows  h   @j  @k  @l  @;  @o-mods-on
 )
 
 (deflayer arrow-layer
-  ;; Temporarily active while 'e' is held.
+  ;; Temporarily active while 'e' is held
   ;; defsrc: esc    caps  a   s   d   f   e   h     j     k   l     ;   o
   ;; arrow:  _      _     _   _   _   _   _   left  down  up  right _   _
      _      _     _   _   _   _   _   _   left  down  up  right _

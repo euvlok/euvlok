@@ -13,14 +13,14 @@
 
   euvlok.nixos.boot.systemd-boot.enable = true;
   boot.loader.systemd-boot.memtest86.enable = true;
-  # Initialize the display before the initrd asks for the LUKS passphrase.
+  # Initialize the display before the initrd asks for the LUKS passphrase
   boot.initrd.kernelModules = [
     "nvidia"
     "nvidia_modeset"
     "nvidia_drm"
   ];
   boot.kernelModules = [ "ntsync" ];
-  # Keep the boot console at DP-1's native width instead of HDMI's narrower width.
+  # Keep the boot console at DP-1's native width instead of HDMI's narrower width
   boot.kernelParams = [
     "video=HDMI-A-1:d"
     "preempt=full"
@@ -68,7 +68,7 @@
   ];
 
   # Allocate up to 75% of RAM as logical zram capacity on demand before hitting
-  # the disk swapfile, without enabling the shared zram module's swappiness=180.
+  # the disk swapfile, without enabling the shared zram module's swappiness=180
   zramSwap = {
     enable = true;
     algorithm = "zstd";

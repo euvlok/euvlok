@@ -71,14 +71,14 @@ in
         RUN_MODE = "prod";
       };
       server = {
-        # WebAuthn derives its RP ID and origin from DOMAIN and ROOT_URL.
+        # WebAuthn derives its RP ID and origin from DOMAIN and ROOT_URL
         DOMAIN = publicDomain;
         ROOT_URL = "https://${publicDomain}/";
         PROTOCOL = "http";
         HTTP_ADDR = "127.0.0.1";
         HTTP_PORT = httpPort;
         LOCAL_ROOT_URL = "http://127.0.0.1:${toString httpPort}/";
-        # Forgejo authenticates uploaded account keys on its own Git-only listener.
+        # Forgejo authenticates uploaded account keys on its own Git-only listener
         DISABLE_SSH = false;
         START_SSH_SERVER = true;
         BUILTIN_SSH_SERVER_USER = "git";
@@ -183,7 +183,7 @@ in
   };
 
   networking.firewall.allowedTCPPorts = [ sshListenPort ];
-  # Redirect public IPv4 and IPv6 before filtering. Private SSH stays on sshd.
+  # Redirect public IPv4 and IPv6 before filtering. Private SSH stays on sshd
   networking.nat.extraCommands = ''
     ip46tables -w -t nat -A nixos-nat-pre -i ${config.networking.nat.externalInterface} \
       -m addrtype --dst-type LOCAL -p tcp --dport ${toString cfg.settings.server.SSH_PORT} \
@@ -191,7 +191,7 @@ in
   '';
 
   # A dedicated, permission-controlled socket isolates sessions and queues from
-  # other applications without putting a Redis password in the Nix store.
+  # other applications without putting a Redis password in the Nix store
   services.redis.servers.forgejo = {
     enable = true;
     bind = "127.0.0.1";
@@ -212,7 +212,7 @@ in
   };
   services.postgresqlBackup.databases = [ cfg.database.name ];
 
-  # Keep signing keys, including the TOTP encryption key, with the data and database.
+  # Keep signing keys, including the TOTP encryption key, with the data and database
   services.forgejo.dump = {
     enable = true;
     interval = "daily";

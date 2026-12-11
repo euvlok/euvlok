@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Convert videos to GIFs with ffmpeg and gifski.
-# Requires Bash 5+, GNU coreutils, fd and GNU Parallel.
+# Convert videos to GIFs with ffmpeg and gifski
+# Requires Bash 5+, GNU coreutils, fd and GNU Parallel
 set -euo pipefail
 
 program="${0##*/}"
@@ -10,7 +10,7 @@ if ((BASH_VERSINFO[0] < 5)); then
   exit 1
 fi
 
-# Print a diagnostic and exit unsuccessfully.
+# Print a diagnostic and exit unsuccessfully
 die() {
   printf 'video2gif: %s\n' "$*" >&2
   exit 1
@@ -32,8 +32,8 @@ usage() {
 EOF
 }
 
-# Encode in a subshell so traps and temporary files belong to this job.
-# Arguments: fps, quality, remove_source, input, output.
+# Encode in a subshell so traps and temporary files belong to this job
+# Arguments: fps, quality, remove_source, input, output
 encode_video() (
   set -euo pipefail
   local fps="$1" quality="$2" remove_source="$3" input="$4" output="$5"
@@ -45,7 +45,7 @@ encode_video() (
     return 0
   fi
 
-  # Stage on the destination filesystem for atomic, no-clobber publication.
+  # Stage on the destination filesystem for atomic, no-clobber publication
   work_dir=$(mktemp -d -- "${output%/*}/.video2gif.XXXXXXXXXX")
   trap 'rm -rf -- "${work_dir}"' EXIT
   trap 'exit 130' INT
@@ -65,7 +65,7 @@ encode_video() (
     || die "Failed to encode GIF: ${input}"
   [[ -s "${work_dir}/output.gif" ]] || die "Empty GIF: ${input}"
 
-  # A competing conversion must not overwrite an output or delete our source.
+  # A competing conversion must not overwrite an output or delete our source
   ln -T -- "${work_dir}/output.gif" "${output}" \
     || die "Could not publish GIF (source kept): ${output}"
   if [[ "${remove_source}" == true ]]; then
@@ -74,7 +74,7 @@ encode_video() (
   printf 'Created: %s\n' "${output}"
 )
 
-# Parse arguments, validate the complete batch, and dispatch conversion jobs.
+# Parse arguments, validate the complete batch, and dispatch conversion jobs
 main() {
   local fps=24 quality=90 jobs='' directory='' output='' remove_source=false
   local option value input destination filename tool index
@@ -102,7 +102,7 @@ main() {
           -d | --directory) directory="${value}" ;;
           -o | --output) output="${value}" ;;
           *)
-            # Bound decimal input before arithmetic; avoid octal and overflow.
+            # Bound decimal input before arithmetic; avoid octal and overflow
             [[ "${value}" =~ ^[0-9]{1,9}$ ]] \
               || die "${option} requires an integer of at most 9 digits"
             value=$((10#${value}))
@@ -150,7 +150,7 @@ main() {
       fd --type f --ignore-case --print0 \
         -e mp4 -e mov -e webm -e mkv -- . "${directory}"
     )
-    # mapfile cannot report producer errors; $! is the substitution's PID.
+    # mapfile cannot report producer errors; $! is the substitution's PID
     wait "$!" || die "Could not search directory: ${directory}"
   fi
 
@@ -162,8 +162,8 @@ main() {
   for index in "${!inputs[@]}"; do
     input="${inputs[index]}"
     [[ -f "${input}" ]] || die "Not a file: ${input}"
-    # Absolute paths also prevent option/protocol interpretation by encoders.
-    # Preserve symlinks so --remove deletes the supplied name, not its target.
+    # Absolute paths also prevent option/protocol interpretation by encoders
+    # Preserve symlinks so --remove deletes the supplied name, not its target
     if [[ "${input}" != /* ]]; then
       input="${PWD}/${input}"
     fi
@@ -173,7 +173,7 @@ main() {
     if [[ "${destination}" != /* ]]; then
       destination="${PWD}/${destination}"
     fi
-    # NUL-delimited read preserves trailing newlines and fails on empty output.
+    # NUL-delimited read preserves trailing newlines and fails on empty output
     IFS= read -r -d '' value < <(realpath -zm -- "${destination}")
     [[ -z "${destinations[${value}]:-}" ]] \
       || die "Multiple inputs would write: ${destination}"
@@ -189,7 +189,7 @@ main() {
     if [[ -n "${jobs}" ]]; then
       job_args=(--jobs "${jobs}")
     fi
-    # GNU Parallel launches Bash explicitly; login SHELL may be zsh or fish.
+    # GNU Parallel launches Bash explicitly; login SHELL may be zsh or fish
     export -f encode_video die
     SHELL="${BASH}" PARALLEL_SHELL="${BASH}" parallel --plain --null \
       --halt soon,fail=1 --line-buffer "${job_args[@]}" \
@@ -230,7 +230,7 @@ simple() {
   main --directory "${directory}" --remove "${options[@]}"
 }
 
-# Defer signal handling until the foreground worker has finished its cleanup.
+# Defer signal handling until the foreground worker has finished its cleanup
 trap 'exit 130' INT
 trap 'exit 143' TERM
 trap 'exit 129' HUP

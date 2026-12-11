@@ -172,7 +172,7 @@ in
     };
   };
 
-  # Disko creates the ZFS datasets; NixOS owns the active mounts.
+  # Disko creates the ZFS datasets; NixOS owns the active mounts
   fileSystems = {
     "/boot" = {
       device = "/dev/disk/by-partlabel/ESP";

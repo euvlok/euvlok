@@ -38,7 +38,7 @@
           "public" = "yes";
           "browseable" = "yes";
 
-          # to allow user 'guest account' to print.
+          # to allow user 'guest account' to print
           "guest ok" = "yes";
           "writable" = "no";
           "printable" = "yes";

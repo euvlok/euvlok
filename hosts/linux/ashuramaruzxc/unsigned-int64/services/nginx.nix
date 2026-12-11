@@ -38,7 +38,7 @@
     }
   ];
 
-  # Advertise HTTP/3 to first-time clients of the private DNS zone.
+  # Advertise HTTP/3 to first-time clients of the private DNS zone
   services.unbound.settings.server.local-data =
     map (name: ''"${name}. 10800 IN HTTPS 1 . alpn=h3,h2"'')
       (
@@ -63,7 +63,7 @@
       email = "ashuramaru@tenjin-dk.com";
       dnsResolver = "1.1.1.1:53";
       dnsProvider = "cloudflare";
-      # This secret contains CLOUDFLARE_DNS_API_TOKEN=<token>, not a raw token.
+      # This secret contains CLOUDFLARE_DNS_API_TOKEN=<token>, not a raw token
       environmentFile = config.sops.secrets.cloudflare-api_token.path;
     };
   };

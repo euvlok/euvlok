@@ -103,10 +103,10 @@
     config.dbtype = "pgsql";
     settings = {
       overwriteprotocol = "https";
-      # 64 MiB per request fits Cloudflare Pro and allows 500 GiB within 10,000 DAV chunks.
+      # 64 MiB per request fits Cloudflare Pro and allows 500 GiB within 10,000 DAV chunks
       "files.chunked_upload.max_size" = 64 * 1024 * 1024;
       forwarded_for_headers = [ "HTTP_CF_CONNECTING_IP" ];
-      # Only Cloudflare's published proxies may supply the client address.
+      # Only Cloudflare's published proxies may supply the client address
       # https://www.cloudflare.com/ips/
       trusted_proxies = [
         "173.245.48.0/20"

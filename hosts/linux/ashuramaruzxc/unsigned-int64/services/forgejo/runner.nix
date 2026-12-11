@@ -7,7 +7,7 @@
 let
   cfg = config.services.forgejo;
   secretFile = "${cfg.customDir}/conf/runner_secret";
-  # The first 16 ASCII bytes identify the runner. Only the random suffix is secret.
+  # The first 16 ASCII bytes identify the runner. Only the random suffix is secret
   runnerId = "756e7369676e6564";
 in
 {

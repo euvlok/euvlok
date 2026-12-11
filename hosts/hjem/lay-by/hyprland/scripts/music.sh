@@ -9,7 +9,7 @@ if [ -z "$u" ]; then
   out="$artist - $song"
   out="${out##}"
 
-  # This might seem redundant, but it actually removes extra whitespace from strings.
+  # This might seem redundant, but it actually removes extra whitespace from strings
   out=$(echo "$out" | tr -s ' ')
   echo "$out"
 else

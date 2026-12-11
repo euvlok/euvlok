@@ -12,7 +12,7 @@ in
   sops.secrets.wireguard-server = { };
   sops.secrets.wireguard-shared = { };
 
-  # These services listen on the address assigned by wg-quick.
+  # These services listen on the address assigned by wg-quick
   systemd.services =
     lib.attrsets.genAttrs
       [

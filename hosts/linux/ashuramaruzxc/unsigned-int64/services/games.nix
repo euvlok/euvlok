@@ -26,7 +26,7 @@
         };
         "= /tsukihime".return = "308 /tsukihime/";
         "/tsukihime/" = {
-          # Tsukihime's Caddy server expects the prefix used by its Vite build.
+          # Tsukihime's Caddy server expects the prefix used by its Vite build
           proxyPass = "http://127.0.0.1:18081";
         };
         "= /tsukire".return = "308 /tsukire/";

@@ -48,7 +48,7 @@
       }
       trap cleanup EXIT
 
-      # Preserve the existing CA and names while rotating the server key.
+      # Preserve the existing CA and names while rotating the server key
       openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 \
         -out "$stage/tenjin.com.key"
       openssl x509 -x509toreq -in "$cert_dir/tenjin.com.crt" \

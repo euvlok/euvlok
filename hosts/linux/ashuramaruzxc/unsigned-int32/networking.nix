@@ -32,7 +32,7 @@
       ];
       interfaces.enp57s0.allowedTCPPorts = [ 57255 ];
       interfaces.enp59s0.allowedTCPPorts = [ 57255 ];
-      # The tailnet policy permits SSH only from unsigned-int8.
+      # The tailnet policy permits SSH only from unsigned-int8
       interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [ 22 ];
       extraCommands = ''
         ip46tables -I nixos-fw 1 ! -i ${config.services.tailscale.interfaceName} -p tcp --dport 22 -j nixos-fw-refuse
@@ -72,7 +72,7 @@
     useRoutingFeatures = "both";
     openFirewall = true;
     authKeyFile = config.sops.secrets.tailscale_auth.path;
-    # Tag requests are supported by `tailscale up`, not `tailscale set`.
+    # Tag requests are supported by `tailscale up`, not `tailscale set`
     extraUpFlags = [
       "--advertise-tags=tag:unsigned-int32"
       "--ssh=false"

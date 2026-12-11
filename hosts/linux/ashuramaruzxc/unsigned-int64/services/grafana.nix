@@ -84,7 +84,7 @@ in
       security.secret_key = "$__file{${config.sops.secrets.grafana_secret_key.path}}";
     };
     declarativePlugins = lib.attrsets.attrValues {
-      # These datasource plugins are distributed separately in Grafana 13.
+      # These datasource plugins are distributed separately in Grafana 13
       inherit (pkgs.grafanaPlugins)
         grafana-piechart-panel
         prometheus
@@ -92,7 +92,7 @@ in
         ;
     };
   };
-  # Include the private Tenjin CA in Grafana's trust bundle.
+  # Include the private Tenjin CA in Grafana's trust bundle
   systemd.services.grafana = {
     environment.SSL_CERT_FILE = "/run/grafana/ca-certificates.crt";
     serviceConfig.LoadCredential = [ "tenjin-ca:/etc/ssl/self/tenjin.com/ca.crt" ];
@@ -123,7 +123,7 @@ in
   };
   services.prometheus = {
     enable = true;
-    # Keep enough history for the EcoFlow dashboard's 30-day energy query.
+    # Keep enough history for the EcoFlow dashboard's 30-day energy query
     retentionTime = "35d";
     listenAddress = "127.0.0.1";
     webExternalUrl = "/prometheus";

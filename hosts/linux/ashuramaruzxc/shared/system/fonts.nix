@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 {
-  # Shared by NixOS and nix-darwin hosts.
+  # Shared by NixOS and nix-darwin hosts
   fonts.packages = lib.attrsets.attrValues {
     inherit (pkgs)
       anonymousPro
