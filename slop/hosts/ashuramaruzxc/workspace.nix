@@ -9,9 +9,166 @@ let
   inherit (pkgs.aiTools) ai-tools farstep ghidra-suite;
   ompRoot = "${ai-tools}/lib/ai-tools/apps/omp";
   omp = config.programs.ai.omp;
+  themeData = "https://raw.githubusercontent.com/can1357/oh-my-pi/1260b67459232c47a4bfacc979d95c929f6e3525/packages/tui/src/theme/data";
+  catppuccinEnabled = config.catppuccin.enable or false;
+  darkFlavor =
+    if (config.catppuccin.flavor or "mocha") == "latte" then
+      "frappe"
+    else
+      (config.catppuccin.flavor or "mocha");
+  catppuccinAccent = config.catppuccin.accent or "mauve";
+  ompThemes =
+    pkgs.runCommandLocal "omp-text-themes"
+      {
+        nativeBuildInputs = [ pkgs.jq ];
+        defaults = pkgs.fetchurl {
+          url = "${themeData}/defaults.json";
+          hash = "sha256-YEUITCrXIyaT+82sk/tyz+bv4CZj/hV4XXwrCoLxMUM=";
+        };
+        symbols = pkgs.fetchurl {
+          url = "${themeData}/symbols.json";
+          hash = "sha256-nv8xaSUrL3RVuFm+UKENBUoEoQU7ChoUd4gZOXYgwO4=";
+        };
+      }
+      ''
+        mkdir "$out"
+        jq '
+          . as $data |
+          .presets.ascii | with_entries(
+            if (.key | startswith("cmd.")) or .key == "icon.extensionSkill" then
+              .value = ""
+            else
+              select((.key | startswith("icon.compact.")) or
+                ($data.presets.unicode[.key] // "" | test("\\p{Extended_Pictographic}|\\p{Emoji_Presentation}")))
+            end
+          ) + $data.fallbacks
+        ' "$symbols" > overrides.json
+        ${
+          if catppuccinEnabled then
+            ''
+              jq --arg flavor ${lib.strings.escapeShellArg darkFlavor} '
+                .[$flavor].colors | map_values(.hex)
+              ' "${config.catppuccin.sources.palette}/palette.json" > palette.json
+              jq \
+                --arg accent ${lib.strings.escapeShellArg catppuccinAccent} \
+                --slurpfile glyphs overrides.json \
+                --slurpfile vars palette.json '
+                .["dark-catppuccin"]
+                | .name = "text-dark"
+                | .vars = (.vars + $vars[0])
+                | .colors += {
+                    accent: $accent,
+                    borderAccent: $accent,
+                    customMessageLabel: $accent,
+                    thinkingHigh: $accent,
+                    statusLineSubagents: $accent,
+                    customMessageBg: "mantle",
+                    toolPendingBg: "mantle",
+                    toolErrorBg: "mantle"
+                  }
+                | .symbols.overrides = $glyphs[0]
+              ' "$defaults" > "$out/text-dark.json"
+            ''
+          else
+            ''
+              jq --slurpfile glyphs overrides.json '
+                .["dark-terminal"] | .name = "text-dark" | .symbols.overrides = $glyphs[0]
+              ' "$defaults" > "$out/text-dark.json"
+            ''
+        }
+        jq --slurpfile glyphs overrides.json '
+          .["light-catppuccin"] | .name = "text-light" | .symbols.overrides = $glyphs[0]
+        ' "$defaults" > "$out/text-light.json"
+      '';
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
   settings = import "${ai}/config/settings/settings.nix" {
     inherit lib;
     ghidra = ghidra-suite;
+    overrides.".omp/agent/config.yml" = {
+      theme = {
+        dark = "text-dark";
+        light = "text-light";
+      };
+      symbolPreset = "unicode";
+      emojiAutocomplete = false;
+      title.icons = "boring";
+      statusLine.sessionAccent = true;
+      composer = {
+        shape = "claude";
+        tokenRate = true;
+        providerIcon = true;
+      };
+      tui = {
+        reactions = false;
+        screen = "fullscreen";
+        codeFrame = true;
+        titleSpinner = "pulse";
+        imeSafeCursor = isDarwin;
+      };
+      terminal.showProgress = true;
+      display = {
+        subagentLivePreview = true;
+        showTokenUsage = true;
+        showTurnTime = true;
+        cacheMissMarker = true;
+      };
+      input = {
+        confirmExit = "double";
+        confirmClear = "double";
+      };
+      error.notify = "on";
+      startup.checkUpdate = false;
+      stt.enabled = true;
+      modelRoles = {
+        smol = "google-ai-ultra/gemini-3.5-flash-lite";
+        slow = "openai-codex/gpt-6.2-sol";
+      };
+      retry = {
+        usageAwareFallback = true;
+        fallbackChains = {
+          default = [
+            "google-ai-ultra/gemini-4-neon"
+            "openai-codex/gpt-6.2-sol"
+          ];
+          slow = [
+            "google-ai-ultra/gemini-4-neon"
+            "openai-codex/gpt-6.1-sol"
+          ];
+          smol = [ "mistral/deepseek-v4-1-flash-1017" ];
+        };
+      };
+      providers.openaiLiveSteering = true;
+      edit = {
+        mode = "magic";
+        autoRepair.enabled = true;
+      };
+      read.renderMarkdown = true;
+      lsp = {
+        diagnosticsOnEdit = true;
+        formatOnWrite = true;
+      };
+      bash.gitGuard = true;
+      bashInterceptor.enabled = true;
+      task = {
+        showResolvedModelBadge = true;
+        autoParallel = "suggest";
+        enableEffort = true;
+        isolation.enabled = true;
+      };
+      astGrep.enabled = true;
+      checkpoint.enabled = true;
+      github.enabled = true;
+      vault.enabled = isLinux;
+    }
+    // lib.attrsets.optionalAttrs isDarwin {
+      spelling.autocomplete = "apple";
+    };
+  };
+  ompConfig = settings.".omp/agent/config.yml".settings // {
+    # Preserve interactive `/model` selections across Nix activations
+    modelRoles = lib.attrsets.filterAttrs (
+      role: _: role != "default"
+    ) settings.".omp/agent/config.yml".settings.modelRoles;
   };
   mutableSettings = import ../../mutable-settings.nix { inherit lib pkgs; };
   merge =
@@ -71,6 +228,8 @@ in
       packages = [ ai-tools ];
       files = {
         ".omp/agent/lib".source = "${ompRoot}/lib";
+        ".omp/agent/themes/text-dark.json".source = "${ompThemes}/text-dark.json";
+        ".omp/agent/themes/text-light.json".source = "${ompThemes}/text-light.json";
         ".omp/agent/commands/commit.md".source = "${ompRoot}/commands/commit.md";
         ".omp/agent/commands/rebase.md".source = "${ompRoot}/commands/rebase.md";
       }
@@ -92,12 +251,12 @@ in
             }
           );
       euvlok.home.activation = lib.strings.concatStringsSep "\n" [
-        (merge ".omp/agent/config.yml" settings.".omp/agent/config.yml".settings)
+        (merge ".omp/agent/config.yml" ompConfig)
         (merge ".omp/agent/keybindings.yml" settings.".omp/agent/keybindings.yml".settings)
         (merge ".omp/agent/mcp.json" omp.mcp)
       ];
     })
-    (lib.attrsets.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+    (lib.attrsets.optionalAttrs isLinux {
       systemd.services.farstep-desktop = {
         description = "Farstep desktop service";
         after = [ "graphical-session.target" ];
@@ -111,7 +270,7 @@ in
         };
       };
     })
-    (lib.modules.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    (lib.modules.mkIf isDarwin {
       files.${agentFile} = {
         type = "copy";
         source = agent;
