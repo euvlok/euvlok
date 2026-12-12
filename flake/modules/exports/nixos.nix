@@ -18,6 +18,7 @@
   nix = ../../../modules/nixos/nix/nix.nix;
   nvidia = applyEuvlokInputs ../../../modules/nixos/nvidia.nix;
   plasma = mkDesktopModule ../../../modules/nixos/plasma.nix;
+  pplx-decider = ../../../modules/nixos/pplx-decider;
   security = ../../../modules/nixos/security.nix;
   services = ../../../modules/nixos/services.nix;
   session-variables = mkDesktopModule ../../../modules/nixos/session.nix;

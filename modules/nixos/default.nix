@@ -25,6 +25,7 @@
     ./nix/nix.nix
     (lib.modules.importApply ./nvidia.nix { inherit euvlokInputs; })
     ./plasma.nix
+    ./pplx-decider
     ./security.nix
     ./services.nix
     ./session.nix

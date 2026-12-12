@@ -53,6 +53,7 @@ _: {
       euvlok.nixos = {
         nvidia.enable = true;
         plasma.enable = true;
+        pplx-decider.enable = true;
         steam.enable = true;
       };
     }
