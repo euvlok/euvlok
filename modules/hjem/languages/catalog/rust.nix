@@ -1,5 +1,18 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  dataHome,
+  sessionVariables,
+  ...
+}:
+{
+  sessionVariables = {
+    CARGO_HOME = "${dataHome}/cargo";
+    RUSTUP_HOME = "${dataHome}/rustup";
+  };
+  binPaths = [
+    "${sessionVariables.CARGO_HOME}/bin"
+  ];
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable.rustPackages)
       rustc

@@ -1,4 +1,13 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  cacheHome,
+  configHome,
+  dataHome,
+  stateHome,
+  sessionVariables,
+  ...
+}:
 let
   ruffSettings = {
     configurationPreference = "filesystemFirst";
@@ -10,6 +19,18 @@ let
   tySettings.diagnosticMode = "workspace";
 in
 {
+  sessionVariables = {
+    IPYTHONDIR = "${configHome}/ipython";
+    JUPYTER_CONFIG_DIR = "${configHome}/jupyter";
+    JUPYTER_DATA_DIR = "${dataHome}/jupyter";
+    MPLCONFIGDIR = "${configHome}/matplotlib";
+    PYTHONPYCACHEPREFIX = "${cacheHome}/python";
+    PYTHONUSERBASE = "${dataHome}/python";
+    PYTHON_HISTORY = "${stateHome}/python/history";
+  };
+  binPaths = [
+    "${sessionVariables.PYTHONUSERBASE}/bin"
+  ];
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable) uv ty ruff;
     python = pkgs.stable.python313.withPackages (pythonPackages: [

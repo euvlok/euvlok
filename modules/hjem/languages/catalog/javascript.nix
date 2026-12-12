@@ -2,9 +2,32 @@
   lib,
   pkgs,
   prettierFormatter,
+  cacheHome,
+  configHome,
+  dataHome,
+  stateHome,
+  sessionVariables,
   ...
 }:
 {
+  sessionVariables = {
+    BUN_INSTALL = "${dataHome}/bun";
+    BUN_INSTALL_CACHE_DIR = "${cacheHome}/bun";
+    BUN_RUNTIME_TRANSPILER_CACHE_PATH = "${cacheHome}/bun/transpiler";
+    DENO_INSTALL_ROOT = "${dataHome}/deno";
+    NODE_REPL_HISTORY = "${stateHome}/node/repl_history";
+    NPM_CONFIG_USERCONFIG = "${configHome}/npm/npmrc";
+    PNPM_HOME = "${dataHome}/pnpm";
+    YARN_PREFIX = "${dataHome}/yarn";
+  };
+  binPaths = [
+    sessionVariables.PNPM_HOME
+    "${sessionVariables.PNPM_HOME}/bin"
+    "${sessionVariables.BUN_INSTALL}/bin"
+    "${sessionVariables.DENO_INSTALL_ROOT}/bin"
+    "${dataHome}/npm/bin"
+    "${sessionVariables.YARN_PREFIX}/bin"
+  ];
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable)
       nodejs

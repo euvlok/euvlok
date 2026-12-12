@@ -1,5 +1,13 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  cacheHome,
+  ...
+}:
+{
+  sessionVariables = {
+    PUB_CACHE = "${cacheHome}/pub-cache";
+  };
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable) flutter;
     dart = pkgs.unstable.flutter.dart;

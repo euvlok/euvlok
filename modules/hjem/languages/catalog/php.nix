@@ -1,5 +1,15 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  cacheHome,
+  configHome,
+  ...
+}:
+{
+  sessionVariables = {
+    COMPOSER_CACHE_DIR = "${cacheHome}/composer";
+    COMPOSER_HOME = "${configHome}/composer";
+  };
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable) php intelephense phpstan;
     inherit (pkgs.unstable.phpPackages) composer psalm;

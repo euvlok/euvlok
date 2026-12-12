@@ -1,5 +1,13 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  dataHome,
+  ...
+}:
+{
+  sessionVariables = {
+    OPAMROOT = "${dataHome}/opam";
+  };
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable) ocaml dune_3 opam;
     inherit (pkgs.unstable.ocamlPackages) ocaml-lsp ocamlformat;

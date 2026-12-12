@@ -1,5 +1,9 @@
 { lib, pkgs, ... }:
 {
+  sessionVariables = {
+    GHCUP_USE_XDG_DIRS = "1";
+    STACK_XDG = "1";
+  };
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable)
       ghc

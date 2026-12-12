@@ -1,7 +1,28 @@
-{ pkgs, lib, ... }:
 {
+  pkgs,
+  lib,
+  cacheHome,
+  configHome,
+  dataHome,
+  ...
+}:
+let
+  ruby = pkgs.unstable.ruby_4_0;
+  gemDirectory = lib.strings.removePrefix "lib/" ruby.libPath;
+in
+{
+  sessionVariables = {
+    BUNDLE_USER_CACHE = "${cacheHome}/bundle";
+    BUNDLE_USER_CONFIG = "${configHome}/bundle/config";
+    BUNDLE_USER_HOME = "${dataHome}/bundle";
+    IRBRC = "${configHome}/irb/irbrc";
+  };
+  binPaths = [
+    "${dataHome}/gem/${gemDirectory}/bin"
+  ];
   packages = lib.attrsets.attrValues {
-    inherit (pkgs.unstable) ruby_4_0 solargraph rubocop;
+    inherit ruby;
+    inherit (pkgs.unstable) solargraph rubocop;
     inherit (pkgs.unstable.rubyPackages)
       rails
       ruby-lsp

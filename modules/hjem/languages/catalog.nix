@@ -1,5 +1,23 @@
-{ pkgs, lib }:
+{
+  pkgs,
+  lib,
+  xdg,
+  sessionVariables,
+}:
 let
+  cacheHome = xdg.cache.directory;
+  configHome = xdg.config.directory;
+  dataHome = xdg.data.directory;
+  stateHome = xdg.state.directory;
+
+  gradleHome = "${dataHome}/gradle";
+  dotnetVariables = {
+    DOTNET_CLI_HOME = "${dataHome}/dotnet";
+    NUGET_PACKAGES = "${cacheHome}/nuget/packages";
+    NUGET_HTTP_CACHE_PATH = "${cacheHome}/nuget/http";
+    NUGET_PLUGINS_CACHE_PATH = "${cacheHome}/nuget/plugins";
+  };
+
   versionMappings = {
     java =
       let
@@ -63,6 +81,13 @@ lib.filesystem.packagesFromDirectoryRecursive {
     inherit
       pkgs
       lib
+      cacheHome
+      configHome
+      dataHome
+      stateHome
+      sessionVariables
+      gradleHome
+      dotnetVariables
       versionMappings
       prettierFormatter
       ;

@@ -1,5 +1,13 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  dataHome,
+  ...
+}:
+{
+  binPaths = [
+    "${dataHome}/luarocks/bin"
+  ];
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable)
       lua

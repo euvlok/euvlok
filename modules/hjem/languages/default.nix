@@ -5,7 +5,11 @@
   ...
 }:
 let
-  catalog = import ./catalog.nix { inherit pkgs lib; };
+  catalog = import ./catalog.nix {
+    inherit pkgs lib;
+    inherit (config) xdg;
+    inherit (config.environment) sessionVariables;
+  };
   languageType = lib.types.submodule (
     { name, config, ... }:
     let
@@ -29,6 +33,16 @@ let
           type = lib.types.listOf lib.types.package;
           default = [ ];
           description = "Extra packages to install alongside the ${displayName} toolchain";
+        };
+        sessionVariables = lib.options.mkOption {
+          type = lib.types.attrsOf lib.types.str;
+          default = { };
+          description = "Environment variables for the ${displayName} toolchain";
+        };
+        binPaths = lib.options.mkOption {
+          type = lib.types.listOf lib.types.path;
+          default = [ ];
+          description = "Directories for executables installed by ${displayName} tools";
         };
         mitos = {
           languageServers = lib.options.mkOption {
@@ -79,6 +93,8 @@ let
         packages =
           (definition.packages or [ ])
           ++ lib.lists.optional (config.version != null) config.versions.${config.version};
+        sessionVariables = defaultSettings (definition.sessionVariables or { });
+        binPaths = definition.binPaths or [ ];
         versions = lib.attrsets.mapAttrs (_: lib.modules.mkDefault) versionMap;
         mitos = {
           languageServers = defaultSettings (definition.mitos.languageServers or { });
@@ -101,6 +117,7 @@ let
 in
 {
   imports = [
+    (lib.modules.importApply ./environment.nix { inherit enabledLanguages; })
     (lib.modules.importApply ./mitos.nix { inherit enabledLanguages; })
     (lib.modules.importApply ./zed.nix { inherit enabledLanguages; })
   ];

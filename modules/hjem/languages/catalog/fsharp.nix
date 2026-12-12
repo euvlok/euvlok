@@ -2,9 +2,11 @@
   lib,
   pkgs,
   versionMappings,
+  dotnetVariables,
   ...
 }:
 {
+  sessionVariables = dotnetVariables;
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable)
       fsautocomplete

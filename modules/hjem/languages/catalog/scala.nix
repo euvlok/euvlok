@@ -1,5 +1,13 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  cacheHome,
+  ...
+}:
+{
+  sessionVariables = {
+    COURSIER_CACHE = "${cacheHome}/coursier";
+  };
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable)
       scala

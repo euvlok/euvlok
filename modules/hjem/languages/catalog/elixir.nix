@@ -1,5 +1,8 @@
 { lib, pkgs, ... }:
 {
+  sessionVariables = {
+    MIX_XDG = "true";
+  };
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable) elixir-ls hex;
     inherit (pkgs.unstable.beamPackages) elixir;

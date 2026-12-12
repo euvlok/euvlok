@@ -1,5 +1,22 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  cacheHome,
+  configHome,
+  dataHome,
+  sessionVariables,
+  ...
+}:
+{
+  sessionVariables = {
+    GOCACHE = "${cacheHome}/go/build";
+    GOENV = "${configHome}/go/env";
+    GOMODCACHE = "${cacheHome}/go/mod";
+    GOPATH = "${dataHome}/go";
+  };
+  binPaths = [
+    "${sessionVariables.GOPATH}/bin"
+  ];
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable)
       go

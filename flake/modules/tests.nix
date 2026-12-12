@@ -89,6 +89,8 @@ let
         hjem = {
           extraModules = [ config.flake.hjemModules.default ];
           users.consumer = { pkgs, ... }: {
+            euvlok.home.languages.javascript.enable = true;
+            environment.sessionVariables.PNPM_HOME = "/home/consumer/tools/pnpm";
             files.".pkgs-identity".text =
               assert pkgs.euvlokPkgsIdentity;
               "shared";
@@ -116,9 +118,17 @@ let
     package: lib.strings.getName package == "pavucontrol"
   ) nvidiaGuiConsumer.config.environment.systemPackages;
 
+  consumer = integratedNixos.config.hjem.users.consumer;
+  desktopEnvironment = consumer.xdg.config.files."environment.d/10-euvlok-xdg.conf".text;
+
   results =
     assert hasDesktopPackages;
-    assert integratedNixos.config.hjem.users.consumer.files.".pkgs-identity".text == "shared";
+    assert consumer.files.".pkgs-identity".text == "shared";
+    assert consumer.xdg.config.files ? "npm/npmrc";
+    assert lib.lists.elem "/home/consumer/tools/pnpm/bin" consumer.euvlok.home.languageBinPaths;
+    assert lib.strings.hasInfix "PNPM_HOME=/home/consumer/tools/pnpm\n" desktopEnvironment;
+    assert !(consumer.environment.sessionVariables ? NUGET_PACKAGES);
+    assert !(consumer.xdg.state.files ? "python/.keep");
     {
       darwinSystem = darwinConsumer.system.drvPath;
       integratedHome = integratedNixos.config.systemd.units."hjem-activate@.service".unit.drvPath;

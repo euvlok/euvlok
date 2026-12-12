@@ -2,9 +2,19 @@
   lib,
   pkgs,
   versionMappings,
+  dataHome,
+  gradleHome,
   ...
 }:
+let
+  mavenHome = "${dataHome}/maven";
+in
 {
+  sessionVariables = {
+    GRADLE_USER_HOME = gradleHome;
+    MAVEN_ARGS = "-Dmaven.repo.local=${mavenHome}/repository";
+    MAVEN_USER_HOME = mavenHome;
+  };
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable)
       cfr

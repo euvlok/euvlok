@@ -1,5 +1,13 @@
-{ lib, pkgs, ... }:
 {
+  lib,
+  pkgs,
+  gradleHome,
+  ...
+}:
+{
+  sessionVariables = {
+    GRADLE_USER_HOME = gradleHome;
+  };
   packages = lib.attrsets.attrValues {
     inherit (pkgs.unstable) kotlin kotlin-language-server gradle;
   };

@@ -5,20 +5,7 @@
   ...
 }:
 let
-  paths = [
-    "${config.directory}/.local/bin"
-    "${config.xdg.data.directory}/pnpm"
-  ]
-  ++ map (directory: "${config.xdg.data.directory}/${directory}/bin") [
-    "bun"
-    "cargo"
-    "deno"
-    "gem"
-    "go"
-    "npm"
-    "python"
-    "yarn"
-  ];
+  paths = [ "${config.directory}/.local/bin" ] ++ (config.euvlok.home.languageBinPaths or [ ]);
 in
 {
   imports = [
