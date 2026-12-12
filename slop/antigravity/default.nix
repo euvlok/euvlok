@@ -59,6 +59,7 @@ in
   imports = [
     ./activation.nix
     ./config.nix
+    ./hub.nix
   ];
 
   options.euvlok.home.antigravity-cli = {

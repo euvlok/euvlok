@@ -14,6 +14,12 @@
       imports = [
         (lib.modules.importApply ./workspace.nix { inherit (inputs) ai; })
       ];
-      euvlok.home.antigravity-cli.package = pkgs.eupkgs.antigravity-cli;
+      euvlok.home = {
+        antigravity-cli.package = pkgs.eupkgs.antigravity-cli;
+        antigravity-hub = {
+          enable = true;
+          remoteDebuggingPort = 9222;
+        };
+      };
     };
 }
