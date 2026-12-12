@@ -1,7 +1,6 @@
-{ isDarwin }:
-{ lib, ... }:
-let
-  settings = {
+{ _class, lib, ... }:
+{
+  euvlok.nix.settings = {
     # Bound evaluator threads and concurrent cache unpacking separately
     eval-cores = lib.modules.mkDefault 1;
     max-substitution-jobs = lib.modules.mkDefault 2;
@@ -37,25 +36,9 @@ let
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
       "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
     ];
+    # Do not mix the global registry with the locked per-host registry
+    flake-registry = lib.modules.mkIf (_class == "nixos") "";
   };
-in
-{
 
-  config =
-    if isDarwin then
-      {
-        # The Determinate nix-darwin module disables nix-darwin's Nix config
-        # writer. Put all custom settings in its supported include instead
-        determinateNix.customSettings = settings;
-      }
-    else
-      {
-        nix.settings = settings // {
-          # Do not mix the global registry with the locked per-host registry
-          flake-registry = "";
-        };
-
-        # Channels are imperative state; flake inputs are the source of truth
-        nix.channel.enable = false;
-      };
+  nix.channel.enable = lib.modules.mkIf (_class == "nixos") false;
 }

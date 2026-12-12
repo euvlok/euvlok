@@ -3,10 +3,7 @@
 {
   imports = [
     euvlokInputs.determinate.darwinModules.default
-    (lib.modules.importApply ../cross {
-      inherit euvlokInputs;
-      isDarwin = true;
-    })
+    (lib.modules.importApply ../cross { inherit euvlokInputs; })
     ./nix.nix
     (lib.modules.importApply ./sops.nix { inherit euvlokInputs; })
     ./system.nix

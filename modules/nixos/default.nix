@@ -10,10 +10,7 @@
     euvlokInputs.catppuccin.nixosModules.catppuccin
     (lib.modules.importApply ./catppuccin.nix { inherit euvlokInputs; })
     euvlokInputs.determinate.nixosModules.default
-    (lib.modules.importApply ../cross {
-      inherit euvlokInputs;
-      isDarwin = false;
-    })
+    (lib.modules.importApply ../cross { inherit euvlokInputs; })
     ./amd.nix
     ./audio.nix
     ./boot.nix

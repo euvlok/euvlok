@@ -1,4 +1,3 @@
-{ isDarwin }:
 {
   config,
   lib,
@@ -6,10 +5,6 @@
 }:
 let
   cfg = config.euvlok.nix.buildParallelism;
-  settings = {
-    cores = lib.modules.mkIf (cfg.cores != 0) (lib.modules.mkDefault cfg.cores);
-    max-jobs = lib.modules.mkIf (cfg.maxJobs != "auto") (lib.modules.mkDefault cfg.maxJobs);
-  };
 in
 {
 
@@ -27,6 +22,8 @@ in
     };
   };
 
-  config =
-    if isDarwin then { determinateNix.customSettings = settings; } else { nix.settings = settings; };
+  config.euvlok.nix.settings = {
+    cores = lib.modules.mkIf (cfg.cores != 0) (lib.modules.mkDefault cfg.cores);
+    max-jobs = lib.modules.mkIf (cfg.maxJobs != "auto") (lib.modules.mkDefault cfg.maxJobs);
+  };
 }
