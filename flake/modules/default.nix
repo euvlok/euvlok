@@ -81,13 +81,7 @@ in
     ];
 
     users = {
-      # Use the whole source tree so the contributor flake can import slop;
-      # load via flake-compat to avoid Determinate Nix 3.21.9's nested ?dir= bug
-      extraInputs =
-        (import (inputs.flake-parts + "/vendor/flake-compat") {
-          src = "${inputs.self}/flake/modules/users";
-          system = throw "operating flake-compat in pure mode; system not allowed to be used";
-        }).outputs.inputs;
+      extraInputsFlake = ./users;
       module.imports = [ ./users/default.nix ];
     };
   };

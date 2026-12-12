@@ -1,7 +1,7 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 let
   # Farstep and the Ghidra SDK must use the toolchains pinned by 4evy/ai
-  lock = builtins.fromJSON (builtins.readFile "${inputs.ai}/flake.lock");
+  lock = lib.trivial.importJSON "${inputs.ai}/flake.lock";
   pin = name: lock.nodes.${lock.nodes.root.inputs.${name}}.locked;
   github =
     name:
