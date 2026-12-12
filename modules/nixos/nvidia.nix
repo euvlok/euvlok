@@ -59,6 +59,26 @@ in
         };
       };
 
+      systemd.services.nvidia-container-toolkit-cdi-generator =
+        lib.modules.mkIf config.hardware.nvidia-container-toolkit.enable
+          {
+            serviceConfig.ExecCondition = lib.meta.getExe (
+              pkgs.writeShellApplication {
+                name = "nvidia-cdi-version-check";
+                text = ''
+                  expected_version=${lib.strings.escapeShellArg config.hardware.nvidia.package.version}
+                  if [[ -r /sys/module/nvidia/version ]]; then
+                    loaded_version=$(< /sys/module/nvidia/version)
+                    if [[ "$loaded_version" != "$expected_version" ]]; then
+                      echo "Skipping NVIDIA CDI generation: loaded kernel module ($loaded_version) does not match configured driver ($expected_version)" >&2
+                      exit 1
+                    fi
+                  fi
+                '';
+              }
+            );
+          };
+
       hardware.graphics = {
         extraPackages = lib.attrsets.attrValues {
           inherit (pkgs) libva-vdpau-driver libvdpau-va-gl nv-codec-headers-12;
