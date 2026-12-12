@@ -1,9 +1,12 @@
 { config, lib, ... }:
 {
-  programs.codex.settings = lib.modules.mkIf config.euvlok.home.codex.enable {
-    desktop.git-branch-prefix = "ashuramaruzxc";
-    apps = lib.modules.mkIf config.euvlok.home.codex.desktop.enable {
-      connector_76869538009648d5b282a4bb21c3d157.enabled = true; # GitHub
+  programs.codex = lib.modules.mkIf config.euvlok.home.codex.enable {
+    configDir = "${config.xdg.config.directory}/codex";
+    settings = {
+      desktop.git-branch-prefix = "ashuramaruzxc";
+      apps = lib.modules.mkIf config.euvlok.home.codex.desktop.enable {
+        connector_76869538009648d5b282a4bb21c3d157.enabled = true; # GitHub
+      };
     };
   };
 

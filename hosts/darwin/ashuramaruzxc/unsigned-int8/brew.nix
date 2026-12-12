@@ -47,6 +47,7 @@
       ### --- Graphics --- ###
       ### --- Utilities --- ###
       "alt-tab"
+      "antigravity"
       "forklift"
       "gstreamer-development"
       "gstreamer-runtime"

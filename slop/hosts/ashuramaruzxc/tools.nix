@@ -15,6 +15,5 @@
         (lib.modules.importApply ./workspace.nix { inherit (inputs) ai; })
       ];
       euvlok.home.antigravity-cli.package = pkgs.eupkgs.antigravity-cli;
-      packages = [ pkgs.eupkgs.omp ];
     };
 }

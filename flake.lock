@@ -142,11 +142,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796976965,
-        "narHash": "sha256-giIz7c0LsAzpCfYAU8pgCYlPRUnbBn2cRnmXbBLVxHs=",
+        "lastModified": 1797038957,
+        "narHash": "sha256-fHurpk3MDh8GTe6rZVuGuCs+Q0XXohMRVN9YMssWRsM=",
         "owner": "euvlok",
         "repo": "pkgs",
-        "rev": "d70385cb69a4c86d815bce28fe9566f185b767a0",
+        "rev": "983e103c049533440252d39b8c7bd4b0659d076c",
         "type": "github"
       },
       "original": {

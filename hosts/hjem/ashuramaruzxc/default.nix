@@ -5,6 +5,7 @@
     ./chromium.nix
     ./dconf.nix
     ./firefox
+    ./ghostty
     ./git.nix
     ./mitos.nix
     ../shared/nixcord.nix

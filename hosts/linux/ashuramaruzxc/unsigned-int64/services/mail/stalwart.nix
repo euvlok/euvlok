@@ -64,6 +64,8 @@ in
     wants = [ "network-online.target" ];
 
     environment = {
+      # Publish https:// in OAuth/JMAP discovery behind nginx
+      STALWART_PUBLIC_URL = "https://mail.tenjin-dk.com";
       # Avoid Vaultwarden on 8080
       STALWART_RECOVERY_MODE_BIND = "127.0.0.1";
       STALWART_RECOVERY_MODE_PORT = toString httpPort;
