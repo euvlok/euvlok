@@ -28,7 +28,6 @@
     ./security.nix
     ./services.nix
     ./session.nix
-    (lib.modules.importApply ./sops.nix { inherit euvlokInputs; })
     ./steam.nix
     ./zram.nix
   ];

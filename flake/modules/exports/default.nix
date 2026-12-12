@@ -24,7 +24,7 @@ let
     ## Publish a module that takes only the provider inputs
 
     ```nix
-    applyEuvlokInputs ../../../modules/darwin/sops.nix
+    applyEuvlokInputs ../../../modules/cross/sops.nix
     => a module with euvlokInputs bound to the provider inputs
     ```
 

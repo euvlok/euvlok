@@ -21,7 +21,7 @@
   security = ../../../modules/nixos/security.nix;
   services = ../../../modules/nixos/services.nix;
   session-variables = mkDesktopModule ../../../modules/nixos/session.nix;
-  sops = applyEuvlokInputs ../../../modules/nixos/sops.nix;
+  sops = applyEuvlokInputs ../../../modules/cross/sops.nix;
   steam = ../../../modules/nixos/steam.nix;
   zram = ../../../modules/nixos/zram.nix;
 }

@@ -26,7 +26,7 @@ let
   '';
 in
 {
-  imports = [ euvlokInputs.hjem.${if darwin then "darwinModules" else "nixosModules"}.default ];
+  imports = [ euvlokInputs.hjem."${_class}Modules".default ];
   config = lib.modules.mkMerge [
     {
       hjem.extraModules = [ euvlokInputs.self.hjemModules.core ];
