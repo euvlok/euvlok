@@ -9,46 +9,43 @@
   ...
 }:
 let
-  hostType = lib.types.submodule (
-    { name, ... }:
-    {
-      options = {
-        owner = lib.options.mkOption {
-          type = lib.types.nonEmptyStr;
-          description = "Contributor responsible for ${name}.";
-        };
+  builders = {
+    nixos = providerInputs.nixpkgs.lib.nixosSystem;
+    darwin = providerInputs.nix-darwin.lib.darwinSystem;
+  };
 
-        class = lib.options.mkOption {
-          type = lib.types.enum [
-            "nixos"
-            "darwin"
-          ];
-          description = "Module class and configuration output used by ${name}.";
-        };
+  metadataOptions = {
+    owner = lib.options.mkOption {
+      type = lib.types.nonEmptyStr;
+      description = "Contributor responsible for this host.";
+    };
+    class = lib.options.mkOption {
+      type = lib.types.enum (lib.attrsets.attrNames builders);
+      description = "Module class and configuration output for this host.";
+    };
+    system = lib.options.mkOption {
+      type = lib.types.enum supportedSystems;
+      description = "Nix platform evaluated for this host.";
+    };
+    runner = lib.options.mkOption {
+      type = lib.types.nonEmptyStr;
+      description = "Native GitHub Actions runner used to build this host.";
+    };
+  };
 
-        system = lib.options.mkOption {
-          type = lib.types.enum supportedSystems;
-          description = "Nix platform evaluated for ${name}.";
-        };
-
-        runner = lib.options.mkOption {
-          type = lib.types.nonEmptyStr;
-          description = "Native GitHub Actions runner used to build ${name}.";
-        };
-
-        modules = lib.options.mkOption {
-          type = lib.types.listOf lib.types.deferredModule;
-          description = "Complete module graph for ${name}.";
-        };
-
-        builder = lib.options.mkOption {
-          type = lib.types.nullOr (lib.types.functionTo lib.types.raw);
-          default = null;
-          description = "Optional replacement for nixosSystem/darwinSystem.";
-        };
+  hostType = lib.types.submodule {
+    options = metadataOptions // {
+      modules = lib.options.mkOption {
+        type = lib.types.listOf lib.types.deferredModule;
+        description = "Complete module graph for this host.";
       };
-    }
-  );
+      builder = lib.options.mkOption {
+        type = lib.types.nullOr (lib.types.functionTo lib.types.raw);
+        default = null;
+        description = "Optional replacement for nixosSystem/darwinSystem.";
+      };
+    };
+  };
 
   hostSpecs = config.euvlok.hosts;
   nixosSpecs = lib.attrsets.filterAttrs (_: host: host.class == "nixos") hostSpecs;
@@ -86,14 +83,7 @@ let
   mkConfiguration =
     name: host:
     let
-      builder =
-        if host.builder != null then
-          host.builder
-        else if host.class == "nixos" then
-          providerInputs.nixpkgs.lib.nixosSystem
-        else
-          providerInputs.nix-darwin.lib.darwinSystem;
-
+      builder = lib.trivial.defaultTo builders.${host.class} host.builder;
       configuration = builder {
         modules = host.modules ++ [
           {
@@ -117,15 +107,9 @@ let
     _: host: host.config.system.build.toplevel
   ) nixosConfigurations;
 
-  hostMetadata = lib.attrsets.mapAttrs (name: host: {
-    inherit name;
-    inherit (host)
-      class
-      owner
-      runner
-      system
-      ;
-  }) hostSpecs;
+  hostMetadata = lib.attrsets.mapAttrs (
+    name: host: lib.attrsets.intersectAttrs metadataOptions host // { inherit name; }
+  ) hostSpecs;
 
   hostChecks =
     lib.attrsets.mapAttrs (_: build: build.drvPath) nixosBuilds
@@ -154,13 +138,12 @@ in
     hostMetadata = lib.options.mkOption {
       type = lib.types.lazyAttrsOf (
         lib.types.submodule {
-          options = lib.attrsets.genAttrs [ "name" "owner" "runner" "system" "class" ] (
-            field:
-            lib.options.mkOption {
+          options = metadataOptions // {
+            name = lib.options.mkOption {
               type = lib.types.nonEmptyStr;
-              description = "Host ${field} from the evaluated inventory";
-            }
-          );
+              description = "Host name from the evaluated inventory.";
+            };
+          };
         }
       );
       default = { };
