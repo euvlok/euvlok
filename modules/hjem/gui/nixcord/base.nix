@@ -32,18 +32,18 @@
         ignoreBots = true;
       };
     };
-    euvlok.home.nixcord.sunbird = {
-      plugins = [
-        "always-expand-roles"
-        "disable-call-idle"
-        "message-logger"
-        "view-icons"
-      ]
+    programs.nixcord.discord.phoenix.sunbird.config.plugins = {
+      always-expand-roles.enable = true;
       # Sunbird only hooks the user context menu on x86-64
-      ++ lib.lists.optional pkgs.stdenvNoCC.hostPlatform.isx86_64 "bigger-stream-preview";
-      settings."message-logger" = {
+      bigger-stream-preview = lib.modules.mkIf pkgs.stdenvNoCC.hostPlatform.isx86_64 {
+        enable = true;
+      };
+      disable-call-idle.enable = true;
+      message-logger = {
+        enable = true;
         inherit (config.programs.nixcord.config.plugins.messageLogger) ignoreSelf ignoreBots;
       };
+      view-icons.enable = true;
     };
   };
 }

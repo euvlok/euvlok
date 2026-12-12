@@ -73,18 +73,13 @@
   ],
   "packageRules": [
     {
-      "description": "Refresh shared flake inputs, Sunbird bundles, and the development environment",
+      "description": "Refresh shared flake inputs and the development environment",
       "matchManagers": ["nix"],
       "matchFileNames": ["flake.nix"],
       "groupName": "shared flake inputs",
       "postUpgradeTasks": {
         "commands": ["euvlokRenovatePostUpgrade.ts flake"],
-        "fileFilters": [
-          "flake.lock",
-          "devenv.lock",
-          "packages/sunbird-plugins/catalog.json",
-          "packages/sunbird-plugins/sources.json"
-        ],
+        "fileFilters": ["flake.lock", "devenv.lock"],
         "executionMode": "branch"
       }
     },

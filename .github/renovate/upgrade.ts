@@ -7,15 +7,7 @@ type Task = Readonly<{ commands: readonly Command[] }>;
 const sourcePackages = ["linux-rt-upscaler", "nvidia-driver", "catppuccin-gtk"];
 const tasks = new Map<string, Task>([
   // Renovate's Nix manager only maintains flake.lock, so refresh devenv too
-  [
-    "flake",
-    {
-      commands: [
-        { command: "nix", args: ["run", ".#update-sunbird-plugins"] },
-        { command: "devenv", args: ["update"] },
-      ],
-    },
-  ],
+  ["flake", { commands: [{ command: "devenv", args: ["update"] }] }],
   [
     "determinate",
     {

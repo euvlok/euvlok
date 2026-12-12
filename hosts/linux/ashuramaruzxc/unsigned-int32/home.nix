@@ -54,6 +54,7 @@ in
       cursorModule
     ];
     euvlok.home.nixcord.enable = true;
+    programs.nixcord.discord.commandLineArgs = [ "--enable-blink-features=MiddleClickAutoscroll" ];
     sops = {
       age.plugins = [ pkgs.age-plugin-fido2-hmac ];
       defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml;

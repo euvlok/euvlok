@@ -7,14 +7,15 @@
   ...
 }:
 let
+  cfg = config.programs.nixcord;
+  inherit (cfg.discord.phoenix) sunbird;
   # Vencord takes these as JavaScript patterns and Sunbird as regex rules
   textReplaceRules = (lib.trivial.importTOML (euvlokData + "/nixcord/replacements.toml")).rules;
 in
 {
   imports = [
-    (lib.modules.importApply ./hjem.nix { inherit (euvlokInputs) nixcord; })
+    euvlokInputs.nixcord.hjemModules.nixcord
     ./base.nix
-    ./sunbird.nix
   ];
 
   options.euvlok.home.nixcord.enable = lib.options.mkEnableOption "Nixcord";
@@ -28,12 +29,8 @@ in
     ];
     programs.nixcord = {
       enable = true;
-      useGlobalPkgs = true;
       discord.krisp.enable = true;
       discord.vencord.enable = true;
-      discord.openASAR.enable = true; # openASAR currently breaks discord on linux. Waiting for upstream patch before re-enabling
-      # Phoenix installs beside the Electron client, and Sunbird carries the
-      # plugins that Phoenix can run
       discord.phoenix = {
         enable = true;
         sunbird.enable = true;
@@ -67,23 +64,33 @@ in
       volumeBooster.enable = true;
       webScreenShareFixes.enable = true;
     };
-    euvlok.home.nixcord.sunbird = {
-      plugins = [
-        "call-timer"
-        "fakenitro"
-        "no-f1"
-        "read-all"
-        "text-replace"
-        "translate"
-        "valid-user"
-      ];
-      settings = {
-        # Vencord's fakeNitro leaves stream quality alone
-        fakenitro.enableStreamQualityBypass = false;
-        "text-replace".rules = lib.strings.concatStringsSep "\n" (
-          map (rule: "/${rule.find}/g=>${rule.replace}") textReplaceRules
-        );
+    programs.nixcord.discord.phoenix.sunbird.config.plugins = {
+      call-timer.enable = true;
+      fakenitro = {
+        enable = true;
+        enableStreamQualityBypass = false;
       };
+      no-f1.enable = true;
+      read-all.enable = true;
+      text-replace = {
+        enable = true;
+        rules = lib.strings.concatMapStringsSep "\n" (
+          rule: "/${rule.find}/g=>${rule.replace}"
+        ) textReplaceRules;
+      };
+      translate.enable = true;
+      valid-user.enable = true;
     };
+
+    # Both clients edit their settings between Hjem activations
+    files =
+      lib.attrsets.genAttrs
+        [
+          (lib.strings.removePrefix "${config.directory}/" "${cfg.configDir}/settings/settings.json")
+          (lib.strings.removePrefix "${config.directory}/" "${sunbird.configDir}/plugins.json")
+        ]
+        (_: {
+          clobber = true;
+        });
   };
 }
