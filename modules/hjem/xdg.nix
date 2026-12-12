@@ -20,7 +20,6 @@ let
     ANDROID_USER_HOME = "${dataHome}/android";
     ANSIBLE_GALAXY_CACHE_DIR = "${cacheHome}/ansible/galaxy_cache";
     ANSIBLE_HOME = "${dataHome}/ansible";
-    DOCKER_CONFIG = "${configHome}/docker";
     GNUPGHOME = "${dataHome}/gnupg";
     INPUTRC = "${configHome}/readline/inputrc";
     KUBECACHEDIR = "${cacheHome}/kube";

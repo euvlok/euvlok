@@ -4,35 +4,23 @@
   lib,
   ...
 }:
-let
-  admins = [
-    "ashuramaru"
-  ];
-in
 {
-  virtualisation.docker = {
-    enable = true;
-    enableOnBoot = true;
-    daemon.settings = {
-      fixed-cidr-v6 = "fd00::/80";
-      ipv6 = true;
-    };
-    autoPrune = {
-      enable = true;
-      dates = "weekly";
-    };
-  };
   virtualisation.podman = {
     enable = true;
-    extraPackages = lib.attrsets.attrValues { inherit (pkgs) gvproxy gvisor tun2socks; };
+    dockerCompat = true;
+    extraPackages = lib.attrsets.attrValues { inherit (pkgs) gvproxy tun2socks; };
+    extraRuntimes = [ pkgs.gvisor ];
     autoPrune = {
       enable = true;
-      dates = "weekly";
+      dates = "daily";
     };
     defaultNetwork.settings = {
       dns_enabled = true;
     };
   };
+  virtualisation.containers.containersConf.settings.engine.compose_providers = [
+    (lib.meta.getExe pkgs.podman-compose)
+  ];
   virtualisation.oci-containers.backend = "podman";
   hardware.nvidia-container-toolkit = lib.attrsets.optionalAttrs config.euvlok.nixos.nvidia.enable {
     enable = true;
@@ -41,8 +29,5 @@ in
 
   systemd.timers."podman-auto-update".wantedBy = [ "timers.target" ];
   environment.systemPackages = [ pkgs.distrobox ];
-  users.groups = {
-    docker.members = admins;
-    podman.members = admins;
-  };
+  users.groups.podman.members = [ "ashuramaru" ];
 }

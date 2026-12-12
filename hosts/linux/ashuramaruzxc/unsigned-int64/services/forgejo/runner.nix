@@ -72,7 +72,6 @@ in
       secrets.server.connections.local.token_url = secretFile;
       runtimes = {
         host = true;
-        docker = true;
         podman = true;
       };
       hostPackages = lib.attrsets.attrValues {
@@ -82,8 +81,6 @@ in
           coreutils
           curl
           diffutils
-          docker
-          docker-buildx
           file
           findutils
           gawk

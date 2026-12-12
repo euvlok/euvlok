@@ -38,7 +38,6 @@
       extraGroups = [
         "ashuramaru"
         "wheel"
-        "docker"
       ];
       openssh.authorizedKeys.keys = import ../../../keys/ashuramaru.nix;
       shell = pkgs.zsh;
