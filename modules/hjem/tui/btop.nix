@@ -9,8 +9,8 @@ let
 in
 {
   options.programs.btop = {
-    enable = lib.mkEnableOption "btop";
-    settings = lib.mkOption {
+    enable = lib.options.mkEnableOption "btop";
+    settings = lib.options.mkOption {
       type = lib.types.attrsOf (
         lib.types.oneOf [
           lib.types.str
@@ -21,10 +21,13 @@ in
       default = { };
     };
   };
-  config = lib.mkIf cfg.enable {
+  config = lib.modules.mkIf cfg.enable {
     packages = [ pkgs.btop ];
-    xdg.config.files."btop/btop.conf" = lib.mkIf (cfg.settings != { }) {
-      text = lib.generators.toKeyValue { mkKeyValue = k: v: "${k} = ${builtins.toJSON v}"; } cfg.settings;
+    xdg.config.files."btop/btop.conf" = lib.modules.mkIf (cfg.settings != { }) {
+      generator = lib.generators.toKeyValue {
+        mkKeyValue = lib.generators.mkKeyValueDefault { mkValueString = lib.strings.toJSON; } " = ";
+      };
+      value = cfg.settings;
     };
   };
 }

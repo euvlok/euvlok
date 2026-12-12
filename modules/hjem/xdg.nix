@@ -108,13 +108,10 @@ in
       "wgetrc".text = ''
         hsts-file = ${cacheHome}/wget-hsts
       '';
-    }
-    // lib.attrsets.optionalAttrs pkgs.stdenvNoCC.hostPlatform.isLinux {
-      "environment.d/10-euvlok-xdg.conf".text =
-        lib.strings.concatStringsSep "\n" (
-          lib.attrsets.mapAttrsToList (name: value: "${name}=${value}") xdgSessionVariables
-        )
-        + "\n";
+      "environment.d/10-euvlok-xdg.conf" = lib.modules.mkIf pkgs.stdenvNoCC.hostPlatform.isLinux {
+        generator = lib.generators.toKeyValue { };
+        value = xdgSessionVariables;
+      };
     };
 
     state.files = lib.attrsets.genAttrs' stateDirectories (

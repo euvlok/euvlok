@@ -15,18 +15,19 @@ let
   # entries and values that defer expansion to a shell
   staticSessionVariables = lib.attrsets.filterAttrs (
     _: value:
-    value != null
-    && (builtins.isString value || builtins.isPath value)
+    (lib.strings.isString value || lib.strings.isPath value)
     && !(lib.strings.hasInfix "$" (toString value))
     && !(lib.strings.hasInfix "'" (toString value))
   ) userConfig.environment.sessionVariables;
 
-  launchdSessionVariables = lib.attrsets.mapAttrs (_: toString) staticSessionVariables;
+  launchdSessionVariables = lib.attrsets.intersectAttrs staticSessionVariables config.launchd.user.envVariables;
 in
 {
   config = lib.modules.mkIf hasPrimaryHjem {
     launchd.user = {
-      envVariables = lib.attrsets.mapAttrs (_: lib.modules.mkDefault) launchdSessionVariables;
+      envVariables = lib.attrsets.mapAttrs (
+        _: value: lib.modules.mkDefault (toString value)
+      ) staticSessionVariables;
 
       agents = {
         # launchd.user.envVariables only runs during activation; re-apply on login so GUI
