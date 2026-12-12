@@ -7,7 +7,7 @@
 {
   imports = [
     ./git.nix
-    ./ghostty.nix
+    ./ghostty
     ./mitos.nix
     ./mpv.nix
     ./nixcord.nix
