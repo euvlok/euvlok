@@ -20,7 +20,6 @@ let
     iconPackage = pkgs.kdePackages.breeze-icons;
   };
 
-  easyeffects = pkgs.easyeffects.override { qt6 = pkgs.kdePackages; };
   allPackages =
     homePackages.mkPackages [
       "important"
@@ -59,7 +58,7 @@ in
       age.plugins = [ pkgs.age-plugin-fido2-hmac ];
       defaultSopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml;
     };
-    packages = allPackages ++ [ easyeffects ];
+    packages = allPackages ++ [ pkgs.easyeffects ];
     systemd.services.easyeffects = {
       description = "EasyEffects daemon";
       after = [
@@ -73,8 +72,8 @@ in
       ];
       wantedBy = [ "graphical-session.target" ];
       serviceConfig = {
-        ExecStart = "${lib.meta.getExe easyeffects} --hide-window --service-mode";
-        ExecStop = "${lib.meta.getExe easyeffects} --quit";
+        ExecStart = "${lib.meta.getExe pkgs.easyeffects} --hide-window --service-mode";
+        ExecStop = "${lib.meta.getExe pkgs.easyeffects} --quit";
         KillMode = "mixed";
         Restart = "on-failure";
         RestartSec = 5;

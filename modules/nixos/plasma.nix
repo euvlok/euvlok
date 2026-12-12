@@ -51,11 +51,11 @@ in
     qt.platformTheme = "kde";
     programs.kdeconnect.enable = true;
 
-    nixpkgs.overlays = [
-      (_: prev: {
-        kdePackages = prev.unstable.kdePackages;
-      })
-    ];
+    # nixpkgs.overlays = [
+    #   (_: prev: {
+    #     inherit (prev.unstable) drawy kdePackages;
+    #   })
+    # ];
     services = {
       displayManager.plasma-login-manager.enable = true;
       displayManager.defaultSession = "plasma";

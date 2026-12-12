@@ -7,27 +7,12 @@
   files.".mozilla/native-messaging-hosts".type = "directory";
   xdg.config.files."net.imput.helium/NativeMessagingHosts".type = "directory";
 
-  packages = [
-    pkgs.rbw
-    pkgs.protonmail-bridge
-  ];
+  packages = [ pkgs.rbw ];
   xdg.config.files."rbw/config.json".text = builtins.toJSON {
     email = "ashuramaru@tenjin-dk.com";
     base_url = "https://bitwarden.tenjin-dk.com";
-    lock_timeout = 600;
+    lock_timeout = 300;
     pinentry = lib.meta.getExe pkgs.pinentry-qt;
-  };
-
-  systemd.services.protonmail-bridge = {
-    description = "ProtonMail Bridge";
-    after = [ "graphical-session.target" ];
-    wantedBy = [ "graphical-session.target" ];
-    # Bridge checks for this executable before enabling libsecret
-    path = [ pkgs.gnome-keyring ];
-    serviceConfig = {
-      ExecStart = "${lib.meta.getExe pkgs.protonmail-bridge} --noninteractive";
-      Restart = "always";
-    };
   };
   rum.programs.ghostty = {
     enable = true;

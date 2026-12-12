@@ -21,6 +21,10 @@
       url = "github:v4rakh/ecolinker";
     };
     flatpak-declarative.url = "github:in-a-dil-emma/declarative-flatpak";
+    frame-shell = {
+      inputs.nixpkgs.follows = "users-nixpkgs";
+      url = "github:konsti219/frame-shell";
+    };
     nix-jetbrains-plugins = {
       inputs = {
         flake-compat.follows = "";

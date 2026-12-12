@@ -136,6 +136,8 @@ in
             codexDesktop = inputs.codex-desktop-linux.packages.x86_64-linux.codex-desktop;
           };
           flatpakModule = inputs.flatpak-declarative.nixosModules.default;
+          frameShellModule = inputs.frame-shell.nixosModules.host;
+          frameShellPackages = inputs.frame-shell.packages.x86_64-linux;
         })
       ];
     };

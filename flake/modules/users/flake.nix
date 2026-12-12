@@ -169,6 +169,10 @@
       };
     };
     flatpak-declarative.url = "github:in-a-dil-emma/declarative-flatpak";
+    frame-shell = {
+      url = "github:konsti219/frame-shell";
+      inputs.nixpkgs.follows = "users-nixpkgs";
+    };
     homebrew-cask-source = {
       url = "github:homebrew/homebrew-cask";
       flake = false;

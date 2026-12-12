@@ -388,6 +388,27 @@
         "type": "github"
       }
     },
+    "frame-shell": {
+      "inputs": {
+        "host-monado": "host-monado",
+        "nixpkgs": [
+          "users-nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796825076,
+        "narHash": "sha256-OYUIS0vCZVE6pHe02epUAZrkT+hkhjIIoASseE7ntoY=",
+        "owner": "konsti219",
+        "repo": "frame-shell",
+        "rev": "98ab16960cc6757469c415055d5417fe40c13f47",
+        "type": "github"
+      },
+      "original": {
+        "owner": "konsti219",
+        "repo": "frame-shell",
+        "type": "github"
+      }
+    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -468,6 +489,23 @@
       "original": {
         "owner": "cfergeau",
         "repo": "homebrew-crc",
+        "type": "github"
+      }
+    },
+    "host-monado": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794927050,
+        "narHash": "sha256-+4boTpB/g5E8fvlMHg12DHCi/V/uzIaPe2at7QRFmx4=",
+        "owner": "konsti219",
+        "repo": "frame-monado",
+        "rev": "c9e3351577ab646e142c34cd76a14ef91e263d6f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "konsti219",
+        "ref": "wivrn",
+        "repo": "frame-monado",
         "type": "github"
       }
     },
@@ -592,6 +630,7 @@
         "disko-rpi": "disko-rpi",
         "ecolinker": "ecolinker",
         "flatpak-declarative": "flatpak-declarative",
+        "frame-shell": "frame-shell",
         "homebrew-cask-source": "homebrew-cask-source",
         "homebrew-core-source": "homebrew-core-source",
         "homebrew-crc-source": "homebrew-crc-source",

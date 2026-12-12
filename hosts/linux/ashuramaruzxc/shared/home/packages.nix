@@ -92,8 +92,8 @@ let
         dino
         nextcloud-client
         signal-desktop
+        telegram-desktop
         ;
-      inherit (pkgs.stable) telegram-desktop;
     };
   };
 

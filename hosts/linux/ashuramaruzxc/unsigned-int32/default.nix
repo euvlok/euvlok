@@ -1,5 +1,7 @@
 {
   flatpakModule,
+  frameShellModule,
+  frameShellPackages,
   homeModule,
   sharedModule,
 }:
@@ -33,6 +35,20 @@ _: {
         runWithoutGui = true;
       };
     }
+    frameShellModule
+    (
+      { config, ... }:
+      {
+        services.frame-shell = {
+          enable = true;
+          # Enable NVENC alongside Vulkan encode for the NVIDIA GPU
+          package = frameShellPackages.server.override { cudaSupport = true; };
+          inputUsers = [ "ashuramaru" ];
+          steamPackage = config.programs.steam.package;
+          settings.openvr-compat-path = "${frameShellPackages.xrizer}/lib/xrizer";
+        };
+      }
+    )
     {
       euvlok.nixos = {
         nvidia.enable = true;

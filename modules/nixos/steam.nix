@@ -23,6 +23,9 @@
     programs = {
       steam = {
         enable = true;
+        package = lib.modules.mkIf config.services.pipewire.enable (
+          lib.modules.mkDefault (pkgs.steam.override { extraArgs = "-pipewire"; })
+        );
         extest.enable = true;
         protontricks.enable = true;
         remotePlay.openFirewall = true;
