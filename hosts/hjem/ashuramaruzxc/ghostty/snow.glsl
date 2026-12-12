@@ -2,6 +2,28 @@
 #define Y_IS_DOWN 1
 #endif
 
+#ifndef LINEAR_COLOR
+#define LINEAR_COLOR 0
+#endif
+
+#if LINEAR_COLOR
+vec3 linearToSrgb(vec3 linear) {
+    vec3 clamped = max(linear, vec3(0.0));
+    bvec3 cutoff = lessThanEqual(clamped, vec3(0.0031308));
+    vec3 higher = pow(clamped, vec3(1.0 / 2.4)) * 1.055 - 0.055;
+    vec3 lower = clamped * 12.92;
+    return mix(higher, lower, cutoff);
+}
+
+vec3 srgbToLinear(vec3 srgb) {
+    vec3 clamped = max(srgb, vec3(0.0));
+    bvec3 cutoff = lessThanEqual(clamped, vec3(0.04045));
+    vec3 higher = pow((clamped + 0.055) / 1.055, vec3(2.4));
+    vec3 lower = clamped / 12.92;
+    return mix(higher, lower, cutoff);
+}
+#endif
+
 // Sin-free Dave Hoskins hashes to avoid precision banding on Apple Metal GPUs
 float hash12(vec2 pos) {
     vec3 p3 = fract(vec3(pos.xyx) * 0.1031);
@@ -105,7 +127,12 @@ float frost(vec2 pixel, float scale) {
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec4 terminal = texture(iChannel0, fragCoord / iResolution.xy);
-    float contrast = length(terminal.rgb - iBackgroundColor);
+#if LINEAR_COLOR
+    vec3 terminalSrgb = linearToSrgb(terminal.rgb);
+#else
+    vec3 terminalSrgb = terminal.rgb;
+#endif
+    float contrast = length(terminalSrgb - iBackgroundColor);
     float visibility = 1.0 - smoothstep(0.02, 0.14, contrast);
     if (visibility == 0.0) {
         fragColor = terminal;
@@ -125,5 +152,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float snow = 0.32 * dust + 0.50 * flakes + 0.72 * crystals;
     float effect = min(snow + frost(pixel, scale), 0.85) * visibility;
     vec3 frostColor = vec3(0.88, 0.94, 1.0);
-    fragColor = vec4(mix(terminal.rgb, frostColor, effect), terminal.a);
+    vec3 blended = mix(terminalSrgb, frostColor, effect);
+#if LINEAR_COLOR
+    blended = srgbToLinear(blended);
+#endif
+    fragColor = vec4(blended, terminal.a);
 }

@@ -8,6 +8,7 @@ let
   isDarwin = pkgs.stdenvNoCC.hostPlatform.isDarwin;
   snowShader = pkgs.writeText "ghostty-snow.glsl" ''
     #define Y_IS_DOWN ${if isDarwin then "1" else "0"}
+    #define LINEAR_COLOR ${if isDarwin then "0" else "1"}
     ${lib.strings.fileContents ./snow.glsl}
   '';
 in
