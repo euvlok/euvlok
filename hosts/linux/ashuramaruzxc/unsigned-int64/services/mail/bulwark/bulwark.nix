@@ -41,6 +41,15 @@ let
   ];
 in
 {
+  # Use the build-time plugin registry until Nixpkgs includes PR #561326
+  disabledModules = [ "services/web-apps/bulwark.nix" ];
+  imports = [
+    (builtins.fetchurl {
+      url = "https://raw.githubusercontent.com/NixOS/nixpkgs/be8f5e75645bf3520e9992fa8c797a8aba44980f/nixos/modules/services/web-apps/bulwark.nix";
+      sha256 = "sha256-7oIXkBY1Z/WSS38GZoaM/A0FX/5YXD8lsGDiV5hQKLs=";
+    })
+  ];
+
   services.bulwark = {
     enable = true;
     # Stalwart 1.x needs Bulwark >= 1.18 (Nixpkgs has 1.14.2)
