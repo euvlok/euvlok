@@ -27,11 +27,12 @@ in
           inherit (config.programs.zen-browser) profilesPath;
           profileDir = "${profilesPath}/${config.programs.zen-browser.profiles.default.path}";
           themeDir = "${catppuccinZen}/themes/${toSentenceCase config.catppuccin.flavor}/${toSentenceCase config.catppuccin.accent}";
+          logoFile = "zen-logo-${config.catppuccin.flavor}.svg";
         in
         {
           "${profileDir}/chrome/userChrome.css".source = "${themeDir}/userChrome.css";
           "${profileDir}/chrome/userContent.css".source = "${themeDir}/userContent.css";
-          "${profileDir}/chrome/zen-logo.svg".source = "${themeDir}/zen-logo.svg";
+          "${profileDir}/chrome/${logoFile}".source = "${themeDir}/${logoFile}";
         };
     }
   );
