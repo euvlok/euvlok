@@ -10,6 +10,7 @@ let
     { name, config, ... }:
     let
       definition = catalog.${name} or { };
+      versionMap = definition.versionMap or { };
       displayName = lib.strings.toSentenceCase name;
       jsonType = (pkgs.formats.json { }).type;
       tomlType = (pkgs.formats.toml { }).type;
@@ -65,7 +66,11 @@ let
         };
         version = lib.options.mkOption {
           type = lib.types.nullOr (lib.types.enum (lib.attrsets.attrNames config.versions));
-          default = definition.defaultVersion or null;
+          default =
+            if versionMap == { } then
+              null
+            else
+              lib.lists.last (lib.lists.sort lib.strings.versionOlder (lib.attrsets.attrNames versionMap));
           description = "SDK version to install, or null for no additional SDK";
         };
       };
@@ -74,7 +79,7 @@ let
         packages =
           (definition.packages or [ ])
           ++ lib.lists.optional (config.version != null) config.versions.${config.version};
-        versions = lib.attrsets.mapAttrs (_: lib.modules.mkDefault) (definition.versionMap or { });
+        versions = lib.attrsets.mapAttrs (_: lib.modules.mkDefault) versionMap;
         mitos = {
           languageServers = defaultSettings (definition.mitos.languageServers or { });
           languages = definition.mitos.languages or [ ];

@@ -24,31 +24,6 @@ let
   };
 
   /**
-    Return the highest version key in a non-empty package mapping
-
-    # Inputs
-
-    `mapping`
-    : Non-empty attribute set keyed by Nix-comparable version strings
-
-    # Type
-    ```
-    getLatestVersion :: AttrSet -> String
-    ```
-
-    # Examples
-    :::{.example}
-    ## `getLatestVersion` usage example
-    ```nix
-    getLatestVersion { "9" = null; "10" = null; }
-    => "10"
-    ```
-    :::
-  */
-  getLatestVersion =
-    mapping: lib.lists.last (lib.lists.sort lib.strings.versionOlder (lib.attrsets.attrNames mapping));
-
-  /**
     Configure MitOS to format the current buffer with Prettier
 
     # Inputs
@@ -84,15 +59,12 @@ let
 in
 lib.filesystem.packagesFromDirectoryRecursive {
   directory = ./catalog;
-  callPackage =
-    file: _:
-    import file {
-      inherit
-        pkgs
-        lib
-        versionMappings
-        getLatestVersion
-        prettierFormatter
-        ;
-    };
+  callPackage = lib.customisation.callPackageWith {
+    inherit
+      pkgs
+      lib
+      versionMappings
+      prettierFormatter
+      ;
+  };
 }

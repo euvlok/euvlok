@@ -2,7 +2,6 @@
   lib,
   pkgs,
   versionMappings,
-  getLatestVersion,
   ...
 }:
 {
@@ -15,7 +14,6 @@
       ;
   };
   versionMap = versionMappings.java;
-  defaultVersion = getLatestVersion versionMappings.java;
   zed.extensions = [
     "java"
   ];

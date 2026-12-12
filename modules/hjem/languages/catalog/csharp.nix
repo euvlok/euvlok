@@ -2,7 +2,6 @@
   lib,
   pkgs,
   versionMappings,
-  getLatestVersion,
   ...
 }:
 {
@@ -14,7 +13,6 @@
       ;
   };
   versionMap = versionMappings.dotnet;
-  defaultVersion = getLatestVersion versionMappings.dotnet;
   zed.extensions = [ "csharp" ];
   zed.languages."CSharp" = {
     language_servers = [ "omnisharp" ];
