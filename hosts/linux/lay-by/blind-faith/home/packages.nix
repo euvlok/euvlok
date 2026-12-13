@@ -47,6 +47,7 @@
       thunderbird-bin
       telegram-desktop
       signal-desktop
+      wordcraft
       #freecad
       #libreoffice
       piper

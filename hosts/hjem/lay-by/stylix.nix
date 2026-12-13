@@ -11,16 +11,16 @@ let
   hex = colors.withHashtag;
   inherit (osConfig.stylix) cursor fonts image;
   target = path: stylixInput + ("/modules/" + path);
+  renderTarget =
+    path: extension:
+    colors {
+      template = lib.trivial.readFile (target path);
+      inherit extension;
+    };
   profile = "/etc/profiles/per-user/${config.user}";
   themeName = "adw-gtk3";
-  gtkCss = colors {
-    template = target "gtk/gtk.css.mustache";
-    extension = ".css";
-  };
-  sourceStyle = colors {
-    template = target "gtksourceview/template.xml.mustache";
-    extension = ".xml";
-  };
+  gtkCss = renderTarget "gtk/gtk.css.mustache" ".css";
+  sourceStyle = renderTarget "gtksourceview/template.xml.mustache" ".xml";
   gnomeTheme = pkgs.callPackage (target "gnome/theme.nix") {
     inherit colors;
     inherit (stylixInput) inputs;
@@ -208,14 +208,9 @@ in
     // {
       "gtk-3.0/gtk.css".source = gtkCss;
       "gtk-4.0/gtk.css".source = gtkCss;
-      "Kvantum/Base16Kvantum/Base16Kvantum.kvconfig".source = colors {
-        template = target "qt/kvconfig.mustache";
-        extension = ".kvconfig";
-      };
-      "Kvantum/Base16Kvantum/Base16Kvantum.svg".source = colors {
-        template = target "qt/kvantum.svg.mustache";
-        extension = ".svg";
-      };
+      "Kvantum/Base16Kvantum/Base16Kvantum.kvconfig".source =
+        renderTarget "qt/kvconfig.mustache" ".kvconfig";
+      "Kvantum/Base16Kvantum/Base16Kvantum.svg".source = renderTarget "qt/kvantum.svg.mustache" ".svg";
       "Kvantum/kvantum.kvconfig".text = "[General]\ntheme=Base16Kvantum\n";
       "environment.d/60-qt.conf".text = ''
         QT_QPA_PLATFORMTHEME=qt5ct
@@ -225,10 +220,8 @@ in
       '';
       "qt5ct/qt5ct.conf".text = qtSettings;
       "qt6ct/qt6ct.conf".text = qtSettings;
-      "forge/stylesheet/forge/stylesheet.css".source = colors {
-        template = target "forge/stylesheet.css.mustache";
-        extension = ".css";
-      };
+      "forge/stylesheet/forge/stylesheet.css".source =
+        renderTarget "forge/stylesheet.css.mustache" ".css";
       "gdu/gdu.yaml".text = builtins.toJSON {
         style = {
           selected-row = {
