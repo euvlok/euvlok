@@ -23,9 +23,15 @@ let
     templateRepo = stylixInput.inputs.tinted-zed;
     target = "base16";
   };
+  discordTheme = lib.strings.concatStringsSep "\n" [
+    (import (target "discord/common/theme-header.nix"))
+    (import (target "discord/common/font-theme.nix") fonts)
+    (import (target "discord/common/color-theme.nix") colors)
+  ];
   fishTheme = colors { templateRepo = stylixInput.inputs.base16-fish; };
 in
 {
+  programs.nixcord.config.enabledThemes = [ "stylix.theme.css" ];
   programs.spicetify = spiceTheme.programs.spicetify;
   programs.zen-browser.profiles.default = {
     settings = {
@@ -50,6 +56,10 @@ in
     ui_font_family = fonts.sansSerif.name;
     ui_font_size = fonts.sizes.applications * 4.0 / 3.0;
     theme = "Base16 ${colors.scheme-name}";
+  };
+  xdg.config.files."Vencord/themes/stylix.theme.css" = {
+    text = discordTheme;
+    clobber = true;
   };
   xdg.config.files."zed/themes/stylix.json".source = zedTheme;
   xdg.config.files."fish/conf.d/stylix.fish".text = ''
