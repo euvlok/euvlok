@@ -145,6 +145,17 @@ in
             default_type application/json;
             return 200 '${stalwartAdminOAuthClientJson}';
           '';
+          # Request full admin OAuth scopes for the VPN-origin client
+          "^~ /admin" = {
+            proxyPass = stalwartHttpUpstream;
+            proxyWebsockets = true;
+            extraConfig = ''
+              ${jmapProxyConfig}
+              proxy_set_header Accept-Encoding "";
+              sub_filter '<meta name="oauth-scopes" content="" />' '<meta name="oauth-scopes" content="openid offline_access urn:stalwart:oauth:scope:full" />';
+              sub_filter_once on;
+            '';
+          };
           "/" = {
             proxyPass = stalwartHttpUpstream;
             proxyWebsockets = true;
