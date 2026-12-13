@@ -1,13 +1,32 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
 let
   publicMailDomain = "mail.tenjin-dk.com";
   bulwarkDomain = "mail.tenjin.com";
+  stalwartAdminDomain = "stalwart.tenjin.com";
+  mtaStsMeanrinDomain = "mta-sts.meanrin.cat";
+  mtaStsTenjinDomain = "mta-sts.tenjin-dk.com";
   stalwartHttpUpstream = "http://127.0.0.1:8085";
   bulwarkUpstream = "http://127.0.0.1:${toString config.services.bulwark.port}";
+
+  stalwartAdminOAuthClientJson = lib.strings.toJSON {
+    client_id = "https://${stalwartAdminDomain}/admin/oauth-client.json";
+    client_name = "Stalwart Web Interface";
+    client_uri = "https://stalw.art";
+    logo_uri = "https://${stalwartAdminDomain}/admin/logo.svg";
+    redirect_uris = [ "https://${stalwartAdminDomain}/admin/oauth/callback" ];
+    post_logout_redirect_uris = [ "https://${stalwartAdminDomain}/admin/login" ];
+    token_endpoint_auth_method = "none";
+    grant_types = [
+      "authorization_code"
+      "refresh_token"
+    ];
+    response_types = [ "code" ];
+  };
 
   vpnAccessControl = ''
     allow 127.0.0.1;
@@ -32,6 +51,17 @@ let
   '';
 in
 {
+  sops.secrets.ovh-acme = {
+    mode = "0640";
+    owner = config.users.users.acme.name;
+    group = config.users.users.acme.group;
+  };
+
+  security.acme.certs.${mtaStsMeanrinDomain} = {
+    dnsProvider = "ovh";
+    environmentFile = config.sops.secrets.ovh-acme.path;
+  };
+
   services.nginx = {
     additionalModules = [ pkgs.nginxModules.moreheaders ];
 
@@ -39,10 +69,12 @@ in
       map $http_origin $stalwart_cors_origin {
           default "";
           "https://${bulwarkDomain}" $http_origin;
+          "https://${stalwartAdminDomain}" $http_origin;
       }
       map $http_origin $stalwart_cors_credentials {
           default "";
           "https://${bulwarkDomain}" "true";
+          "https://${stalwartAdminDomain}" "true";
       }
     '';
 
@@ -51,7 +83,7 @@ in
         enableACME = true;
         extraConfig = "client_max_body_size 100m;";
         locations = {
-          # Admin UI stays VPN-only via Unbound split-DNS
+          # Restrict public /admin to VPN; use stalwart.tenjin.com over WireGuard
           "^~ /admin" = {
             proxyPass = stalwartHttpUpstream;
             proxyWebsockets = true;
@@ -66,9 +98,9 @@ in
             extraConfig = ''
               ${jmapProxyConfig}
 
-              set $cors_preflight "$request_method:$stalwart_cors_origin";
-              if ($cors_preflight = "OPTIONS:https://${bulwarkDomain}") {
-                  more_set_headers "Access-Control-Allow-Origin: https://${bulwarkDomain}";
+              set $cors_preflight "$request_method:$stalwart_cors_credentials";
+              if ($cors_preflight = "OPTIONS:true") {
+                  more_set_headers "Access-Control-Allow-Origin: $stalwart_cors_origin";
                   more_set_headers "Access-Control-Allow-Credentials: true";
                   more_set_headers "Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS, PROPFIND, PROPPATCH, MKCOL, COPY, MOVE, REPORT";
                   more_set_headers "Access-Control-Allow-Headers: Authorization, Content-Type, Accept, Origin, X-Requested-With, Depth, If-Match, If-None-Match";
@@ -101,18 +133,47 @@ in
           extraConfig = jmapProxyConfig;
         };
       };
+
+      ${stalwartAdminDomain} = privateTenjinTls // {
+        extraConfig = ''
+          client_max_body_size 100m;
+          ${vpnAccessControl}
+        '';
+        locations = {
+          # Override STALWART_PUBLIC_URL OAuth client metadata for the VPN origin
+          "= /admin/oauth-client.json".extraConfig = ''
+            default_type application/json;
+            return 200 '${stalwartAdminOAuthClientJson}';
+          '';
+          "/" = {
+            proxyPass = stalwartHttpUpstream;
+            proxyWebsockets = true;
+            extraConfig = jmapProxyConfig;
+          };
+        };
+      };
+
+      ${mtaStsMeanrinDomain} = {
+        enableACME = true;
+        locations = {
+          "= /.well-known/mta-sts.txt".proxyPass = stalwartHttpUpstream;
+          "/".return = "404";
+        };
+      };
+
+      ${mtaStsTenjinDomain} = {
+        enableACME = true;
+        locations = {
+          "= /.well-known/mta-sts.txt".proxyPass = stalwartHttpUpstream;
+          "/".return = "404";
+        };
+      };
     };
   };
 
-  # Static single-host zone prevents VPN clients falling back to public AAAA
-  services.unbound.settings.server = {
-    local-zone = [
-      ''"${publicMailDomain}." static''
-    ];
-    local-data = [
-      ''"${bulwarkDomain}. 10800 IN A 172.16.31.1"''
-      ''"${publicMailDomain}. 10800 IN A 172.16.31.1"''
-      ''"${publicMailDomain}. 10800 IN HTTPS 1 . alpn=h3,h2"''
-    ];
-  };
+  # Resolve private mail vhosts to the WireGuard IP inside the tenjin.com zone
+  services.unbound.settings.server.local-data = [
+    ''"${bulwarkDomain}. 10800 IN A 172.16.31.1"''
+    ''"${stalwartAdminDomain}. 10800 IN A 172.16.31.1"''
+  ];
 }

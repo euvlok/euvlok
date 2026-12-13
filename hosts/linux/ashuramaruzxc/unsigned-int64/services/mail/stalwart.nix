@@ -33,7 +33,10 @@ in
     extraGroups = [ config.services.nginx.group ];
   };
 
-  security.acme.certs."mail.tenjin-dk.com".reloadServices = [ "stalwart.service" ];
+  security.acme.certs."mail.tenjin-dk.com" = {
+    extraLegoRenewFlags = [ "--reuse-key" ];
+    reloadServices = [ "stalwart.service" ];
+  };
 
   services.postgresql = {
     ensureDatabases = [ "stalwart" ];
@@ -59,9 +62,13 @@ in
       "local-fs.target"
       "network-online.target"
       "postgresql.service"
+      "unbound.service"
     ];
     requires = [ "postgresql.service" ];
-    wants = [ "network-online.target" ];
+    wants = [
+      "network-online.target"
+      "unbound.service"
+    ];
 
     environment = {
       # Publish https:// in OAuth/JMAP discovery behind nginx
@@ -124,8 +131,9 @@ in
     };
   };
 
-  # TLS only (Hetzner blocks port 25)
+  # Allow inbound SMTP (STARTTLS), SMTPS, and IMAPS
   networking.firewall.allowedTCPPorts = [
+    25
     465
     993
   ];

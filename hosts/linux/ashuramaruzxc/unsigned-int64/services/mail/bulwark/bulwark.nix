@@ -28,7 +28,7 @@ let
       package = bulwark-plugins.impersonation-notice;
       forceEnabled = true;
       config = {
-        returnUrl = "https://mail.tenjin-dk.com/admin";
+        returnUrl = "https://stalwart.tenjin.com/admin";
         returnLabel = "Back to Stalwart Admin";
       };
     }
