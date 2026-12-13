@@ -18,7 +18,7 @@ in
     base16Scheme = ../../../hjem/lay-by/palette.yaml;
     cursor = {
       package = pkgs.kdePackages.breeze;
-      name = "Breeze-Dark";
+      name = "breeze_cursors";
       size = 24;
     };
     fonts = {

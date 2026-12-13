@@ -132,7 +132,7 @@ in
       theme-name = themeName;
       font-name = "${fonts.sansSerif.name} ${toString fonts.sizes.applications}";
       icon-theme-name = "Papirus-Dark";
-      cursor-theme-name = "Breeze-Dark";
+      cursor-theme-name = cursor.name;
       cursor-theme-size = cursor.size;
     };
   };
