@@ -26,6 +26,11 @@
     enableUserSlices = true;
   };
 
+  security.pam.services = {
+    sddm.enableGnomeKeyring = true;
+    sddm-autologin.enableGnomeKeyring = true;
+  };
+
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
       if (action.id == "org.scx.loader.manage-schedulers" && subject.isInGroup("gamemode")) {
@@ -123,6 +128,7 @@
       freeSwapThreshold = 5;
     };
 
+    gnome.gnome-keyring.enable = true;
     gvfs.enable = true;
     tumbler.enable = true;
     dbus.enable = true;
