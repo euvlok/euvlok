@@ -28,10 +28,49 @@ let
     (import (target "discord/common/font-theme.nix") fonts)
     (import (target "discord/common/color-theme.nix") colors)
   ];
+  phoenixTheme = pkgs.writeText "stylix.theme.css" ''
+    /**
+     * @name Stylix
+     * @author Stylix
+     * @version 0.0.0
+     * @description Theme configured via Stylix.
+     * @mode ${if osConfig.stylix.polarity == "light" then "light" else "dark"}
+     **/
+
+    :root {
+      --bg-tertiary: ${hex.base00};
+      --bg-secondary: ${hex.base00};
+      --bg-primary: ${hex.base01};
+      --bg-elevated: ${hex.base02};
+      --accent-color: ${hex.base0D};
+      --text-normal: ${hex.base05};
+      --text-muted: ${hex.base04};
+      --ui-border-color: ${hex.base02};
+
+      --status-positive: ${hex.base0B};
+      --status-warning: ${hex.base0A};
+      --status-danger: ${hex.base08};
+      --text-feedback-positive: ${hex.base0B};
+      --text-feedback-warning: ${hex.base09};
+      --text-feedback-critical: ${hex.base08};
+      --text-feedback-negative: ${hex.base08};
+      --button-danger-background: ${hex.base08};
+      --button-positive-background: ${hex.base0B};
+    }
+  '';
   fishTheme = colors { templateRepo = stylixInput.inputs.base16-fish; };
 in
 {
-  programs.nixcord.config.enabledThemes = [ "stylix.theme.css" ];
+  programs.nixcord = {
+    config.enabledThemes = [ "stylix.theme.css" ];
+    discord.phoenix.sunbird.config = {
+      plugins.desktop-themes = {
+        enable = true;
+        theme = "file:stylix.theme.css";
+      };
+      themes.stylix = phoenixTheme;
+    };
+  };
   programs.spicetify = spiceTheme.programs.spicetify;
   programs.zen-browser.profiles.default = {
     settings = {
