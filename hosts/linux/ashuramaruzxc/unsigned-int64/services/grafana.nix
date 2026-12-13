@@ -68,8 +68,8 @@ in
         log_queries = true;
       };
       smtp = {
-        enable = true;
-        host = "sinope.uberspace.de";
+        enabled = true;
+        host = "mail.tenjin-dk.com:465";
         user = "no-reply@cloud.tenjin-dk.com";
         password = "$__file{${config.sops.secrets.mail.path}}";
         from_address = "no-reply@cloud.tenjin-dk.com";

@@ -30,8 +30,9 @@
       default = {
         auth = true;
         tls = true;
-        port = 587;
-        host = "sinope.uberspace.de";
+        tls_starttls = false;
+        port = 465;
+        host = "mail.tenjin-dk.com";
         from = "no-reply@cloud.tenjin-dk.com";
         user = "no-reply@cloud.tenjin-dk.com";
         passwordeval = "cat ${toString config.sops.secrets.mail.path}";

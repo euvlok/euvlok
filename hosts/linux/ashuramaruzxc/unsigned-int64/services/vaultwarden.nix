@@ -36,9 +36,9 @@
       signupsVerify = true;
       signupsDomainsWhitelist = "tenjin-dk.com, meanrin.cat";
 
-      smtpHost = "sinope.uberspace.de";
-      smtpSecurity = "starttls";
-      smtpPort = 587;
+      smtpHost = "mail.tenjin-dk.com";
+      smtpSecurity = "force_tls";
+      smtpPort = 465;
       smtpAuthMechanism = "Login";
       smtpUsername = "no-reply@cloud.tenjin-dk.com";
       smtpFrom = "no-reply@cloud.tenjin-dk.com";
