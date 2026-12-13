@@ -19,6 +19,8 @@
     "nvidia_modeset"
     "nvidia_drm"
   ];
+  # Wait for early NVIDIA KMS before starting kmscon in the initrd
+  boot.initrd.systemd.services.bootvine.after = [ "systemd-modules-load.service" ];
   boot.kernelModules = [ "ntsync" ];
   # Keep the boot console at DP-1's native width instead of HDMI's narrower width
   boot.kernelParams = [
