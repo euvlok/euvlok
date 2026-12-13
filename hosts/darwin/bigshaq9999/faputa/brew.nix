@@ -20,7 +20,6 @@
       # "element" # halo cringe department?
       ### --- Socials
       ### --- Gayming --- ###
-      "crossover" # Supporting wine project
       "steam" # Gayming
       ### --- Gayming --- ###
       ### --- Graphics --- ###
