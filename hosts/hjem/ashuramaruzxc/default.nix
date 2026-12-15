@@ -8,7 +8,7 @@
     ./ghostty
     ./git.nix
     ./mitos.nix
-    ../shared/nixcord.nix
+    ./nixcord
     ./ssh.nix
     ./starship.nix
     ./zed.nix

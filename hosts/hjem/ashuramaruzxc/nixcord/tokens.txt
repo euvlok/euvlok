@@ -1,0 +1,144 @@
+# Join columns with hyphens. Commas list alternatives within a column. Read colors
+# left to right, repeating the sequence for each group of tokens. A slash
+# separates light and dark colors. Use @ for opacity and +/- for HSL lightness,
+# both in percentage points.
+
+# Surfaces
+app-frame background,border = crust-2 surface0
+background accent,brand,secondary-alt,voice-muted = surface1 brand base-1 red@15
+background app-launcher card,row default = surface2@15
+background base-low,base-lower,base-lowest,code,code-addition,code-deletion = base-1 mantle crust base green@15 red@15
+background-feedback critical,info,positive,warning,notification = red@15 sky@15 green@15 yellow@15 red
+background-feedback-mod critical,info,positive,warning = red@10 sky@10 green@10 yellow@10
+background-mod muted,normal,subtle,strong = surface2@5 surface2@15 surface2@25 surface2@45
+background-scrim,background-scrim-lightbox,context-menu-backdrop-background,overlay-backdrop-lightbox = crust@72 crust@92
+background-surface high,higher,highest = base surface0-3 surface0
+background-tile-gradient-pink start,end = pink@30 mauve@30
+bg-surface-raised,channeltextarea-background,panel-bg,tab-bar-background = mantle
+blur-fallback,theme-locked-blur-fallback,blur-fallback-pressed = mantle@96 mantle@96 crust@96
+channel-background-default,home-background,modal-background,modal-footer-background = base
+custom-status-bubble-bg,embed-background,embed-background-alternate = crust surface0 mantle
+gradient-progress-pill-background,spine-default,thread-channel-spine = surface2
+guild folder-background,notifications-bottom-sheet-pill-background,profile-banner-background-default = mantle mantle surface0
+stage-card-pill-bg,standalone-channel-content-background,standalone-channel-header-border = surface2@25 base crust
+border focus,muted,normal,strong,subtle,voice-muted = brand surface0 crust mantle base red@20
+border,icon feedback critical,info,positive,warning = red sky green yellow
+inlinenotice-border critical,info,positive,warning = red@55 sky@55 green@55 yellow@45
+card background-default,border-default,primary-pressed-bg = surface0 surface0 surface1
+card-muted bg,pressed-bg = surface2@15 surface2@25
+card-secondary background-default,background-active,bg,pressed-bg = mantle surface0 mantle surface0
+
+# Text and icons
+black,white,app-message-embed-secondary-text,channel-text-area-placeholder = text/crust crust/text text@70 text@50
+channel-icon,channels-default,icon-muted,redesign-channel-name-muted-text = subtext0-5
+content-inventory media-seekbar-container,overlay-text-primary,overlay-text-secondary = subtext1@24 text@85 text@70
+icon,text brand,default,invert,link,strong,subtle = brand text crust blue text subtext1
+icon,text overlay dark,light = text/crust crust/text
+icon,text status dnd,idle,offline,online = red yellow subtext1 green
+icon,text voice connected,disconnected,speaking = green red green
+icon feedback-notification,transparent,voice-muted = red transparent red
+interactive-accent-background default,hover,active,selected = surface2@25 brand brand-12.5 brand
+interactive-background default,hover,active,selected = surface2@8 overlay2@15 text@17 overlay0@20
+interactive icon,text default,hover,active = text
+interactive-muted,textbox-markdown-syntax,text-muted = overlay0 overlay0 subtext0
+logo-primary,navigator-header-tint,redesign-channel-name-text,text-code,text-code-variable = text
+messages-item-channel-text-default,premium-nitro-pink-text,redesign-activity-card-badge-icon = subtext1 pink subtext0
+steam-review-text mixed,negative,positive = yellow red blue
+text-feedback,notice-background critical,info,positive,warning = red blue green yellow
+
+# Chat
+chat background,background-default,banner-bg,border,text-muted = base base mantle crust subtext0
+chat,redesign-chat,share-chat input-background = mantle
+chat-input action-button-background,action-button-icon-default-tint,action-icon-active-tint = transparent subtext1 text
+chat-input icon-default-tint,send-button-active-background,send-button-icon-active-tint = subtext1 brand crust
+chat-swipe-to-reply background,gradient-background = mantle crust@20
+keyword-highlight-background,mention-background,mention-foreground,message-background-hover = brand@20 brand@30 brand crust@30
+message automod,highlight,mentioned background default,hover = rosewater@5 rosewater@10  brand@8 brand@6  yellow@10 yellow@8
+polls normal-image-background,victor-fill,voted-fill = mantle green@20 brand@20
+reaction-background default,hover,active,reacted-default,reacted-hover = surface2@25 surface2@35 surface2@45 brand@30 brand@38
+reaction border,text default,hover,active,reacted-default = surface0 surface1 surface2 brand  subtext1 text text brand
+spoiler hidden-background,hidden-background-hover,revealed-background = surface2 surface2+5 surface0
+
+# Inputs
+activity-timebar-progress-background,checkbox-icon-active,radio-thumb-background-active = brand crust crust
+checkbox,radio background,border default,hover,active = crust mantle brand-12.5  overlay0 overlay1 brand-12.5
+checkbox,radio background,border selected default,hover = brand brand-7.5
+datepicker-range-background default,hover = brand@40 brand@60
+input background-default,background-error-default,icon-default,placeholder-text-default = crust red@8 subtext1 subtext1
+input-border default,hover,active,error-default,readonly = overlay0 overlay1 brand red surface0
+input-text default,error-default = text
+progressbar,slider indicator-background,track-background = brand surface1  brand surface2
+radio-foreground default,hover,active = crust mantle brand
+redesign-input-control active-bg,selected = mantle brand
+scrollbar auto,auto-scrollbar-color,thin thumb,track = brand crust  brand crust  brand transparent
+switch background,border default,hover,selected-default,selected-hover = surface2 surface1 brand brand-10
+switch-background-active,switch-thumb-background-default,switch-thumb-background-selected-default = brand-12.5 crust/text crust
+switch-thumb-icon active,default = brand surface2
+tab-label-text-default,tab-label-text-focused,tabs-indicator-default,tabs-indicator-overlay = subtext1 text brand text
+tablerow background-default,background-pressed,icon-color-default = surface2@10 surface2@25 text
+
+# Buttons
+button danger-background-disabled,outline-primary-text = red@50 text
+button-outline-brand background-hover,border-active = brand-2.5
+control-brand foreground,foreground-new = brand
+control-connected background,border default,hover,active = green green-5 green-7.5  green green-2.5 green-2.5
+control connected,expressive,primary,overlay-primary icon,text default,hover,active = crust
+control-critical-primary background,border default,hover,active = red red-5 red-10
+control-critical-primary icon,text default,hover,active = base
+control-critical-secondary background,border default,hover,active = transparent red-2.5 red-5  red red-2.5 red-2.5
+control-critical-secondary icon,text default,hover,active = red base base  text base base
+control expressive,primary background,border default,hover,active = brand brand-7.5 brand-12.5
+control-icon-only background,border hover,active = surface2@25 surface2@45  surface2@15 surface2@25
+control-icon-only-icon default,hover,active = subtext1 text text
+control-overlay-primary background,border default,hover,active = text subtext1 subtext0  crust@12 crust@12 crust@12
+control-overlay-secondary background,border default,hover,active = crust@56 crust@64 crust@56  surface2@15 surface2@25 surface2@25
+control overlay-secondary,secondary icon,text default,hover,active = text
+control-secondary background,border default,hover,active = surface1 surface1-5 surface1-7.5  surface0 surface0 surface0
+redesign-button-premium-primary pink-for-gradient,purple-for-gradient,purple-for-gradient-2 = pink mauve flamingo
+redesign button-premium-primary,image-button pressed-background = crust@15
+redesign-button-tertiary background,pressed-background,text,pressed-text = transparent surface2@45 text subtext1
+togglebutton-background selected,selected-hover,selected-active = brand@16 brand@24 surface2@45
+togglebutton-border active,selected = brand@84 brand
+togglebutton-critical background-selected,background-selected-hover,border-active = red@15 red@20 red@35
+togglebutton-critical-icon default,hover,active,selected,selected-hover = text text red red red
+togglebutton icon,icon-only-icon default,hover,active,selected,selected-hover = text
+
+# Badges and status
+badge common,inverted,secondary background,border,text = surface1 overlay0 subtext1  text text crust  surface0 surface0 text
+badge critical,notification background,border,text = red crust@8 crust
+badge epic,mythic,rare background,text = mauve@24 mauve  peach@24 peach  blue@24 blue
+badge epic,mythic,rare border-gradient start,end = pink mauve  yellow peach  blue sapphire
+badge expressive,primary background,border,text = brand brand crust
+badge-premium background-gradient-start,background-gradient-mid,background-gradient-end,text = mauve pink flamingo crust
+badge success,warning background,border,text = green crust@8 crust  yellow crust@8 crust
+chip blurple,green,red dark,light background,text = brand@25 brand brand crust  green@25 green green crust  red@25 red red crust
+chip-gray dark,medium,light background,text = surface0 text  surface1 text  surface2 text
+chip orange,yellow light background,text = peach crust  yellow crust
+notice-text critical,info,positive,warning = crust
+status danger,online,speaking,positive,positive-background,positive-text = red green green green green base
+status warning,warning-background,warning-text = yellow yellow base
+toast critical,success background,border = red@20 red  green@20 green
+
+# Profiles and voice
+profile-gradient note-background,overlay,overlay-synced-with-user-theme = crust@30 crust@60 crust@80
+profile-gradient role-pill-background,role-pill-border,section-box = mantle@50 surface2@30 crust@45
+user-profile about-me-heading-text,activity-toolbar-background,background-hover,border = text surface0 surface2@25 surface0
+user-profile container-background,gradient-background,note-background-focus = surface2@20 crust crust
+user-profile overlay-background,overlay-background-hover,toolbar-background,toolbar-border = mantle surface0 surface0 surface1
+voice-channel-user-limit accent-background,background,icon,text = surface0 mantle subtext1 subtext1
+voice-video-video-tile background,blur-fallback = crust@40 mantle@48
+
+# Syntax highlighting and ANSI
+ansi,ansi-bright blue,cyan,green,magenta,red,yellow = blue teal green pink red yellow
+ansi,ansi-bright black,white = subtext1/surface1 surface2/subtext1  subtext0/surface2 surface1/subtext0
+text-code addition,attribute,builtin,bullet,comment,decorator = green blue red teal overlay2 peach
+text-code deletion,error,escape,keyword,link,namespace = red red green mauve sapphire yellow
+text-code number,operator,property,regexp,section,string,tag,title,type = peach sky teal pink blue green teal blue yellow
+
+# Charts and gradients
+chart brand,negative,neutral,positive = brand red overlay1 green
+chart-categorical 1,2,3,4,5,6,7,8,9,10 = brand peach mauve teal green pink yellow red blue maroon
+creator-revenue icon-gradient-start,icon-gradient-end,info-box-background,info-box-border = teal sapphire teal@12 teal
+creator-revenue locked-channel-icon,progress-bar = teal
+global-banner-nitro start,middle,end,icon,text = pink mauve blue crust crust
+nitro,standard tab-gradient center,inner-ring,outer-ring = pink mauve@50 mauve@0  brand brand@50 brand@0
