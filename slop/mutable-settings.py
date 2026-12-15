@@ -48,6 +48,10 @@ def merge(dynamic, static, operation):
             if entry.get("path") not in paths
         ] + static["entries"]
     else:
+        if operation == "omp" and dynamic:
+            # Preserve the entire selection, including roles a preset deliberately omits.
+            static.pop("modelRoles", None)
+            static.pop("defaultThinkingLevel", None)
         update(dynamic, static)
         if operation == "codex":
             # Codex rejects MCP entries containing a mixture of transports

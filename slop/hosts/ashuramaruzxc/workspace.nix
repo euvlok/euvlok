@@ -81,12 +81,84 @@ let
         ' "$defaults" > "$out/text-light.json"
       '';
   inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  neon = "google-ai-ultra/gemini-4-neon";
+  astra = "openai-codex/gpt-6.3-astra";
+  deepSeekId = "deepseek-v4.1-flash-1214";
+  deepSeek = "openrouter/deepseek/${deepSeekId}";
+  deepSeekLow = "${deepSeek}:low";
+  deepSeekMax = "${deepSeek}:max";
+  passageJudge = "openrouter/liquid/d1.3-ultra";
   sharedUtilityRoles = {
-    commit = "openrouter/deepseek/deepseek-v4.1-flash-1214:low";
-    tiny = "openrouter/deepseek/deepseek-v4.1-flash-1214:low";
-    widget = "openrouter/deepseek/deepseek-v4.1-flash-1214:low";
-    judge = "openrouter/cloudflare/clef2";
+    smol = deepSeekMax;
+    commit = deepSeekLow;
+    tiny = deepSeekLow;
+    widget = deepSeekLow;
+    judge = "openrouter/typesafe/jev-1.14";
+    web = "web/parallel";
+    image = "openai-codex/gpt-image-2";
+    dictation = "local/fluid-speech-pro";
+    speech = "local/phonon-31m";
   };
+  modelPresets = {
+    balanced = {
+      defaultThinkingLevel = "high";
+      modelRoles = sharedUtilityRoles // {
+        default = "${neon}:high";
+        task = "${neon}:high";
+        slow = "${astra}:xhigh";
+        plan = "${astra}:high";
+        advisor = "${astra}:high";
+        vision = "${neon}:high";
+      };
+    };
+    deep = {
+      defaultThinkingLevel = "xhigh";
+      modelRoles = sharedUtilityRoles // {
+        default = "${astra}:xhigh";
+        task = "${neon}:xhigh";
+        slow = "${astra}:xhigh";
+        plan = "${neon}:xhigh";
+        advisor = "${neon}:high";
+        vision = "${astra}:xhigh";
+      };
+    };
+    codex = {
+      defaultThinkingLevel = "high";
+      modelRoles = sharedUtilityRoles // {
+        default = "${astra}:high";
+        task = "${astra}:high";
+        slow = "${astra}:xhigh";
+        plan = "${astra}:xhigh";
+        advisor = "${neon}:high";
+        vision = "${astra}:high";
+      };
+    };
+    frugal = {
+      defaultThinkingLevel = "max";
+      modelRoles = sharedUtilityRoles // {
+        default = deepSeekMax;
+        task = deepSeekMax;
+        slow = "${neon}:xhigh";
+        plan = "${neon}:high";
+        advisor = deepSeekMax;
+        vision = deepSeekMax;
+      };
+    };
+  };
+  chatFallbacks = [
+    "${neon}:high"
+    "${astra}:high"
+    deepSeekMax
+  ];
+  reasoningFallbacks = [
+    "${neon}:xhigh"
+    "${astra}:xhigh"
+    deepSeekMax
+  ];
+  utilityFallbacks = [
+    "${neon}:low"
+    "${astra}:low"
+  ];
   readOnlyDocsMcp = [
     "context7"
     "nixos"
@@ -95,6 +167,10 @@ let
   settings = import "${ai}/config/settings/settings.nix" {
     inherit lib;
     ghidra = ghidra-suite;
+    overrides.".omp/agent/mcp.json".mcpServers.forgejo = {
+      startup = "manual";
+      shutdown = "agent_end";
+    };
     overrides.".omp/agent/config.yml" = {
       theme = {
         dark = "text-dark";
@@ -142,116 +218,27 @@ let
         "default"
         "slow"
       ];
-      modelRoles = sharedUtilityRoles // {
-        smol = "openrouter/deepseek/deepseek-v4.1-flash-1214:low";
-        task = "google-ai-ultra/gemini-4-neon:high";
-        slow = "openai-codex/gpt-6.3-astra:high";
-        plan = "openai-codex/gpt-6.3-astra:high";
-        advisor = "google-ai-ultra/gemini-4-neon:medium";
-        vision = "google-ai-ultra/gemini-4-neon:medium";
-      };
-      modelPresets = {
-        balanced = {
-          defaultThinkingLevel = "high";
-          modelRoles = sharedUtilityRoles // {
-            default = "google-ai-ultra/gemini-4-neon:high";
-            smol = "openrouter/deepseek/deepseek-v4.1-flash-1214:high";
-            task = "google-ai-ultra/gemini-4-neon";
-            slow = "openai-codex/gpt-6.3-astra:high";
-            plan = "openai-codex/gpt-6.3-astra:high";
-            advisor = "google-ai-ultra/gemini-4-neon:medium";
-            vision = "google-ai-ultra/gemini-4-neon:medium";
-          };
-        };
-        deep = {
-          defaultThinkingLevel = "xhigh";
-          modelRoles = sharedUtilityRoles // {
-            default = "openai-codex/gpt-6.3-astra:xhigh";
-            smol = "openrouter/deepseek/deepseek-v4.1-flash-1214:max";
-            task = "google-ai-ultra/gemini-4-neon:xhigh";
-            slow = "openai-codex/gpt-6.3-astra:xhigh";
-            plan = "google-ai-ultra/gemini-4-neon:xhigh";
-            advisor = "google-ai-ultra/gemini-4-neon:high";
-            vision = "google-ai-ultra/gemini-4-neon:high";
-          };
-        };
-        codex = {
-          defaultThinkingLevel = "high";
-          modelRoles = sharedUtilityRoles // {
-            default = "openai-codex/gpt-6.3-astra:high";
-            smol = "openrouter/deepseek/deepseek-v4.1-flash-1214:high";
-            task = "openai-codex/gpt-6.3-astra:high";
-            slow = "openai-codex/gpt-6.3-astra:xhigh";
-            plan = "openai-codex/gpt-6.3-astra:xhigh";
-            advisor = "google-ai-ultra/gemini-4-neon:high";
-            vision = "google-ai-ultra/gemini-4-neon:high";
-          };
-        };
-        frugal = {
-          defaultThinkingLevel = "high";
-          modelRoles = sharedUtilityRoles // {
-            default = "openrouter/deepseek/deepseek-v4.1-flash-1214:max";
-            smol = "openrouter/deepseek/deepseek-v4.1-flash-1214:low";
-            task = "openrouter/deepseek/deepseek-v4.1-flash-1214:max";
-            slow = "google-ai-ultra/gemini-4-neon:xhigh";
-            plan = "google-ai-ultra/gemini-4-neon:xhigh";
-            advisor = "openrouter/deepseek/deepseek-v4.1-flash-1214:max";
-            vision = "openrouter/deepseek/deepseek-v4.1-flash-1214:low";
-          };
-        };
-      };
+      inherit modelPresets;
+      inherit (modelPresets.balanced) defaultThinkingLevel modelRoles;
       retry = {
         usageAwareFallback = true;
         fallbackChains = {
-          default = [
-            "openai-codex/gpt-6.2-sol:high"
-            "google-ai-ultra/gemini-4-neon:high"
-            "openai-codex/gpt-6.3-astra:high"
-            "openrouter/deepseek/deepseek-v4.1-flash-1214:high"
-          ];
-          slow = [
-            "google-ai-ultra/gemini-4-neon:xhigh"
-            "google-ai-ultra/gemini-4-carbon:high"
-          ];
-          plan = [
-            "google-ai-ultra/gemini-4-neon:xhigh"
-            "google-ai-ultra/gemini-4-carbon:xhigh"
-            "openai-codex/gpt-6.3-astra:high"
-          ];
-          task = [
-            "google-ai-ultra/gemini-4-neon:high"
-            "openrouter/deepseek/deepseek-v4.1-flash-1214:max"
-          ];
+          default = chatFallbacks;
+          slow = reasoningFallbacks;
+          plan = reasoningFallbacks;
+          task = chatFallbacks;
           smol = [
-            "openrouter/qwen/qwen4-35b-a3b:low"
-            "openai-codex/gpt-6-luna:low"
-            "google-ai-ultra/gemini-3.5-flash-lite:minimal"
+            "${neon}:high"
+            "${astra}:high"
           ];
-          advisor = [
-            "google-ai-ultra/gemini-4-neon:medium"
-            "openai-codex/gpt-6.3-astra:medium"
-            "openrouter/deepseek/deepseek-v4.1-flash-1214:high"
-          ];
-          vision = [
-            "openai-codex/gpt-6.2-sol:medium"
-            "google-ai-ultra/gemini-4-carbon:medium"
-            "openrouter/deepseek/deepseek-v4.1-flash-1214:low"
-          ];
-          commit = [
-            "openrouter/qwen/qwen4-35b-a3b:low"
-            "openai-codex/gpt-6-luna:low"
-          ];
-          tiny = [
-            "openrouter/qwen/qwen4-35b-a3b:low"
-            "google-ai-ultra/gemini-3.5-flash-lite:minimal"
-          ];
-          widget = [
-            "openrouter/qwen/qwen4-35b-a3b:low"
-            "openai-codex/gpt-6-luna:low"
-          ];
+          advisor = chatFallbacks;
+          vision = chatFallbacks;
+          commit = utilityFallbacks;
+          tiny = utilityFallbacks;
+          widget = utilityFallbacks;
           judge = [
-            "openrouter/liquid/d1.3-ultra"
-            "openrouter/perplexity/pplx-decider-v1.3:free"
+            passageJudge
+            "openrouter/cloudflare/clef-2"
             "openrouter/typesafe/jev-1.13"
           ];
           web = [
@@ -268,10 +255,10 @@ let
       providers.openaiLiveSteering = true;
       edit = {
         mode = "magic";
-        magic.model = "@smol";
+        magic.model = deepSeekLow;
         autoRepair.enabled = true;
       };
-      find.verifyModel = "openrouter/liquid/d1.3-ultra";
+      find.verifyModel = passageJudge;
       prewalk = {
         auto = "suggest";
         from = "@slow";
@@ -292,7 +279,7 @@ let
         isolation.enabled = true;
         agentModelOverrides = {
           scout = "@smol";
-          sonic = "@smol";
+          sonic = deepSeekLow;
           task = "@task";
           reviewer = "@slow";
           security-reviewer = "@slow";
@@ -304,7 +291,7 @@ let
           sonic = "none";
         };
         maxEffortByModel = {
-          "deepseek-v4.1-flash-1214" = "high";
+          ${deepSeekId} = "max";
           "gpt-6-luna" = "high";
           "gpt-6.1-terra" = "xhigh";
           "gemini-3.5-flash-lite" = "medium";
@@ -319,12 +306,7 @@ let
       spelling.autocomplete = "apple";
     };
   };
-  ompConfig = settings.".omp/agent/config.yml".settings // {
-    # Preserve interactive `/model` selections across Nix activations
-    modelRoles = lib.attrsets.filterAttrs (
-      role: _: role != "default"
-    ) settings.".omp/agent/config.yml".settings.modelRoles;
-  };
+  ompConfig = settings.".omp/agent/config.yml";
   deepSeekProviders = [
     "cloudflare"
     "crusoe"
@@ -332,7 +314,7 @@ let
     "inference-net"
   ];
   ompModels = {
-    providers.openrouter.modelOverrides."deepseek/deepseek-v4.1-flash-1214".compat.openRouterRouting = {
+    providers.openrouter.modelOverrides."deepseek/${deepSeekId}".compat.openRouterRouting = {
       only = deepSeekProviders;
       order = deepSeekProviders;
     };
@@ -418,7 +400,12 @@ in
             }
           );
       euvlok.home.activation = lib.strings.concatStringsSep "\n" [
-        (merge ".omp/agent/config.yml" ompConfig)
+        (mutableSettings {
+          path = "${config.directory}/.omp/agent/config.yml";
+          inherit (ompConfig) format;
+          operation = "omp";
+          value = ompConfig.settings;
+        })
         (merge ".omp/agent/keybindings.yml" settings.".omp/agent/keybindings.yml".settings)
         (merge ".omp/agent/mcp.json" omp.mcp)
         (mutableSettings {
