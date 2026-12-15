@@ -6,11 +6,26 @@
   ...
 }:
 let
+  inherit (import ../lib.nix)
+    askSystemCommands
+    askVcsCommands
+    mkAntigravityDenyRules
+    mkSettingsDefaults
+    posixEnvType
+    ;
   cfg = config.euvlok.home.antigravity-hub;
   inherit (pkgs.stdenvNoCC.hostPlatform) isDarwin isLinux;
   isNvidia = isLinux && (osConfig.euvlok.nixos.nvidia.enable or false);
+  defaultAskRules = lib.lists.map (command: "command(${command})") (
+    askSystemCommands ++ askVcsCommands
+  );
+  defaultDenyRules = mkAntigravityDenyRules {
+    inherit isDarwin isLinux;
+    inherit (config) directory;
+  };
 
   mainProgram = cfg.package.meta.mainProgram or "antigravity";
+  environment = lib.attrsets.filterAttrs (_: value: value != null) cfg.environment;
 
   defaultEnableFeatures = [
     "ForceEnableWebGpuInterop"
@@ -58,6 +73,13 @@ let
       "--unset"
       "NIXOS_OZONE_WL"
     ]
+    ++ lib.lists.concatLists (
+      lib.attrsets.mapAttrsToList (name: value: [
+        "--set"
+        name
+        value
+      ]) environment
+    )
     ++ lib.lists.concatMap (flag: [
       "--add-flag"
       flag
@@ -116,6 +138,16 @@ in
       default = [ ];
       description = "Additional command-line flags appended to the Antigravity Hub launcher.";
     };
+
+    environment = lib.options.mkOption {
+      type = posixEnvType lib;
+      default = { };
+      description = ''
+        Environment variables exported by the Antigravity Hub launcher. Names
+        must be valid shell identifiers; null omits a default without removing
+        an inherited value.
+      '';
+    };
   };
 
   config = lib.modules.mkIf cfg.enable {
@@ -126,6 +158,18 @@ in
       }
     ];
 
+    programs.antigravity = {
+      enable = true;
+      config.userSettings = mkSettingsDefaults lib {
+        autoExecutionPolicy = "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER";
+        enableTerminalSandbox = false;
+        globalPermissionGrants = {
+          ask = defaultAskRules;
+          deny = defaultDenyRules;
+        };
+        permissionPreset = "AGENT_PERMISSION_PRESET_TURBO";
+      };
+    };
     packages = [ wrappedPackage ];
   };
 }

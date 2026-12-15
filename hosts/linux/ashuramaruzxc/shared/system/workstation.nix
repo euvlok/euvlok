@@ -47,9 +47,17 @@
   };
 
   fonts.fontconfig.defaultFonts = {
-    monospace = [ "Hack Nerd Font Mono" ];
-    sansSerif = [ "Noto Nerd Font" ];
-    serif = [ "Noto Nerd Font" ];
+    monospace = [ "Maple Mono NF CN" ];
+    sansSerif = [
+      "Atkinson Hyperlegible Next"
+      "Noto Sans"
+      "Noto Sans CJK JP"
+    ];
+    serif = [
+      "Noto Nerd Font"
+      "Noto Serif"
+      "Noto Serif CJK JP"
+    ];
     emoji = [ "Noto Color Emoji" ];
   };
 }

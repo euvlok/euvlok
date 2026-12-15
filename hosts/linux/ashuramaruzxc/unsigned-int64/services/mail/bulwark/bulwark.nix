@@ -13,12 +13,12 @@ let
     {
       package = bulwark-plugins.external-link-warning;
       forceEnabled = true;
-      config.trustedDomains = "tenjin-dk.com, tenjin.com";
+      config.trustedDomains = "tenjin-dk.com, tenjin.com, meanrin.cat";
     }
     {
       package = bulwark-plugins.external-mail-warning;
       forceEnabled = true;
-      config.safeDomains = "tenjin-dk.com, tenjin.com";
+      config.safeDomains = "tenjin-dk.com, tenjin.com, meanrin.cat";
     }
     {
       package = bulwark-plugins.spam-score;

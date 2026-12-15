@@ -11,6 +11,8 @@ let
   colors = palette.${cfg.flavor}.colors;
 in
 {
+  imports = [ ./hub-theme.nix ];
+
   options.catppuccin.antigravity-cli = {
     enable = lib.options.mkEnableOption "Catppuccin for Antigravity CLI" // {
       default = config.catppuccin.autoEnable;

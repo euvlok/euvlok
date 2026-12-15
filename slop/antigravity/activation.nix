@@ -5,18 +5,17 @@
   ...
 }:
 let
-  inherit (import ../lib.nix) askSystemCommands askVcsCommands mkSettingsDefaults;
+  inherit (import ../lib.nix)
+    askSystemCommands
+    askVcsCommands
+    mkAntigravityDenyRules
+    mkSettingsDefaults
+    ;
+  inherit (pkgs.stdenvNoCC.hostPlatform) isDarwin isLinux;
   cfg = config.euvlok.home.antigravity-cli;
   app = config.programs.antigravity-cli;
   mergeSettings = import ../mutable-settings.nix { inherit lib pkgs; };
   jsonFormat = pkgs.formats.json { };
-
-  # Register the managed skills directory without replacing other collections
-  hasManagedSkills = app.skills != { } || app.commands != { };
-  skillsEntryPath = "~/.gemini/antigravity-cli/skills";
-  skillsManifest = {
-    entries = [ { path = skillsEntryPath; } ];
-  };
 
   hasKeybindings = cfg.keybindings != { };
 
@@ -81,10 +80,10 @@ in
     euvlok.home.antigravity-cli = {
       defaultPermissions = mkSettingsDefaults lib {
         ask = lib.lists.map (command: "command(${command})") defaultAskCommands;
-        deny = [
-          "read_file(.env)"
-          "read_file(${config.directory}/.ssh)"
-        ];
+        deny = mkAntigravityDenyRules {
+          inherit isDarwin isLinux;
+          inherit (config) directory;
+        };
       };
       keybindings = lib.modules.mkMerge [
         (mkSettingsDefaults lib {
@@ -106,31 +105,23 @@ in
           deny = lib.modules.mkDefault effectiveDefaultPermissions.deny;
         };
 
-    euvlok.home.activation = lib.mkIf app.mutableSettings (
-      lib.mkAfter (
-        lib.concatLines (
-          lib.optional hasManagedSkills (mergeSettings {
-            path = "${config.directory}/.gemini/config/skills.json";
-            operation = "skills";
-            value = skillsManifest;
-          })
-          ++ lib.optional (hasDefaultPermissions && !hasExplicitPermissions) (mergeSettings {
+    euvlok.home.activation = lib.modules.mkIf app.mutableSettings (
+      lib.modules.mkAfter (
+        lib.strings.concatLines (
+          lib.lists.optional (hasDefaultPermissions && !hasExplicitPermissions) (mergeSettings {
             path = "${config.directory}/.gemini/antigravity-cli/settings.json";
             operation = "permissions";
             value = effectiveDefaultPermissions;
           })
-          ++ lib.optional hasKeybindings (mergeSettings {
+          ++ lib.lists.optional hasKeybindings (mergeSettings {
             path = "${config.directory}/.gemini/antigravity-cli/keybindings.json";
             value = cfg.keybindings;
           })
         )
       )
     );
-    files = lib.mkIf (!app.mutableSettings) {
-      ".gemini/config/skills.json" = lib.mkIf hasManagedSkills {
-        source = jsonFormat.generate "antigravity-cli-skills.json" skillsManifest;
-      };
-      ".gemini/antigravity-cli/keybindings.json" = lib.mkIf hasKeybindings {
+    files = lib.modules.mkIf (!app.mutableSettings) {
+      ".gemini/antigravity-cli/keybindings.json" = lib.modules.mkIf hasKeybindings {
         source = jsonFormat.generate "antigravity-cli-keybindings.json" cfg.keybindings;
       };
     };

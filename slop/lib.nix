@@ -27,6 +27,95 @@ let
   ];
 
   /**
+    Build Antigravity `deny` permission rules for credential files, browser and
+    keychain stores, and destructive shell commands.
+
+    `read_file(...)` denies both read and write in Antigravity's permission
+    engine.
+  */
+  mkAntigravityDenyRules =
+    {
+      directory,
+      isDarwin ? false,
+      isLinux ? false,
+    }:
+    let
+      workspaceEnvFiles = [
+        ".env"
+        ".env.local"
+        ".env.development"
+        ".env.development.local"
+        ".env.production"
+        ".env.production.local"
+        ".env.test"
+        ".env.test.local"
+      ];
+      credentialPaths = [
+        "${directory}/.ssh"
+        "${directory}/.gnupg"
+        "${directory}/.aws"
+        "${directory}/.kube"
+        "${directory}/.netrc"
+        "${directory}/.git-credentials"
+        "${directory}/.npmrc"
+        "${directory}/.pypirc"
+        "${directory}/.docker/config.json"
+        "${directory}/.config/gh"
+        "${directory}/.config/glab-cli"
+        "${directory}/.config/rbw"
+        "${directory}/.config/sops"
+      ];
+      darwinSecretPaths =
+        if isDarwin then
+          [
+            "${directory}/Library/Keychains"
+            "${directory}/Library/Cookies"
+            "${directory}/Library/Safari"
+            "${directory}/Library/Application Support/Bitwarden"
+            "${directory}/Library/Application Support/rbw"
+            "${directory}/Library/Application Support/BraveSoftware"
+            "${directory}/Library/Application Support/Chromium"
+            "${directory}/Library/Application Support/Firefox"
+            "${directory}/Library/Application Support/Google/Chrome"
+            "${directory}/Library/Application Support/Vivaldi"
+            "${directory}/Library/Application Support/Zen"
+            "${directory}/Library/Application Support/com.operasoftware.Opera"
+            "${directory}/Library/Application Support/net.imput.helium"
+          ]
+        else
+          [ ];
+      linuxSecretPaths =
+        if isLinux then
+          [
+            "${directory}/.local/share/keyrings"
+            "${directory}/.mozilla/firefox"
+            "${directory}/.zen"
+            "${directory}/.config/google-chrome"
+            "${directory}/.config/chromium"
+            "${directory}/.config/BraveSoftware"
+            "${directory}/.config/vivaldi"
+            "${directory}/.config/Bitwarden"
+          ]
+        else
+          [ ];
+      destructiveCommands = [
+        ''regex:rm\s+-[a-zA-Z]*[rf][a-zA-Z]*\s+(/|~|\$HOME)(\s|$)''
+        "dd"
+        "mkfs"
+        ''regex:mkfs\.[a-z0-9]+(\s|$)''
+        "shutdown"
+        "reboot"
+        "halt"
+        "poweroff"
+      ]
+      ++ (if isDarwin then [ ''regex:diskutil\s+erase\w*(\s|$)'' ] else [ ]);
+    in
+    map (path: "read_file(${path})") (
+      workspaceEnvFiles ++ credentialPaths ++ darwinSecretPaths ++ linuxSecretPaths
+    )
+    ++ map (command: "command(${command})") destructiveCommands;
+
+  /**
     Write a standalone Python script using Python 3.15 on the host
 
     Intended for helpers that rely only on the Python standard library without
@@ -205,6 +294,7 @@ in
   inherit
     askSystemCommands
     askVcsCommands
+    mkAntigravityDenyRules
     mkSettingsDefaults
     posixEnvType
     wrapWithEnv

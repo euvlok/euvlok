@@ -21,5 +21,9 @@
           remoteDebuggingPort = 9222;
         };
       };
+      catppuccin.antigravity-hub.fonts = {
+        sans = "\"Atkinson Hyperlegible Next\", -apple-system, BlinkMacSystemFont, sans-serif";
+        mono = "\"Berkeley Maple NF\", \"Maple Mono NF CN\", ui-monospace, monospace";
+      };
     };
 }

@@ -17,6 +17,25 @@ in
     xdg.config.files."ghostty/shaders/snow.glsl".source = snowShader;
 
     rum.programs.ghostty.settings = {
+      font-family = [
+        "Berkeley Mono Variable"
+        "Maple Mono NF CN"
+      ];
+      font-family-italic = "Maple Mono NF CN";
+      font-family-bold-italic = "Maple Mono NF CN";
+      font-variation = [
+        "wdth=100"
+        "wght=400"
+        "slnt=0"
+      ];
+      font-variation-bold = [
+        "wdth=100"
+        "wght=700"
+        "slnt=0"
+      ];
+      font-feature = [ "+calt" ];
+      font-size = 14.5;
+      adjust-cell-height = "-2%";
       custom-shader = [ "${config.xdg.config.directory}/ghostty/shaders/snow.glsl" ];
       custom-shader-animation = true;
     };

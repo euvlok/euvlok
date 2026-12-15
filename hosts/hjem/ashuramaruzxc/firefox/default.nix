@@ -20,6 +20,8 @@ let
   };
   zenSettings = settings // {
     "zen.urlbar.replace-newtab" = false;
+    "font.name.sans-serif.x-western" = "Atkinson Hyperlegible Next";
+    "font.name.monospace.x-western" = "Maple Mono NF CN";
   };
 
   restrictedDomainsList = lib.trivial.importJSON (

@@ -60,6 +60,7 @@ in
     ./activation.nix
     ./config.nix
     ./hub.nix
+    ./shared.nix
   ];
 
   options.euvlok.home.antigravity-cli = {
@@ -195,7 +196,7 @@ in
         notifications = true;
         queuedMessages = "queue";
         showFeedbackSurvey = false;
-        showTips = false;
+        showTips = true;
         statusLine = {
           type = "command";
           command = statusLineCommand;

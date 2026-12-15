@@ -99,6 +99,7 @@ in
       skillRoots = [
         "${codexDir}/plugins/cache"
         "${claudeDir}/skills/synced"
+        "${config.directory}/.gemini/config/skills"
         "${config.directory}/.gemini/antigravity/skills"
         "${config.directory}/.gemini/antigravity-cli/skills"
       ];

@@ -68,14 +68,15 @@ let
       clock-format = "24h";
       clock-show-date = true;
       clock-show-seconds = true;
-      document-font-name = "Noto Sans ${toString defaultFontSize}";
+      document-font-name = "Atkinson Hyperlegible Next ${toString defaultFontSize}";
       font-hinting = "slight";
-      monospace-font-name = "Hack Nerd Font Mono Regular ${toString defaultFontSize}";
+      font-name = "Atkinson Hyperlegible Next ${toString defaultFontSize}";
+      monospace-font-name = "Maple Mono NF CN Regular ${toString defaultFontSize}";
     };
 
     # Window Manager Preferences
     "org/gnome/desktop/wm/preferences" = {
-      titlebar-font = "Noto Sans Medium, ${toString defaultFontSize}";
+      titlebar-font = "Atkinson Hyperlegible Next Medium, ${toString defaultFontSize}";
       num-workspaces = lib.gvariant.mkInt32 numWorkspaces;
       resize-with-right-button = true;
       audible-bell = false;

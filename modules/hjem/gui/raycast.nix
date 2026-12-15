@@ -30,6 +30,7 @@ let
     {
       names = [ "Ghostty" ];
       alias = "terminal";
+      fallbackPath = "${homeApps}/Ghostty.app";
     }
     {
       names = [ "IINA" ];
@@ -61,7 +62,12 @@ in
 
   programs.raycast = {
     enable = true;
-    package = raycast.packages.${pkgs.stdenv.hostPlatform.system}.raycast;
+    # Raycast 2.16+ ships an APFS DMG that undmg cannot extract.
+    package = raycast.packages.${pkgs.stdenv.hostPlatform.system}.raycast.overrideAttrs (old: {
+      nativeBuildInputs = lib.lists.map (dep: if (dep.pname or "") == "undmg" then pkgs._7zz else dep) (
+        old.nativeBuildInputs or [ ]
+      );
+    });
     configuration.settings = {
       profile = {
         fallbackUser = {
