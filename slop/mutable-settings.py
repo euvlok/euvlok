@@ -29,6 +29,18 @@ def update(dynamic, static):
             dynamic[key] = value
 
 
+def clear_omp_speech(profile):
+    # Only retire the local models previously shipped in the shared profile.
+    roles = profile.get("modelRoles", {})
+    if roles.get("dictation") in (
+        "local/fluid-speech-pro",
+        "local/parakeet-tdt-0.6b-v2",
+    ):
+        del roles["dictation"]
+    if roles.get("speech") == "local/phonon-31m":
+        del roles["speech"]
+
+
 def merge(dynamic, static, operation):
     if not isinstance(dynamic, dict) or not isinstance(static, dict):
         raise TypeError("Expected settings objects")
@@ -49,7 +61,19 @@ def merge(dynamic, static, operation):
         ] + static["entries"]
     else:
         if operation == "omp" and dynamic:
-            # Preserve the entire selection, including roles a preset deliberately omits.
+            if not static["stt"]["enabled"]:
+                clear_omp_speech(dynamic)
+                presets = dynamic.get("modelPresets", {})
+                for name in static["modelPresets"]:
+                    if name in presets:
+                        clear_omp_speech(presets[name])
+
+            # An unset web role also selects Parallel by default.
+            roles = dynamic.setdefault("modelRoles", {})
+            if roles.get("web", "web/parallel") == "web/parallel":
+                roles["web"] = static["modelRoles"]["web"]
+
+            # Leave the rest of the active preset to omp, including omitted roles.
             static.pop("modelRoles", None)
             static.pop("defaultThinkingLevel", None)
         update(dynamic, static)

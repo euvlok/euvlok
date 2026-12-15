@@ -87,15 +87,16 @@ let
   deepSeek = "openrouter/deepseek/${deepSeekId}";
   deepSeekLow = "${deepSeek}:low";
   deepSeekMax = "${deepSeek}:max";
-  passageJudge = "openrouter/liquid/d1.3-ultra";
   sharedUtilityRoles = {
     smol = deepSeekMax;
     commit = deepSeekLow;
     tiny = deepSeekLow;
     widget = deepSeekLow;
     judge = "openrouter/typesafe/jev-1.14";
-    web = "web/parallel";
+    web = "google-ai-ultra/gemini-3.5-flash-lite";
     image = "openai-codex/gpt-image-2";
+  }
+  // lib.attrsets.optionalAttrs isDarwin {
     dictation = "local/fluid-speech-pro";
     speech = "local/phonon-31m";
   };
@@ -205,7 +206,7 @@ let
       };
       error.notify = "on";
       startup.checkUpdate = false;
-      stt.enabled = true;
+      stt.enabled = isDarwin;
       modelProviderOrder = [
         "google-ai-ultra"
         "openai-codex"
@@ -237,28 +238,26 @@ let
           tiny = utilityFallbacks;
           widget = utilityFallbacks;
           judge = [
-            passageJudge
             "openrouter/cloudflare/clef-2"
             "openrouter/typesafe/jev-1.13"
           ];
-          web = [
-            "web/exa"
-            "google-ai-ultra/gemini-3.5-flash-lite"
-            "openai-codex/gpt-6-luna"
-          ];
-          dictation = [
-            "local/parakeet-tdt-0.6b-v2"
-          ];
+          web = [ "openai-codex/gpt-6-luna" ];
+          dictation = lib.lists.optional isDarwin "local/parakeet-tdt-0.6b-v2";
           speech = [ ];
         };
       };
-      providers.openaiLiveSteering = true;
+      providers = {
+        openaiLiveSteering = true;
+        webKeyless = false;
+        fetch = "local";
+      };
       edit = {
         mode = "magic";
         magic.model = deepSeekLow;
         autoRepair.enabled = true;
       };
-      find.verifyModel = passageJudge;
+      # Clear the saved verifier so search follows the selected judge.
+      find.verifyModel = "";
       prewalk = {
         auto = "suggest";
         from = "@slow";
@@ -301,6 +300,10 @@ let
       checkpoint.enabled = true;
       github.enabled = true;
       vault.enabled = isLinux;
+    }
+    // lib.attrsets.optionalAttrs isLinux {
+      speech.enabled = false;
+      speechgen.enabled = false;
     }
     // lib.attrsets.optionalAttrs isDarwin {
       spelling.autocomplete = "apple";
