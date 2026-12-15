@@ -5,6 +5,7 @@
     ./chromium.nix
     ./dconf.nix
     ./firefox
+    ./fonts.nix
     ./ghostty
     ./git.nix
     ./mitos.nix

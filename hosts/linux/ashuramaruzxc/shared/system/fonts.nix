@@ -4,8 +4,11 @@
   fonts.packages =
     lib.attrsets.attrValues {
       inherit (pkgs)
+        anonymous-pro-fonts
         atkinson-hyperlegible-next
+        cascadia-code
         eb-garamond
+        font-awesome
         fraunces
         inter
         ipafont
@@ -18,10 +21,19 @@
         noto-fonts-cjk-serif
         noto-fonts-color-emoji
         plus-jakarta-sans
+        powerline-symbols
         public-sans
+        recursive
+        roboto
+        roboto-mono
+        source-code-pro
+        source-han-sans
         source-sans
         source-serif
         spectral
+        terminus_font
+        twemoji-color-font
+        ubuntu-classic
         wqy_zenhei
         ;
       erewhon = pkgs.runCommand "erewhon" { } ''
@@ -65,11 +77,19 @@
         departure-mono
         fira-code
         hack
+        inconsolata
+        inconsolata-lgc
         iosevka
+        iosevka-term
+        jetbrains-mono
         lilex
+        meslo-lg
         monaspace
         noto
         recursive-mono
+        ubuntu
+        ubuntu-mono
+        ubuntu-sans
         zed-mono
         ;
     }
