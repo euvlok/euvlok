@@ -18,5 +18,5 @@
       mkdir -p -- "''${HISTFILE:h}" "$ZSH_CACHE_DIR" "''${ZSH_COMPDUMP:h}"
     '';
   };
-  hjem.users.${config.system.primaryUser}.rum.programs.zsh.enable = true;
+  hjem.users.${config.system.primary.user}.rum.programs.zsh.enable = true;
 }

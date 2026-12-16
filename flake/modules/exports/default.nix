@@ -91,6 +91,7 @@ in
 
     # Conventional aliases reuse the merged catalogs for consumers and hosts
     nixosModules = config.flake.modules.nixos;
+    darwin.modules = config.flake.modules.darwin;
     darwinModules = config.flake.modules.darwin;
     hjemModules = config.flake.modules.hjem;
   };

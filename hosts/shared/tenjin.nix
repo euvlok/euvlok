@@ -1,17 +1,22 @@
 {
+  _class,
   config,
   lib,
   pkgs,
   ...
 }:
 let
-  cfg = config.security.pki;
+  cfg = config.security.pki or { };
   caBundle = "/etc/ssl/certs/ca-certificates.crt";
-  publicCAs = pkgs.cacert.override {
-    blacklist = cfg.caCertificateBlacklist;
-    extraCertificateFiles = cfg.certificateFiles;
-    extraCertificateStrings = cfg.certificates;
-  };
+  publicCAs =
+    if _class == "darwin" then
+      pkgs.cacert
+    else
+      pkgs.cacert.override {
+        blacklist = cfg.caCertificateBlacklist;
+        extraCertificateFiles = cfg.certificateFiles;
+        extraCertificateStrings = cfg.certificates;
+      };
   bundleName =
     if cfg ? useCompatibleBundle && cfg.useCompatibleBundle then
       "ca-no-trust-rules-bundle.crt"
@@ -20,7 +25,7 @@ let
 in
 {
   # SOPS owns the final bundle, keeping the private CA out of the store
-  security.pki.installCACerts = false;
+  security = lib.attrsets.optionalAttrs (_class == "nixos") { pki.installCACerts = false; };
   sops.secrets.tenjin_ca = {
     sopsFile = ../../secrets/tenjin.yaml;
     mode = "0444";
