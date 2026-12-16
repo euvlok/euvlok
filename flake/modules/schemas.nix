@@ -149,6 +149,7 @@ in
 
   config.flake = {
     schemas = inputs.flake-schemas.schemas // {
+      darwin = mkValueSchema "ndw configurations and modules." "Darwin catalog" lib.attrsets.isAttrs;
       flakeModules =
         mkValueSchema "Importable flake-parts modules." "flake-parts module"
           lib.types.deferredModule.check;
