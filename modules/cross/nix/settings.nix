@@ -40,5 +40,5 @@
     flake-registry = lib.modules.mkIf (_class == "nixos") "";
   };
 
-  nix.channel.enable = lib.modules.mkIf (_class == "nixos") false;
+  nix = lib.attrsets.optionalAttrs (_class == "nixos") { channel.enable = false; };
 }
