@@ -286,21 +286,24 @@
     },
     "nix-darwin": {
       "inputs": {
+        "determinate": [
+          "determinate"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797049287,
-        "narHash": "sha256-/yr7V0tJzNGnTlTKwgC9R4iTCGrxPJGntqD9C9vg/Qw=",
-        "owner": "nix-darwin",
-        "repo": "nix-darwin",
-        "rev": "7204741c725648d4b954553c856139a7569a379f",
+        "lastModified": 1797170100,
+        "narHash": "sha256-djyvVjaQmK+AfRc+zzPQjRlXzDSceP7bhfRXEWFU0E0=",
+        "owner": "4evy",
+        "repo": "ndw",
+        "rev": "aa99dccf8a98a39caaadf1d4cff75e1f6ccefca3",
         "type": "github"
       },
       "original": {
-        "owner": "nix-darwin",
-        "repo": "nix-darwin",
+        "owner": "4evy",
+        "repo": "ndw",
         "type": "github"
       }
     },
