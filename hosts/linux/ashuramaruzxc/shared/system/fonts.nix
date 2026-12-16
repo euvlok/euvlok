@@ -1,7 +1,11 @@
-{ pkgs, lib, ... }:
 {
-  # Shared by NixOS and nix-darwin hosts
-  fonts.packages =
+  _class,
+  pkgs,
+  lib,
+  ...
+}:
+let
+  packages =
     lib.attrsets.attrValues {
       inherit (pkgs)
         atkinson-hyperlegible-next
@@ -74,5 +78,12 @@
         ;
     }
     ++ lib.lists.optionals pkgs.stdenvNoCC.hostPlatform.isLinux [ pkgs.corefonts ];
-  fonts.fontDir.enable = lib.modules.mkIf pkgs.stdenvNoCC.hostPlatform.isLinux true;
+in
+{
+  fonts = {
+    inherit packages;
+  }
+  // lib.attrsets.optionalAttrs (_class == "nixos") {
+    fontDir.enable = true;
+  };
 }
