@@ -1,7 +1,7 @@
 { config, ... }:
 {
-  sops.secrets.anki_kunny = { };
-  sops.secrets.anki_tenjin = { };
+  sops.secrets."anki/kunny" = { };
+  sops.secrets."anki/tenjin" = { };
 
   services.anki-sync-server = {
     enable = true;
@@ -10,11 +10,11 @@
     users = [
       {
         username = "kunny";
-        passwordFile = config.sops.secrets.anki_kunny.path;
+        passwordFile = config.sops.secrets."anki/kunny".path;
       }
       {
         username = "tenjin";
-        passwordFile = config.sops.secrets.anki_tenjin.path;
+        passwordFile = config.sops.secrets."anki/tenjin".path;
       }
     ];
   };

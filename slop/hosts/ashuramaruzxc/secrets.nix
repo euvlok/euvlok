@@ -1,6 +1,6 @@
 {
   sops.secrets = {
-    context7_api_key = { };
-    forjego_tenjin = { };
+    "api/context7_key" = { };
+    "forgejo/tenjin_env" = { };
   };
 }

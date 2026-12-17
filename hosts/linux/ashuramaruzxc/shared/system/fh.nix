@@ -16,12 +16,12 @@ let
   ++ cfg.extraArgs;
 in
 {
-  sops.secrets.foldingathome_passkey = { };
-  sops.secrets.foldingathome_token = { };
+  sops.secrets."foldingathome/passkey" = { };
+  sops.secrets."foldingathome/token" = { };
 
   sops.templates."foldingathome.env".content = ''
-    FOLDINGATHOME_PASSKEY=${config.sops.placeholder.foldingathome_passkey}
-    FOLDINGATHOME_TOKEN=${config.sops.placeholder.foldingathome_token}
+    FOLDINGATHOME_PASSKEY=${config.sops.placeholder."foldingathome/passkey"}
+    FOLDINGATHOME_TOKEN=${config.sops.placeholder."foldingathome/token"}
   '';
 
   services.foldingathome = {

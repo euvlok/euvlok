@@ -4,7 +4,7 @@
   ...
 }:
 {
-  sops.secrets.ashuramaru.neededForUsers = true;
+  sops.secrets."users/ashuramaru_password".neededForUsers = true;
   users = {
     mutableUsers = false;
     groups = {
@@ -24,7 +24,7 @@
         description = "Mariè Levjéwa";
         home = "/Users/marie";
         uid = 1000;
-        hashedPasswordFile = config.sops.secrets.ashuramaru.path;
+        hashedPasswordFile = config.sops.secrets."users/ashuramaru_password".path;
         extraGroups = [
           "wheel"
           "networkmanager"

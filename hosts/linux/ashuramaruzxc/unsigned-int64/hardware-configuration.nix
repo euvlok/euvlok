@@ -38,7 +38,7 @@
 
   nixpkgs.hostPlatform = lib.modules.mkDefault "x86_64-linux";
 
-  sops.secrets.ssh-initrd-key = { };
+  sops.secrets."ssh/initrd_host_key" = { };
 
   boot = {
     # Mainline NixOS LTS kernel instead of out-of-tree XanMod desktop patches
@@ -143,7 +143,7 @@
         enable = true;
         port = 2222;
         hostKeys = [
-          config.sops.secrets.ssh-initrd-key.path
+          config.sops.secrets."ssh/initrd_host_key".path
         ];
         authorizedKeys = config.users.users.ashuramaru.openssh.authorizedKeys.keys;
       };

@@ -39,7 +39,7 @@ let
   ];
 in
 {
-  sops.secrets.freshrss = {
+  sops.secrets."freshrss/admin_password" = {
     mode = "0400";
     owner = config.users.users.freshrss.name;
     group = config.users.users.freshrss.group;
@@ -52,7 +52,7 @@ in
     baseUrl = "https://freshrss.tenjin-dk.com";
     webserver = "nginx";
     defaultUser = "admin";
-    passwordFile = config.sops.secrets.freshrss.path;
+    passwordFile = config.sops.secrets."freshrss/admin_password".path;
     database = {
       type = "pgsql";
       host = "/run/postgresql";

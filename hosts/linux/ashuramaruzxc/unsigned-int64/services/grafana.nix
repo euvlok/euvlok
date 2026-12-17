@@ -9,13 +9,13 @@ let
   datasourceUid = "dnscrypt-prometheus";
 in
 {
-  sops.secrets.grafana_secret_key = {
+  sops.secrets."monitoring/grafana_secret_key" = {
     mode = "0400";
     owner = config.users.users.grafana.name;
     group = config.users.users.grafana.group;
     restartUnits = [ "grafana.service" ];
   };
-  sops.secrets.grafana_pgsql = {
+  sops.secrets."monitoring/grafana_pgsql" = {
     mode = "0640";
     owner = config.users.users.grafana.name;
     group = config.users.users.grafana.group;
@@ -62,7 +62,7 @@ in
         type2 = "postgres";
         name = "grafana";
         user = "grafana";
-        password = "$__file{${config.sops.secrets.grafana_pgsql.path}}";
+        password = "$__file{${config.sops.secrets."monitoring/grafana_pgsql".path}}";
         ssl_mode = "disable";
         host = "127.0.0.1:5432";
         log_queries = true;
@@ -71,7 +71,7 @@ in
         enabled = true;
         host = "mail.tenjin-dk.com:465";
         user = "no-reply@cloud.tenjin-dk.com";
-        password = "$__file{${config.sops.secrets.mail.path}}";
+        password = "$__file{${config.sops.secrets."mail/smtp_password".path}}";
         from_address = "no-reply@cloud.tenjin-dk.com";
         from_name = "grafana notifyer";
         ehlo_identity = "metrics.tenjin-dk.com";
@@ -81,7 +81,7 @@ in
         default_theme = true;
         default_language = "en_us";
       };
-      security.secret_key = "$__file{${config.sops.secrets.grafana_secret_key.path}}";
+      security.secret_key = "$__file{${config.sops.secrets."monitoring/grafana_secret_key".path}}";
     };
     declarativePlugins = lib.attrsets.attrValues {
       # These datasource plugins are distributed separately in Grafana 13

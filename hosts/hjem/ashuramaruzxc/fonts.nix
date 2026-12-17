@@ -9,7 +9,7 @@ let
   fontDir =
     if isDarwin then "${config.directory}/Library/Fonts" else "${config.xdg.data.directory}/fonts";
 
-  tokenFile = config.sops.secrets.forgejo_fonts_token.path;
+  tokenFile = config.sops.secrets."forgejo/fonts_token".path;
   credentialHelper = pkgs.writeShellApplication {
     name = "git-credential-fonts";
     text = ''
@@ -175,8 +175,7 @@ let
   ) sources;
 in
 {
-  sops.secrets.forgejo_fonts_token = {
-    key = "forjego_fonts_token";
+  sops.secrets."forgejo/fonts_token" = {
     sopsFile = ../../../secrets/ashuramaruzxc/shared.yaml;
   };
 

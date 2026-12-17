@@ -22,11 +22,11 @@ let
   '';
 in
 {
-  sops.secrets.ecolinker_env.restartUnits = [ "ecolinker.service" ];
+  sops.secrets."ecoflow/ecolinker_env".restartUnits = [ "ecolinker.service" ];
 
   services.ecolinker = {
     enable = true;
-    environmentFiles = [ config.sops.secrets.ecolinker_env.path ];
+    environmentFiles = [ config.sops.secrets."ecoflow/ecolinker_env".path ];
     environment = {
       TZ = config.time.timeZone;
       ECOFLOW_URL = "https://api-e.ecoflow.com";

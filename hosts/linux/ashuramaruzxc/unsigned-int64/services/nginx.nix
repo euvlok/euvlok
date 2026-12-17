@@ -64,7 +64,7 @@ in
         )
       );
 
-  sops.secrets.cloudflare-api_token = {
+  sops.secrets."acme/cloudflare_env" = {
     mode = "0640";
     owner = config.users.users.acme.name;
     group = config.users.users.acme.group;
@@ -75,7 +75,7 @@ in
       email = "ashuramaru@tenjin-dk.com";
       dnsResolver = "1.1.1.1:53";
       dnsProvider = "cloudflare";
-      environmentFile = config.sops.secrets.cloudflare-api_token.path;
+      environmentFile = config.sops.secrets."acme/cloudflare_env".path;
     };
   };
   services.nginx = {

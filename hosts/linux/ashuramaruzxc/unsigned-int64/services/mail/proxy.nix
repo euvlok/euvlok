@@ -49,7 +49,7 @@ let
   '';
 in
 {
-  sops.secrets.ovh-acme = {
+  sops.secrets."acme/ovh_env" = {
     mode = "0640";
     owner = config.users.users.acme.name;
     group = config.users.users.acme.group;
@@ -57,7 +57,7 @@ in
 
   security.acme.certs.${mtaStsMeanrinDomain} = {
     dnsProvider = "ovh";
-    environmentFile = config.sops.secrets.ovh-acme.path;
+    environmentFile = config.sops.secrets."acme/ovh_env".path;
   };
 
   services.nginx = {

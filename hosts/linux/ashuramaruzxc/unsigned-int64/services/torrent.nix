@@ -23,7 +23,7 @@ let
   '';
 in
 {
-  sops.secrets.transmission_env = {
+  sops.secrets."transmission/env" = {
     mode = "0640";
     owner = config.users.users.transmission.name;
     group = config.users.users.transmission.group;
@@ -186,7 +186,7 @@ in
   };
   virtualisation.oci-containers.containers."transmission_private" = {
     image = "haugene/transmission-openvpn";
-    environmentFiles = [ "${config.sops.secrets.transmission_env.path}" ];
+    environmentFiles = [ "${config.sops.secrets."transmission/env".path}" ];
     environment = {
       "OPENVPN_PROVIDER" = "custom";
       "OPENVPN_CONFIG" = "airvpn";

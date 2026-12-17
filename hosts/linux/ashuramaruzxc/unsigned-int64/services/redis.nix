@@ -1,6 +1,6 @@
 { config, ... }:
 {
-  sops.secrets.ecoflow_exporter = {
+  sops.secrets."ecoflow/redis_password" = {
     mode = "0640";
     owner = config.users.users.redis-ecoflow_exporter.name;
     group = config.users.users.redis-ecoflow_exporter.group;
@@ -20,7 +20,7 @@
           ]
         ];
         openFirewall = false;
-        requirePassFile = config.sops.secrets.ecoflow_exporter.path;
+        requirePassFile = config.sops.secrets."ecoflow/redis_password".path;
       };
     };
   };

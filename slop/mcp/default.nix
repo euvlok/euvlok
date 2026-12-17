@@ -8,8 +8,8 @@
 let
   secrets = lib.attrsets.optionalAttrs (options ? sops) config.sops.secrets;
   secretNames = {
-    context7 = "context7_api_key";
-    forgejo = "forjego_tenjin";
+    context7 = "api/context7_key";
+    forgejo = "forgejo/tenjin_env";
   };
   /**
     Check whether the current host declares a SOPS secret
@@ -29,7 +29,7 @@ let
     ## `hasSecret` usage example
     On a host without the SOPS module:
     ```nix
-    hasSecret "context7_api_key"
+    hasSecret "api/context7_key"
     => false
     ```
     :::

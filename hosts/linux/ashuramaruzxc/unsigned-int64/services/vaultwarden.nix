@@ -21,7 +21,7 @@ let
   '';
 in
 {
-  sops.secrets.vaultwarden-env = {
+  sops.secrets."vaultwarden/env" = {
     mode = "0400";
     owner = config.users.users.vaultwarden.name;
     group = config.users.users.vaultwarden.group;
@@ -30,7 +30,7 @@ in
   services.vaultwarden = {
     enable = true;
     package = pkgs.vaultwarden-postgresql;
-    environmentFile = config.sops.secrets.vaultwarden-env.path;
+    environmentFile = config.sops.secrets."vaultwarden/env".path;
     dbBackend = "postgresql";
     config = {
       domain = "https://bitwarden.tenjin-dk.com";

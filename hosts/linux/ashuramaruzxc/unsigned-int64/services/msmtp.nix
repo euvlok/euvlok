@@ -1,6 +1,6 @@
 { config, ... }:
 {
-  sops.secrets.mail = {
+  sops.secrets."mail/smtp_password" = {
     mode = "0640";
     owner = config.users.users.mail.name;
     group = config.users.users.mail.group;
@@ -35,7 +35,7 @@
         host = "mail.tenjin-dk.com";
         from = "no-reply@cloud.tenjin-dk.com";
         user = "no-reply@cloud.tenjin-dk.com";
-        passwordeval = "cat ${toString config.sops.secrets.mail.path}";
+        passwordeval = "cat ${toString config.sops.secrets."mail/smtp_password".path}";
       };
     };
   };
