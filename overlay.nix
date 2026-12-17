@@ -106,6 +106,37 @@ let
           watchman
           ;
       }
+    // lib.attrsets.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+      kdePackages = prev.kdePackages.overrideScope (
+        _kfinal: kprev: {
+          # Backport upstream KRDP 6.8/master pointer & HiDPI fixes until nixpkgs
+          # moves past krdp 6.8.4:
+          # - !277 (7502892f): map pointer to streamed output in --plasma mode
+          # - !308 (92bcb15d): drop macOS Windows App duplicate pointer moves
+          # - !313 (67bc8f72): inclusive TS_MONITOR_DEF bounds (fixes 1px blur)
+          krdp =
+            if kprev.krdp.version == "6.8.4" then
+              kprev.krdp.overrideAttrs (old: {
+                patches = (old.patches or [ ]) ++ [
+                  (prev.fetchurl {
+                    url = "https://invent.kde.org/plasma/krdp/-/commit/7502892f51bde9a3821634ef19f542c549df8fc3.patch";
+                    hash = "sha256-hagvdmAd/1PrLmKZBMY7Zxnj8Gza3tIOuoctKNePM30=";
+                  })
+                  (prev.fetchurl {
+                    url = "https://invent.kde.org/plasma/krdp/-/commit/92bcb15d7bf76122daa19bdfed5d8ad777281322.patch";
+                    hash = "sha256-6ox27mR+naVatDGwQEOYZ0K+9pkXP4NFiILHCts3R2Q=";
+                  })
+                  (prev.fetchurl {
+                    url = "https://invent.kde.org/plasma/krdp/-/commit/67bc8f72b9a8f85da3b018af1ed32681cf0beb0e.patch";
+                    hash = "sha256-hkMZy2DTqiyLcM1pS4BfLZY/+GIjqExcO5cIh7OwNI4=";
+                  })
+                ];
+              })
+            else
+              kprev.krdp;
+        }
+      );
+    }
     // lib.attrsets.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
       llvmPackages_latest =
         let
