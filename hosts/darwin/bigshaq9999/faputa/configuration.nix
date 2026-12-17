@@ -21,11 +21,7 @@
       "Thunderbolt Bridge"
       "Wi-Fi"
     ];
-    dns = [
-      "192.168.1.1"
-      "172.16.31.3"
-      "fd17:216b:31bc:3::1"
-    ];
+    dns = [ "192.168.1.68" ];
   };
 
   services.tailscale.enable = true;
