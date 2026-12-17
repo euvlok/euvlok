@@ -236,6 +236,13 @@ in
   systemd.services."podman-transmission_private" = {
     serviceConfig = {
       Restart = lib.modules.mkOverride 500 "always";
+      # Recreate the isolated network if podman-auto-prune removed it while stopped
+      ExecStartPre = lib.modules.mkAfter [
+        (pkgs.writeShellScript "ensure-transmission-openvpn-network" ''
+          ${lib.meta.getExe' pkgs.podman "podman"} network inspect transmission_openvpn-default >/dev/null 2>&1 \
+            || ${lib.meta.getExe' pkgs.podman "podman"} network create transmission_openvpn-default --opt isolate=true
+        '')
+      ];
     };
     after = [ "podman-network-transmission_openvpn-default.service" ];
     requires = [ "podman-network-transmission_openvpn-default.service" ];
@@ -246,8 +253,6 @@ in
     path = [ pkgs.podman ];
     serviceConfig = {
       Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStop = "${lib.meta.getExe' pkgs.podman "podman"} network rm -f transmission_openvpn-default";
     };
     script = ''
       podman network inspect transmission_openvpn-default || podman network create transmission_openvpn-default --opt isolate=true

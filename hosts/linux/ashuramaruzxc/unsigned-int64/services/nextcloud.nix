@@ -47,7 +47,15 @@ in
     database.createLocally = true;
     package = pkgs.nextcloud35;
     cli.memoryLimit = "1G";
-    poolSettings."listen.mode" = "0600";
+    poolSettings = {
+      "listen.mode" = "0600";
+      "pm" = "dynamic";
+      "pm.max_children" = "120";
+      "pm.start_servers" = "12";
+      "pm.min_spare_servers" = "6";
+      "pm.max_spare_servers" = "18";
+      "pm.max_requests" = "500";
+    };
 
     extraApps = {
       inherit (config.services.nextcloud.package.packages.apps)
@@ -151,14 +159,22 @@ in
   };
 
   systemd.services = {
-    phpfpm-nextcloud.serviceConfig = {
-      DeviceAllow = "";
-      ProtectSystem = lib.modules.mkForce "strict";
-      ReadWritePaths = [
-        config.services.nextcloud.home
-        "${config.services.nextcloud.datadir}/data"
-      ];
-      SystemCallFilter = lib.modules.mkAfter [ "~@aio" ];
+    nextcloud-setup = {
+      after = [ "redis-nextcloud.service" ];
+      requires = [ "redis-nextcloud.service" ];
+    };
+    phpfpm-nextcloud = {
+      after = [ "redis-nextcloud.service" ];
+      wants = [ "redis-nextcloud.service" ];
+      serviceConfig = {
+        DeviceAllow = "";
+        ProtectSystem = lib.modules.mkForce "strict";
+        ReadWritePaths = [
+          config.services.nextcloud.home
+          "${config.services.nextcloud.datadir}/data"
+        ];
+        SystemCallFilter = lib.modules.mkAfter [ "~@aio" ];
+      };
     };
     nextcloud-cron.serviceConfig = {
       CapabilityBoundingSet = "";
