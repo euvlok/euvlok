@@ -9,7 +9,12 @@ let
   fontDir =
     if isDarwin then "${config.directory}/Library/Fonts" else "${config.xdg.data.directory}/fonts";
 
-  tokenFile = config.sops.secrets."forgejo/fonts_token".path;
+  managedTokenFile = config.euvlok.home.fonts.tokenFile;
+  tokenFile =
+    if managedTokenFile != null then
+      managedTokenFile
+    else
+      config.sops.secrets."forgejo/fonts_token".path;
   credentialHelper = pkgs.writeShellApplication {
     name = "git-credential-fonts";
     text = ''
@@ -175,10 +180,23 @@ let
   ) sources;
 in
 {
-  sops.secrets."forgejo/fonts_token" = {
-    sopsFile = ../../../secrets/ashuramaruzxc/shared.yaml;
+  options.euvlok.home.fonts.tokenFile = lib.options.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = ''
+      Optional externally managed path to the Forgejo token used for private
+      font sync. When unset, user-level sops-nix decrypts `forgejo/fonts_token`.
+    '';
   };
 
-  packages = installers;
-  euvlok.home.activation = lib.strings.concatMapStringsSep "\n" lib.meta.getExe installers;
+  config = {
+    sops.secrets = lib.attrsets.optionalAttrs (managedTokenFile == null) {
+      "forgejo/fonts_token" = {
+        sopsFile = ../../../secrets/ashuramaruzxc/shared.yaml;
+      };
+    };
+
+    packages = installers;
+    euvlok.home.activation = lib.strings.concatMapStringsSep "\n" lib.meta.getExe installers;
+  };
 }

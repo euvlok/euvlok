@@ -26,6 +26,15 @@ let
 in
 {
   imports = [ hjemModule ];
+
+  # Decrypt only the Forgejo fonts token at the system level so ashuramaru on
+  # this server does not need a user age private key in home
+  sops.secrets."forgejo/fonts_token" = {
+    sopsFile = ../../../../secrets/ashuramaruzxc/shared.yaml;
+    owner = config.users.users.ashuramaru.name;
+    group = config.users.users.ashuramaru.group;
+    mode = "0400";
+  };
   # Load the environment for accounts that keep their own Zsh configuration
   programs.zsh.loginShellInit = ''
     case "$USER" in
@@ -52,6 +61,7 @@ in
         ../shared/home/aliases.nix
       ];
       rum.programs.ghostty.enable = true;
+      euvlok.home.fonts.tokenFile = config.sops.secrets."forgejo/fonts_token".path;
       euvlok.catppuccinGtk = {
         enable = true;
         inherit (config.catppuccin) accent flavor;
