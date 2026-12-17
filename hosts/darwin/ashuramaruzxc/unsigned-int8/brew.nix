@@ -52,6 +52,7 @@
       "gstreamer-runtime"
       "nextcloud-vfs"
       "stats"
+      "windows-app"
       "yubico-authenticator"
       ### --- Utilities --- ###
       # Bro i need working widevine 😭
