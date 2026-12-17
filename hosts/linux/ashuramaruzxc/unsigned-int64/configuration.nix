@@ -75,10 +75,15 @@
   services.avahi.enable = lib.modules.mkForce false;
   services.lact.enable = lib.modules.mkForce false;
 
-  # Headless Plasma Wayland needs an active user session for krdpserver
+  # Headless Plasma Wayland needs an active user session for krdpserver; wait
+  # for WireGuard so 172.16.31.1 exists before krdpserver binds to it
   services.displayManager.autoLogin = {
     enable = true;
     user = "ashuramaru";
+  };
+  systemd.services.plasmalogin = {
+    after = [ "wg-quick-wireguard0.service" ];
+    wants = [ "wg-quick-wireguard0.service" ];
   };
 
   systemd.user.services."app-org.kde.krdpserver" = {
@@ -86,6 +91,8 @@
     wantedBy = [ "plasma-workspace.target" ];
     unitConfig.ConditionUser = "ashuramaru";
     serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "2s";
       ExecStartPre = pkgs.writeShellScript "krdp-ensure-cert" ''
         cert_dir="$HOME/.local/share/krdpserver"
         cert="$cert_dir/krdp.crt"
