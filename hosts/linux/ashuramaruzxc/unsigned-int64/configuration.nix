@@ -107,7 +107,7 @@
       '';
       ExecStart = [
         ""
-        "${lib.meta.getExe' pkgs.kdePackages.krdp "krdpserver"} --address 172.16.31.1 --port 3389 --certificate %h/.local/share/krdpserver/krdp.crt --certificate-key %h/.local/share/krdpserver/krdp.key"
+        "${lib.meta.getExe' pkgs.kdePackages.krdp "krdpserver"} --plasma --address 172.16.31.1 --port 3389 --certificate %h/.local/share/krdpserver/krdp.crt --certificate-key %h/.local/share/krdpserver/krdp.key"
       ];
       # Lock the autologged-in Plasma session immediately on startup so a
       # physical KVM sees only the lockscreen before/between RDP connections
