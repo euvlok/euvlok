@@ -37,7 +37,7 @@ _: {
     }
     frameShellModule
     (
-      { config, ... }:
+      { config, lib, ... }:
       {
         services.frame-shell = {
           enable = true;
@@ -47,6 +47,11 @@ _: {
           steamPackage = config.programs.steam.package;
           settings.openvr-compat-path = "${frameShellPackages.xrizer}/lib/xrizer";
         };
+        # Keep Steam's client container from bind-mounting SteamVR's vrclient.so
+        # read-only, which breaks SteamVR updates; VRChat sets this per-game.
+        environment.sessionVariables.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = lib.modules.mkForce null;
+        systemd.user.services.frame-shell.environment.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES =
+          lib.modules.mkForce null;
       }
     )
     {
