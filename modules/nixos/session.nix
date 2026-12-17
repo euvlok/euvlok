@@ -16,9 +16,6 @@
       # Compatibility for older Java GUI (AWT/Swing) apps
       _JAVA_AWT_WM_NONREPARENTING = "1";
 
-      # Enable automatic scaling for Qt5/Qt6 applications based on monitor DPI
-      QT_AUTO_SCREEN_SCALE_FACTOR = "1";
-
       EGL_PLATFORM = "wayland";
 
       QT_QPA_PLATFORM = "wayland;xcb";

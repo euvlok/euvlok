@@ -59,7 +59,6 @@ let
         qbittorrent
         quodlibet-full
         tenacity
-        vlc
         ;
       inherit (pkgs.kdePackages) k3b kamera;
     };

@@ -31,7 +31,6 @@
 
   services = {
     xserver = {
-      enable = true;
       xkb.layout = "us";
       xkb.model = "evdev";
     };
@@ -65,7 +64,6 @@
   environment = {
     systemPackages = lib.attrsets.attrValues {
       inherit (pkgs) fcitx5-gtk;
-      inherit (pkgs.kdePackages) bluedevil;
     };
   };
 

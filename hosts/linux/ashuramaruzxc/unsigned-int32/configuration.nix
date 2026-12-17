@@ -51,7 +51,6 @@
     };
     hardware.bolt.enable = true;
     xserver = {
-      enable = true;
       xkb.layout = "us";
       xkb.model = "evdev";
     };
@@ -182,7 +181,6 @@
         fcitx5-gtk
         gpgme
         ;
-      inherit (pkgs.kdePackages) bluedevil;
       inherit (pkgs) openrgb-with-all-plugins;
     };
   };

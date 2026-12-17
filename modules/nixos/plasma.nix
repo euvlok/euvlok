@@ -49,13 +49,14 @@ in
   config = lib.modules.mkIf config.euvlok.nixos.plasma.enable {
     euvlok.nixos.gui.enable = lib.modules.mkDefault true;
     qt.platformTheme = "kde";
-    programs.kdeconnect.enable = true;
+    programs = {
+      kdeconnect.enable = true;
+      kde-pim = {
+        kmail = lib.modules.mkDefault false;
+        kontact = lib.modules.mkDefault false;
+      };
+    };
 
-    # nixpkgs.overlays = [
-    #   (_: prev: {
-    #     inherit (prev.unstable) drawy kdePackages;
-    #   })
-    # ];
     services = {
       displayManager.plasma-login-manager.enable = true;
       displayManager.defaultSession = "plasma";
@@ -70,75 +71,61 @@ in
     };
 
     environment = {
+      etc."xdg/kwiterminalrc" = lib.modules.mkIf config.catppuccin.enable {
+        text = ''
+          [Appearance]
+          ColorScheme=konsole:catppuccin-${config.catppuccin.flavor}.colorscheme
+        '';
+      };
+
+      plasma6.excludePackages = [
+        pkgs.kdePackages.gwenview
+        pkgs.kdePackages.spectacle
+      ];
+
       systemPackages =
         lib.attrsets.attrValues {
           inherit (pkgs)
             adwaita-icon-theme
-            adwaita-qt
-            adwaita-qt6
             darkly
             dconf-editor # if not declaratively
             drawy
+            haruna
+            kwi
             tesseract
             ;
           spectacle = pkgs.kdePackages.spectacle.override { tesseractLanguages = tesseractLang; };
           skanpage = pkgs.kdePackages.skanpage.override { tesseractLanguages = tesseractLang; };
           inherit (pkgs.kdePackages)
-            ark
+            alligator
+            arianna
             filelight
+            kalk
+            kasts
             kclock
-            konsole
-            merkuro # Calendar
+            keepsecret
+            keysmith
+            kjournald
+            koko
+            krdc
+            krecorder
+            kweather
+            marknote
 
-            dolphin
-            dolphin-plugins
-            kio
-            kio-admin
-            kio-extras
-            kio-extras-kf5
-            kio-fuse
             kio-gdrive
             kio-zeroconf
-
-            # Formats
-            kdegraphics-thumbnailers # Thumbnails
-            kdesdk-thumbnailers # Thumbnailers
-            kimageformats # Gimp
-            qtimageformats # Webp
-            qtsvg # Svg
-
-            discover
-            flatpak-kcm
-            kcmutils
-            packagekit-qt
+            kdesdk-thumbnailers # Thumbnails
 
             # Accounts
             accounts-qt
             kaccounts-integration
             kaccounts-providers
             signond
-
-            # Mail
-            akonadi
-            akonadi-calendar
-            akonadi-contacts
-            akonadi-search
-            calendarsupport
-            kcontacts
-            kmail
-            kmail-account-wizard
-            kmailtransport
-            knotifications
-            korganizer
-            kservice
-
-            # Misc
-            kolourpaint
-            okular
             ;
         }
         ++ lib.lists.optionals config.catppuccin.enable [
           catppuccinGtk
+          pkgs.catppuccin-konsole
           (pkgs.catppuccin-kde.override {
             accents = [ config.catppuccin.accent ];
             flavour = [ config.catppuccin.flavor ];

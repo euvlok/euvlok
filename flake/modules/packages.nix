@@ -23,6 +23,7 @@
       # overrides made by consumers of the generated overlay
       overlayAttrs = {
         catppuccin-gtk-fausto = final.callPackage ../../packages/catppuccin/gtk.nix { };
+        catppuccin-konsole = final.callPackage ../../packages/catppuccin/konsole.nix { };
         catppuccin-userstyles = final.callPackage ../../packages/catppuccin/userstyles { };
         euro-office-desktopeditors = final.callPackage ../../packages/euro-office-desktopeditors.nix {
           upstream = pkgs.euro-office-desktopeditors;

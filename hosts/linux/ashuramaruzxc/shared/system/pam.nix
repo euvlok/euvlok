@@ -22,8 +22,7 @@
         login = {
           sshAgentAuth = true;
           u2f.enable = true;
-          enableGnomeKeyring = true;
-          enableKwallet = true;
+          kwallet.enable = true;
         };
         su = {
           sshAgentAuth = true;
@@ -39,8 +38,7 @@
         sshd = {
           sshAgentAuth = true;
           u2f.enable = true;
-          enableGnomeKeyring = true;
-          enableKwallet = true;
+          kwallet.enable = true;
           googleAuthenticator.enable = true;
         };
       };
