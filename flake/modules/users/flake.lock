@@ -265,11 +265,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796898953,
-        "narHash": "sha256-NrE72hqff9lh5qk7WISMZgSxTTUG+pDNjliALU8DseM=",
+        "lastModified": 1797427240,
+        "narHash": "sha256-uTFtDA2i9HyvOrM8Qd5mbp5QCTME3w+2WZcMDhcAE0Y=",
         "owner": "ilysenko",
         "repo": "codex-desktop-linux",
-        "rev": "1f58c5754ccfbba4f765b0951c84d6f81b0d1163",
+        "rev": "56873488f5331746af0e61d102dcd7a79fdcfacc",
         "type": "github"
       },
       "original": {
@@ -396,11 +396,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796825076,
-        "narHash": "sha256-OYUIS0vCZVE6pHe02epUAZrkT+hkhjIIoASseE7ntoY=",
+        "lastModified": 1797113160,
+        "narHash": "sha256-bPudQfyKSdqB2joQYbg5iQtsrHqX9Gd8OD/zT3/2sk8=",
         "owner": "konsti219",
         "repo": "frame-shell",
-        "rev": "98ab16960cc6757469c415055d5417fe40c13f47",
+        "rev": "3c0c18cb651aa202159c9045037453642f330e99",
         "type": "github"
       },
       "original": {
