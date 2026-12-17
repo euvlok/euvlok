@@ -21,6 +21,7 @@
       usbutils
       nvme-cli
       ;
+    ghostty-terminfo = pkgs.ghostty.terminfo;
 
     # inherit (pkgs.gst_all_1)
     #   gst-devtools
