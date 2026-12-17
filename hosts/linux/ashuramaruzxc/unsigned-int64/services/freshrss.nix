@@ -106,16 +106,54 @@ in
     };
   };
 
-  services.nginx.virtualHosts."freshrss.tenjin-dk.com" = {
-    enableACME = true;
-    locations."~ ^.+?\\.php(/.*)?$" = {
-      tryFiles = "$fastcgi_script_name =404";
-      extraConfig = lib.modules.mkAfter ''
-        fastcgi_param HTTP_PROXY "";
-        fastcgi_param HTTP_X_FORWARDED_PROTO $scheme;
-        fastcgi_param HTTP_X_FORWARDED_HOST $host;
-        fastcgi_param HTTP_X_FORWARDED_PREFIX "";
+  services.nginx.virtualHosts = {
+    "freshrss.tenjin-dk.com" = {
+      enableACME = true;
+      locations."~ ^.+?\\.php(/.*)?$" = {
+        tryFiles = "$fastcgi_script_name =404";
+        extraConfig = lib.modules.mkAfter ''
+          fastcgi_param HTTP_PROXY "";
+          fastcgi_param HTTP_X_FORWARDED_PROTO $scheme;
+          fastcgi_param HTTP_X_FORWARDED_HOST $host;
+          fastcgi_param HTTP_X_FORWARDED_PREFIX "";
+        '';
+      };
+    };
+    "freshrss.tenjin.com" = {
+      root = "${config.services.freshrss.package}/p";
+      sslCertificate = "/etc/ssl/self/tenjin.com/tenjin.com.crt";
+      sslCertificateKey = "/etc/ssl/self/tenjin.com/tenjin.com.key";
+      sslTrustedCertificate = "/etc/ssl/self/tenjin.com/ca.crt";
+      extraConfig = ''
+        allow 172.16.31.2;
+        allow 172.16.31.3;
+        deny all;
       '';
+      locations = {
+        "/" = {
+          tryFiles = "$uri $uri/ index.php";
+          index = "index.php index.html index.htm";
+        };
+        "~ ^.+?\\.php(/.*)?$" = {
+          tryFiles = "$fastcgi_script_name =404";
+          extraConfig = ''
+            fastcgi_pass unix:${config.services.phpfpm.pools.${config.services.freshrss.pool}.socket};
+            fastcgi_split_path_info ^(.+\.php)(/.*)$;
+            set $path_info $fastcgi_path_info;
+            fastcgi_param PATH_INFO $path_info;
+            include ${pkgs.nginx}/conf/fastcgi_params;
+            include ${pkgs.nginx}/conf/fastcgi.conf;
+            fastcgi_param HTTP_PROXY "";
+            fastcgi_param HTTP_X_FORWARDED_PROTO $scheme;
+            fastcgi_param HTTP_X_FORWARDED_HOST $host;
+            fastcgi_param HTTP_X_FORWARDED_PREFIX "";
+          '';
+        };
+      };
     };
   };
+
+  services.unbound.settings.server.local-data = [
+    ''"freshrss.tenjin.com. 10800 IN A 172.16.31.1"''
+  ];
 }

@@ -10,7 +10,7 @@
       extraConfig = ''
         allow 127.0.0.1;
         allow ::1;
-        allow 172.16.31.0/24;
+        allow 172.16.31.2;
         deny all;
       '';
       locations = {

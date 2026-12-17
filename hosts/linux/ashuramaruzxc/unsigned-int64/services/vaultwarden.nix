@@ -8,8 +8,7 @@ let
   # Allow only remote VPN peers (no localhost or local WireGuard IP) so
   # compromised local workers cannot reach Vaultwarden /admin
   vpnOnlyAcl = ''
-    deny 172.16.31.1;
-    allow 172.16.31.0/24;
+    allow 172.16.31.2;
     deny all;
   '';
   proxyHeaders = ''

@@ -119,18 +119,26 @@
   services.nginx.virtualHosts."photos.tenjin-dk.com" = {
     enableACME = true;
 
-    locations."/" = {
-      proxyPass = "http://127.0.0.1:2283";
-      proxyWebsockets = true;
+    locations = {
+      # Block restricted WireGuard peer (faputa) from Immich /admin
+      "^~ /admin" = {
+        proxyPass = "http://127.0.0.1:2283";
+        proxyWebsockets = true;
+        extraConfig = "deny 172.16.31.3;";
+      };
+      "/" = {
+        proxyPass = "http://127.0.0.1:2283";
+        proxyWebsockets = true;
 
-      extraConfig = ''
-        client_max_body_size 50000M;
-        client_body_buffer_size 1024k;
-        proxy_request_buffering off;
-        proxy_read_timeout 600s;
-        proxy_send_timeout 600s;
-        send_timeout 600s;
-      '';
+        extraConfig = ''
+          client_max_body_size 50000M;
+          client_body_buffer_size 1024k;
+          proxy_request_buffering off;
+          proxy_read_timeout 600s;
+          proxy_send_timeout 600s;
+          send_timeout 600s;
+        '';
+      };
     };
   };
 }

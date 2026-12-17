@@ -31,7 +31,7 @@ let
   vpnAccessControl = ''
     allow 127.0.0.1;
     allow ::1;
-    allow 172.16.31.0/24;
+    allow 172.16.31.2;
     deny all;
   '';
 
@@ -79,7 +79,10 @@ in
     virtualHosts = {
       ${publicMailDomain} = {
         enableACME = true;
-        extraConfig = "client_max_body_size 100m;";
+        extraConfig = ''
+          deny 172.16.31.3;
+          client_max_body_size 100m;
+        '';
         locations = {
           # Restrict public /admin to VPN; use stalwart.tenjin.com over WireGuard
           "^~ /admin" = {

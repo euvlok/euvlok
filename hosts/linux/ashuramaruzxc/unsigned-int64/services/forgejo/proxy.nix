@@ -33,6 +33,17 @@ let
       '';
     };
     "@forgejo_login_required".return = "403";
+    # Block restricted WireGuard peer (faputa) from Forgejo site /admin
+    "^~ /admin" = {
+      proxyPass = lib.strings.removeSuffix "/" cfg.settings.server.LOCAL_ROOT_URL;
+      proxyWebsockets = true;
+      extraConfig = ''
+        deny 172.16.31.3;
+        proxy_request_buffering off;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+      '';
+    };
     # These endpoints are exclusively for the local Prometheus and runner
     "= /metrics".return = "404";
     "^~ /metrics/".return = "404";
@@ -57,7 +68,8 @@ in
         client_max_body_size 0;
         allow 127.0.0.1;
         allow ::1;
-        allow 172.16.31.0/24;
+        allow 172.16.31.2;
+        allow 172.16.31.3;
         deny all;
       '';
       locations = proxyLocations;

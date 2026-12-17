@@ -11,9 +11,10 @@ let
     hash = "sha256-wU/tDOUhDbBxn+oR0fELM3UNwX1gmur0fHXp7/DXuEM=";
   };
 
-  # Proxied tenjin-dk.com vhosts require Cloudflare's mTLS origin-pull client
-  # certificate so direct-to-origin scans are rejected at the TLS handshake
-  cloudflareProxiedHosts = [
+  # Cloudflare-proxied vhosts accept either Cloudflare's mTLS origin-pull
+  # certificate or a WireGuard peer address (172.16.31.2 / 172.16.31.3),
+  # rejecting direct WAN scans with 403
+  cloudflareOrWireguardHosts = [
     "ankisync.tenjin-dk.com"
     "bitwarden.tenjin-dk.com"
     "cloud.tenjin-dk.com"
@@ -93,6 +94,16 @@ in
       map $scheme $hsts_header {
           https   "max-age=31536000; includeSubdomains; preload";
       }
+      geo $realip_remote_addr $wg_peer_allowed {
+          default 0;
+          172.16.31.2/32 1;
+          172.16.31.3/32 1;
+      }
+      map "$ssl_client_verify:$wg_peer_allowed" $cf_or_wg_allowed {
+          default 0;
+          "~^SUCCESS:" 1;
+          "~:1$" 1;
+      }
       add_header Strict-Transport-Security $hsts_header always;
       add_header 'Referrer-Policy' 'origin-when-cross-origin' always;
       add_header X-Content-Type-Options nosniff always;
@@ -104,10 +115,13 @@ in
         extraConfig = "return 444;";
       };
     }
-    // lib.attrsets.genAttrs cloudflareProxiedHosts (_: {
+    // lib.attrsets.genAttrs cloudflareOrWireguardHosts (_: {
       extraConfig = lib.modules.mkBefore ''
         ssl_client_certificate ${cloudflareOriginPullCa};
-        ssl_verify_client on;
+        ssl_verify_client optional;
+        if ($cf_or_wg_allowed = 0) {
+          return 403;
+        }
       '';
     });
   };
