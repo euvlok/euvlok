@@ -86,8 +86,7 @@ in
       };
 
       environment.systemPackages = lib.attrsets.attrValues {
-        inherit (pkgs) zenith-nvidia;
-        inherit (pkgs.nvtopPackages) full;
+        inherit (pkgs) zenith-nvidia nvtop;
       };
 
       nixpkgs.overlays = [
