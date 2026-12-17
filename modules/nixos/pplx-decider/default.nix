@@ -40,6 +40,10 @@ let
           "PATH"
           ":"
           (lib.strings.makeBinPath [ pkgs.stdenv.cc ])
+          "--prefix"
+          "LD_LIBRARY_PATH"
+          ":"
+          "/run/opengl-driver/lib"
         ];
       }
       ./server.py;
@@ -152,6 +156,7 @@ in
 
       environment = {
         HOME = "/var/lib/pplx-decider";
+        LD_LIBRARY_PATH = "/run/opengl-driver/lib";
         XDG_CACHE_HOME = cfg.cacheDir;
         HF_HOME = "${cfg.cacheDir}/huggingface";
         TRITON_CACHE_DIR = "${cfg.cacheDir}/triton";
