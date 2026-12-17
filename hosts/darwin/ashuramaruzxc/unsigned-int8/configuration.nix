@@ -1,6 +1,5 @@
 { containerPackage }:
 {
-  config,
   lib,
   pkgs,
   ...
@@ -36,9 +35,6 @@
       }
     ];
   };
-  services.tailscale.enable = true;
-  launchd.daemons.tailscaled.serviceConfig.KeepAlive = true;
-  environment.etc."resolver/ts.net".enable = false;
 
   sops = {
     age.plugins = [ pkgs.age-plugin-fido2-hmac ];
@@ -47,48 +43,6 @@
     environment.PATH = lib.modules.mkForce "${
       lib.strings.makeBinPath [ pkgs.age-plugin-fido2-hmac ]
     }:/usr/bin:/bin:/usr/sbin:/sbin";
-    secrets.tailscale_auth = { };
-  };
-
-  # nix-darwin has no authKeyFile option. Retry until SOPS and tailscaled are ready
-  launchd.daemons.tailscale-autoconnect = {
-    path = [ pkgs.jq ];
-    script = ''
-      set -euo pipefail
-
-      tailscale() {
-        ${lib.meta.getExe' config.services.tailscale.package "tailscale"} \
-          --socket=/var/run/tailscaled.socket "$@"
-      }
-
-      state="$(tailscale status --json | jq -er '.BackendState')"
-      case "$state" in
-        NeedsLogin)
-          test -r ${lib.strings.escapeShellArg config.sops.secrets.tailscale_auth.path}
-          tailscale up \
-            --auth-key=${lib.strings.escapeShellArg "file:${config.sops.secrets.tailscale_auth.path}"} \
-            --advertise-tags=tag:unsigned-int8 \
-            --timeout=30s
-          ;;
-        Stopped)
-          tailscale up --timeout=30s
-          ;;
-        Running) ;;
-        *)
-          echo "Waiting for Tailscale to be ready (state: $state)"
-          exit 1
-          ;;
-      esac
-
-      tailscale set --accept-routes=true --accept-dns=true
-    '';
-    serviceConfig = {
-      RunAtLoad = true;
-      KeepAlive.SuccessfulExit = false;
-      ThrottleInterval = 30;
-      StandardOutPath = "/var/log/tailscale-autoconnect.log";
-      StandardErrorPath = "/var/log/tailscale-autoconnect.log";
-    };
   };
 
   networking = {

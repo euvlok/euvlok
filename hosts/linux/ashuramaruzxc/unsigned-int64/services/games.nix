@@ -11,8 +11,6 @@
         allow 127.0.0.1;
         allow ::1;
         allow 172.16.31.0/24;
-        allow 100.64.0.0/10;
-        allow fd7a:115c:a1e0::/48;
         deny all;
       '';
       locations = {

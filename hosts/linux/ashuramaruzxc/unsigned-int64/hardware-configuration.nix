@@ -41,11 +41,55 @@
   sops.secrets.ssh-initrd-key = { };
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_xanmod;
-    # This host does not use SCTP. Block autoload until the kernel fix is available
-    extraModprobeConfig = ''
-      install sctp ${lib.meta.getExe' pkgs.coreutils "false"}
-    '';
+    # Mainline NixOS LTS kernel instead of out-of-tree XanMod desktop patches
+    kernelPackages = pkgs.linuxPackages;
+    kernelParams = [
+      "slab_nomerge"
+      "page_alloc.shuffle=1"
+      "vsyscall=none"
+    ];
+    tmp.cleanOnBoot = true;
+    # Hard-block autoloading of unused network protocols, exotic filesystems,
+    # and local hardware buses via modprobe install rules
+    extraModprobeConfig =
+      let
+        falseBin = lib.meta.getExe' pkgs.coreutils "false";
+        blockedModules = [
+          # Unused network protocols
+          "dccp"
+          "sctp"
+          "rds"
+          "tipc"
+          "n-hdlc"
+          "ax25"
+          "netrom"
+          "x25"
+          "rose"
+          "decnet"
+          "econet"
+          "af_802154"
+          "ipx"
+          "appletalk"
+          "psnap"
+          "p8023"
+          "p8022"
+          "can"
+          "atm"
+          # Unused exotic filesystems (hfsplus is built-in, not a module)
+          "cramfs"
+          "freevxfs"
+          "jffs2"
+          "hfs"
+          "udf"
+          "ksmbd"
+          # Unused physical server hardware buses
+          "thunderbolt"
+          "usb4"
+          "bluetooth"
+          "btusb"
+        ];
+      in
+      lib.strings.concatMapStringsSep "\n" (mod: "install ${mod} ${falseBin}") blockedModules;
     kernelModules = [
       # dkms
       "kvm-amd"
@@ -74,6 +118,8 @@
   boot.loader = {
     systemd-boot = {
       enable = true;
+      editor = false;
+      bootCounting.enable = true;
       consoleMode = "max";
       netbootxyz.enable = true;
       configurationLimit = 30;
@@ -83,6 +129,7 @@
     efi.efiSysMountPoint = "/boot";
     timeout = 10;
   };
+  hardware.cpu.amd.updateMicrocode = lib.modules.mkDefault config.hardware.enableRedistributableFirmware;
   ### ----------------BOOT------------------- ###
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/83C1-3859";

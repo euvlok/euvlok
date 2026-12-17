@@ -69,12 +69,6 @@
   services.wg-netmanager.enable = true;
   networking.wireguard.enable = true;
   services.v2raya.enable = true;
-  # services.tailscale = {
-  #   enable = true;
-  #   useRoutingFeatures = "both";
-  #   openFirewall = true;
-  #   authKeyFile = config.sops.secrets.tailscale_auth.path;
-  # };
   services.vnstat.enable = true;
   systemd.services.NetworkManager-wait-online.enable = lib.modules.mkForce false;
   systemd.network.wait-online.enable = false;

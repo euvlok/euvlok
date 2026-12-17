@@ -211,22 +211,4 @@ in
       };
     };
   };
-
-  # Keep the WAN default route,
-  # WireGuard subnet,
-  # and local DNS independent of Tailscale
-  sops.secrets.tailscale_auth.restartUnits = [ "tailscaled-autoconnect.service" ];
-  services.tailscale = {
-    enable = true;
-    authKeyFile = config.sops.secrets.tailscale_auth.path;
-    extraUpFlags = [ "--advertise-tags=tag:unsigned-int64" ] ++ config.services.tailscale.extraSetFlags;
-    extraSetFlags = [
-      "--accept-dns=false"
-      "--accept-routes=false"
-      "--advertise-exit-node=false"
-      "--advertise-routes="
-      "--exit-node="
-      "--ssh=false"
-    ];
-  };
 }

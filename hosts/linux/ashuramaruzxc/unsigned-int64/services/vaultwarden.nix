@@ -3,17 +3,28 @@
   pkgs,
   ...
 }:
+let
+  privateDomain = "bitwarden.tenjin.com";
+  # Allow only remote VPN peers (no localhost or local WireGuard IP) so
+  # compromised local workers cannot reach Vaultwarden /admin
+  vpnOnlyAcl = ''
+    deny 172.16.31.1;
+    allow 172.16.31.0/24;
+    deny all;
+  '';
+  proxyHeaders = ''
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_hide_header X-Frame-Options;
+  '';
+in
 {
   sops.secrets.vaultwarden-env = {
-    mode = "770";
+    mode = "0400";
     owner = config.users.users.vaultwarden.name;
     group = config.users.users.vaultwarden.group;
-  };
-
-  sops.secrets.vault = {
-    mode = "0640";
-    owner = config.users.users.nginx.name;
-    group = config.users.users.nginx.group;
   };
 
   services.vaultwarden = {
@@ -55,24 +66,41 @@
       };
     };
   };
-  services.nginx.virtualHosts."bitwarden.tenjin-dk.com" = {
-    serverName = "bitwarden.tenjin-dk.com";
-    enableACME = true;
-    locations."/" = {
-      proxyPass = "http://vaultwarden-default";
-      proxyWebsockets = true;
-      extraConfig = ''
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_hide_header X-Frame-Options;
-      '';
+  services.nginx.virtualHosts = {
+    "bitwarden.tenjin-dk.com" = {
+      serverName = "bitwarden.tenjin-dk.com";
+      enableACME = true;
+      locations = {
+        "/" = {
+          proxyPass = "http://vaultwarden-default";
+          proxyWebsockets = true;
+          extraConfig = proxyHeaders;
+        };
+        # Restrict public /admin to VPN peers; use bitwarden.tenjin.com/admin
+        # over WireGuard since bitwarden.tenjin-dk.com is Cloudflare-proxied
+        "^~ /admin" = {
+          proxyPass = "http://vaultwarden-default";
+          proxyWebsockets = true;
+          extraConfig = ''
+            ${vpnOnlyAcl}
+            ${proxyHeaders}
+          '';
+        };
+      };
     };
-    locations."/admin" = {
-      basicAuthFile = config.sops.secrets.vault.path;
-      proxyPass = "http://vaultwarden-default";
-      proxyWebsockets = true;
+    ${privateDomain} = {
+      sslCertificate = "/etc/ssl/self/tenjin.com/tenjin.com.crt";
+      sslCertificateKey = "/etc/ssl/self/tenjin.com/tenjin.com.key";
+      sslTrustedCertificate = "/etc/ssl/self/tenjin.com/ca.crt";
+      extraConfig = vpnOnlyAcl;
+      locations."/" = {
+        proxyPass = "http://vaultwarden-default";
+        proxyWebsockets = true;
+        extraConfig = proxyHeaders;
+      };
     };
   };
+  services.unbound.settings.server.local-data = [
+    ''"${privateDomain}. 10800 IN A 172.16.31.1"''
+  ];
 }

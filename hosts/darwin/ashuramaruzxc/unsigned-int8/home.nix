@@ -30,14 +30,13 @@ let
           HostKeyAlias = "[www.tenjin-dk.com]:57255";
         };
         "unsigned-int32" = {
-          HostName = "unsigned-int32";
-          ProxyCommand = "${lib.meta.getExe' pkgs.tailscale "tailscale"} --socket=/var/run/tailscaled.socket nc %h %p";
+          HostName = "unsigned-int32.local.home";
+          Port = 57255;
           User = "ashuramaru";
         };
         "unsigned-int64" = {
-          HostName = "unsigned-int64";
+          HostName = "ssh.tenjin-dk.com";
           Port = 57255;
-          ProxyCommand = "${lib.meta.getExe' pkgs.tailscale "tailscale"} --socket=/var/run/tailscaled.socket nc %h %p";
           User = "ashuramaru";
         };
       };

@@ -19,9 +19,10 @@
             1
           ]
         ];
-        openFirewall = true;
+        openFirewall = false;
         requirePassFile = config.sops.secrets.ecoflow_exporter.path;
       };
     };
   };
+  networking.firewall.interfaces.wireguard0.allowedTCPPorts = [ 6373 ];
 }

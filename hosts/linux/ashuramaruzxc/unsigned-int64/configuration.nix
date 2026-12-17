@@ -19,12 +19,28 @@
     ./wireguard.nix
   ];
 
-  security.sudo = {
-    wheelNeedsPassword = false;
-    execWheelOnly = true;
+  security.protectKernelImage = true;
+
+  # Log crash metadata to journald/Loki without writing process memory dumps
+  # (TLS keys, SOPS secrets, Vaultwarden/Stalwart heap) to disk
+  systemd.coredump.settings.Coredump = {
+    Storage = "none";
+    ProcessSizeMax = 0;
+  };
+
+  boot.kernel.sysctl = {
+    "kernel.sysrq" = 0;
+    # Block unprivileged io_uring while keeping CAP_SYS_ADMIN (QEMU/libvirt)
+    # and allowing a future kernel.io_uring_group opt-in for PostgreSQL 18
+    "kernel.io_uring_disabled" = 1;
+    # Keep BBR congestion control on the mainline LTS kernel
+    "net.core.default_qdisc" = "fq";
+    "net.ipv4.tcp_congestion_control" = "bbr";
   };
 
   programs = {
+    # Do not open KDE Connect ports (TCP/UDP 1714-1764) on WAN
+    kdeconnect.enable = lib.modules.mkForce false;
     gnupg.dirmngr.enable = true;
     gnupg.agent = {
       enable = true;
@@ -55,8 +71,9 @@
     timeZone = "Europe/Berlin";
   };
 
+  hardware.bluetooth.enable = lib.modules.mkForce false;
   services.avahi.enable = lib.modules.mkForce false;
-  services.displayManager.gdm.autoSuspend = false;
+  services.lact.enable = lib.modules.mkForce false;
 
   system.stateVersion = "26.11";
 }

@@ -126,6 +126,27 @@ let
           }
         else
           llvm;
+    }
+    // {
+      # Emergency bump for the 2026-12-17 PHP security releases (12 advisories,
+      # including CVE-2026-150691, CVE-2026-150739, and CVE-2026-151070) until
+      # nixpkgs-unstable packages PHP >= 8.4.29 and >= 8.5.14
+      php84 =
+        if lib.strings.versionOlder prev.php84.version "8.4.29" then
+          prev.php84.override {
+            version = "8.4.29";
+            hash = "sha256-eJUQUG+RV7Z8hIyfFnTXL8/LNK7egOGGYNM2aeTa+fc=";
+          }
+        else
+          prev.php84;
+      php85 =
+        if lib.strings.versionOlder prev.php85.version "8.5.14" then
+          prev.php85.override {
+            version = "8.5.14";
+            hash = "sha256-WUYwOQMRtaVBTBCXYpDBx8zInf1lJ+qMqSh7ZkMJPFU=";
+          }
+        else
+          prev.php85;
     };
 
   /**

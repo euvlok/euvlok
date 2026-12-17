@@ -4,11 +4,25 @@
   pkgs,
   ...
 }:
-{
-  security.pam.services.nginx.setEnvironment = false;
-  systemd.services.nginx.serviceConfig = {
-    SupplementaryGroups = [ "shadow" ];
+let
+  # Official Cloudflare Authenticated Origin Pulls CA (valid through 2029-11-01)
+  cloudflareOriginPullCa = pkgs.fetchurl {
+    url = "https://developers.cloudflare.com/ssl/static/authenticated_origin_pull_ca.pem";
+    hash = "sha256-wU/tDOUhDbBxn+oR0fELM3UNwX1gmur0fHXp7/DXuEM=";
   };
+
+  # Proxied tenjin-dk.com vhosts require Cloudflare's mTLS origin-pull client
+  # certificate so direct-to-origin scans are rejected at the TLS handshake
+  cloudflareProxiedHosts = [
+    "ankisync.tenjin-dk.com"
+    "bitwarden.tenjin-dk.com"
+    "cloud.tenjin-dk.com"
+    "freshrss.tenjin-dk.com"
+    "git.tenjin-dk.com"
+    "media.tenjin-dk.com"
+  ];
+in
+{
   imports = [
     {
       options.services.nginx.virtualHosts = lib.options.mkOption {
@@ -23,7 +37,7 @@
               acmeRoot = lib.modules.mkDefault null;
               quic = true;
               listen =
-                map
+                lib.lists.map
                   (addr: {
                     inherit addr;
                     port = 443;
@@ -43,7 +57,7 @@
 
   # Advertise HTTP/3 to first-time clients of the private DNS zone
   services.unbound.settings.server.local-data =
-    map (name: ''"${name}. 10800 IN HTTPS 1 . alpn=h3,h2"'')
+    lib.lists.map (name: ''"${name}. 10800 IN HTTPS 1 . alpn=h3,h2"'')
       (
         lib.lists.filter (lib.strings.hasSuffix ".tenjin.com") (
           lib.attrsets.attrNames config.services.nginx.virtualHosts
@@ -66,7 +80,6 @@
   };
   services.nginx = {
     enable = true;
-    additionalModules = [ pkgs.nginxModules.pam ];
 
     recommendedUwsgiSettings = true;
     recommendedTlsSettings = true;
@@ -75,21 +88,27 @@
     recommendedGzipSettings = true;
     recommendedBrotliSettings = true;
 
-    sslCiphers = "AES256+EECDH:AES256+EDH:!aNULL";
-
     commonHttpConfig = ''
       client_body_buffer_size 512k;
       map $scheme $hsts_header {
           https   "max-age=31536000; includeSubdomains; preload";
       }
-      add_header Strict-Transport-Security $hsts_header;
-      add_header 'Referrer-Policy' 'origin-when-cross-origin';
-      add_header X-Content-Type-Options nosniff;
+      add_header Strict-Transport-Security $hsts_header always;
+      add_header 'Referrer-Policy' 'origin-when-cross-origin' always;
+      add_header X-Content-Type-Options nosniff always;
     '';
-    virtualHosts."_" = {
-      default = true;
-      rejectSSL = true;
-      extraConfig = "return 444;";
-    };
+    virtualHosts = {
+      "_" = {
+        default = true;
+        rejectSSL = true;
+        extraConfig = "return 444;";
+      };
+    }
+    // lib.attrsets.genAttrs cloudflareProxiedHosts (_: {
+      extraConfig = lib.modules.mkBefore ''
+        ssl_client_certificate ${cloudflareOriginPullCa};
+        ssl_verify_client on;
+      '';
+    });
   };
 }

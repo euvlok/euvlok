@@ -6,7 +6,10 @@
 }:
 {
   imports = [ ./kvmfr.nix ];
-  boot.extraModprobeConfig = "options kvm_intel kvm_amd nested=1";
+  boot.extraModprobeConfig = ''
+    options kvm_intel nested=1
+    options kvm_amd nested=1
+  '';
   virtualisation.libvirtd = {
     enable = true;
     allowedBridges = [

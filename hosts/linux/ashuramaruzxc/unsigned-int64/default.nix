@@ -19,7 +19,7 @@ _: {
     }
     {
       euvlok.nixos = {
-        gnome.enable = true;
+        plasma.enable = true;
         amd.enable = true;
       };
     }

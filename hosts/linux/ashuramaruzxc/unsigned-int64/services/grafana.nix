@@ -131,6 +131,7 @@ in
     exporters = {
       node = {
         enable = true;
+        listenAddress = "127.0.0.1";
         enabledCollectors = [
           "systemd"
           "logind"
@@ -142,12 +143,14 @@ in
       };
       wireguard = {
         enable = true;
+        listenAddress = "127.0.0.1";
         withRemoteIp = true;
         singleSubnetPerField = true;
         port = 9101;
       };
       redis = {
         enable = true;
+        listenAddress = "127.0.0.1";
         port = 9102;
       };
     };
@@ -211,7 +214,11 @@ in
   services.loki = {
     enable = true;
     configuration = {
-      server.http_listen_port = 3100;
+      server = {
+        http_listen_address = "127.0.0.1";
+        http_listen_port = 3100;
+        grpc_listen_address = "127.0.0.1";
+      };
       auth_enabled = false;
 
       ingester = {
@@ -311,6 +318,13 @@ in
       sslCertificate = "/etc/ssl/self/tenjin.com/tenjin.com.crt";
       sslCertificateKey = "/etc/ssl/self/tenjin.com/tenjin.com.key";
       sslTrustedCertificate = "/etc/ssl/self/tenjin.com/ca.crt";
+      # Keep 127.0.0.1/::1 allowed for tenjin-tls-renewal health checks
+      extraConfig = ''
+        allow 127.0.0.1;
+        allow ::1;
+        allow 172.16.31.0/24;
+        deny all;
+      '';
       locations = {
         "/grafana/" = {
           proxyPass = "http://${toString config.services.grafana.settings.server.http_addr}:${toString config.services.grafana.settings.server.http_port}";

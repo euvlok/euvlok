@@ -72,7 +72,7 @@ in
       secrets.server.connections.local.token_url = secretFile;
       runtimes = {
         host = true;
-        podman = true;
+        podman = false;
       };
       hostPackages = lib.attrsets.attrValues {
         inherit (pkgs)
@@ -106,7 +106,6 @@ in
           zstd
           ;
         inherit (pkgs.stdenv) cc;
-        podman = config.virtualisation.podman.package;
       };
     };
   };
@@ -115,11 +114,39 @@ in
     requires = [ "forgejo-runner-register.service" ];
     after = [ "forgejo-runner-register.service" ];
     serviceConfig = {
-      UMask = "0077";
+      CapabilityBoundingSet = "";
+      DeviceAllow = "";
+      LockPersonality = true;
       NoNewPrivileges = true;
+      PrivateDevices = true;
       PrivateTmp = true;
+      ProcSubset = "pid";
+      ProtectClock = true;
+      ProtectControlGroups = true;
       ProtectHome = true;
+      ProtectHostname = true;
+      ProtectKernelLogs = true;
+      ProtectKernelModules = true;
+      ProtectKernelTunables = true;
+      ProtectProc = "invisible";
       ProtectSystem = "strict";
+      RestrictAddressFamilies = [
+        "AF_UNIX"
+        "AF_INET"
+        "AF_INET6"
+      ];
+      RestrictNamespaces = true;
+      RestrictRealtime = true;
+      RestrictSUIDSGID = true;
+      SystemCallArchitectures = "native";
+      SystemCallFilter = [
+        "@system-service"
+        "~@privileged"
+        "~@resources"
+        "~@mount"
+        "~@aio"
+      ];
+      UMask = "0077";
     };
   };
 }

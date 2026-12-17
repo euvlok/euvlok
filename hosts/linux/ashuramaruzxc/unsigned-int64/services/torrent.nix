@@ -13,6 +13,14 @@ let
     };
     server.trustednetworks = "172.16.31.1/32";
   };
+  # Restrict private torrent and *arr vhosts to remote VPN peers only (no
+  # localhost or local WireGuard IP) so compromised local workers cannot pivot
+  # through nginx into unauthenticated Transmission or *arr endpoints
+  privateVhostAcl = ''
+    deny 172.16.31.1;
+    allow 172.16.31.0/24;
+    deny all;
+  '';
 in
 {
   sops.secrets.transmission_env = {
@@ -44,7 +52,7 @@ in
       rpc-whitelist-enabled = true;
       rpc-whitelist = "172.16.31.*";
       rpc-host-whitelist-enabled = true;
-      rpc-host-whitelist = "*";
+      rpc-host-whitelist = "public.tenjin.com,172.16.31.1,localhost";
       dht-enabled = false;
       pex-enabled = false;
       lpd-enabled = false;
@@ -119,6 +127,7 @@ in
       sslCertificate = "/etc/ssl/self/tenjin.com/tenjin.com.crt";
       sslCertificateKey = "/etc/ssl/self/tenjin.com/tenjin.com.key";
       sslTrustedCertificate = "/etc/ssl/self/tenjin.com/ca.crt";
+      extraConfig = privateVhostAcl;
       locations."/" = {
         proxyPass = "http://172.16.31.1:18765";
       };
@@ -127,6 +136,7 @@ in
       sslCertificate = "/etc/ssl/self/tenjin.com/tenjin.com.crt";
       sslCertificateKey = "/etc/ssl/self/tenjin.com/tenjin.com.key";
       sslTrustedCertificate = "/etc/ssl/self/tenjin.com/ca.crt";
+      extraConfig = privateVhostAcl;
       locations."/" = {
         proxyPass = "http://172.16.31.1:9091";
       };
@@ -135,6 +145,7 @@ in
       sslCertificate = "/etc/ssl/self/tenjin.com/tenjin.com.crt";
       sslCertificateKey = "/etc/ssl/self/tenjin.com/tenjin.com.key";
       sslTrustedCertificate = "/etc/ssl/self/tenjin.com/ca.crt";
+      extraConfig = privateVhostAcl;
       locations."/radarr" = {
         proxyPass = "http://172.16.31.1:7878/radarr";
       };
