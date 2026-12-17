@@ -43,7 +43,7 @@ in
       # Isolate WireGuard peers from each other (host-client traffic only)
       ${iptables} -I FORWARD 1 -i wireguard0 -o wireguard0 -j DROP
       ${ip6tables} -I FORWARD 1 -i wireguard0 -o wireguard0 -j DROP
-      # Restrict faputa (172.16.31.3) to host FreshRSS (443) and DNS (53) only
+      # Restrict faputa (172.16.31.3) to host HTTPS (443) and DNS (53) only
       ${iptables} -I FORWARD 1 -i wireguard0 -s 172.16.31.3/32 -j DROP
       ${iptables} -N wg-faputa-in 2>/dev/null || ${iptables} -F wg-faputa-in
       ${iptables} -A wg-faputa-in -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
@@ -73,7 +73,7 @@ in
     peers = [
       # ashuramaru@rt-be88u
       {
-        publicKey = "p0qF2t3vv12KUHRjInJEP75J/+azaIOPw290vh8oXTE=";
+        publicKey = "h3xpCukBxMTgNG1PE3PyxNuWpuqS2IpACW5ZC8Pjjgc=";
         presharedKeyFile = config.sops.secrets."wireguard/shared/ashuramaruzxc".path;
         allowedIPs = [
           "172.16.31.2/32"
