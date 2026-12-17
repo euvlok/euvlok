@@ -62,6 +62,19 @@ in
       ];
       rum.programs.ghostty.enable = true;
       euvlok.home.fonts.tokenFile = config.sops.secrets."forgejo/fonts_token".path;
+      xdg.config.files."krdpserverrc" = {
+        clobber = true;
+        text = ''
+          [General]
+          AdaptiveQuality=true
+          AutogenerateCertificates=false
+          Autostart=true
+          ExclusiveMode=true
+          ListenPort=3389
+          Quality=95
+          SystemUserEnabled=true
+        '';
+      };
       euvlok.catppuccinGtk = {
         enable = true;
         inherit (config.catppuccin) accent flavor;

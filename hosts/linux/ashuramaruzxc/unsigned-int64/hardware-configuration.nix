@@ -47,6 +47,9 @@
       "slab_nomerge"
       "page_alloc.shuffle=1"
       "vsyscall=none"
+      # Force a virtual 1080p output on the disconnected HDMI port so headless
+      # Plasma Wayland and krdpserver can start without a physical KVM attached
+      "video=HDMI-A-1:1920x1080@60D"
     ];
     tmp.cleanOnBoot = true;
     # Hard-block autoloading of unused network protocols, exotic filesystems,

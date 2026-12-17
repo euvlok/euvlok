@@ -75,5 +75,38 @@
   services.avahi.enable = lib.modules.mkForce false;
   services.lact.enable = lib.modules.mkForce false;
 
+  # Headless Plasma Wayland needs an active user session for krdpserver
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "ashuramaru";
+  };
+
+  systemd.user.services."app-org.kde.krdpserver" = {
+    overrideStrategy = "asDropin";
+    wantedBy = [ "plasma-workspace.target" ];
+    unitConfig.ConditionUser = "ashuramaru";
+    serviceConfig = {
+      ExecStartPre = pkgs.writeShellScript "krdp-ensure-cert" ''
+        cert_dir="$HOME/.local/share/krdpserver"
+        cert="$cert_dir/krdp.crt"
+        key="$cert_dir/krdp.key"
+        if [ ! -s "$cert" ] || [ ! -s "$key" ]; then
+          ${lib.meta.getExe' pkgs.coreutils "mkdir"} -p "$cert_dir"
+          ${lib.meta.getExe pkgs.openssl} req -x509 -newkey rsa:2048 -nodes \
+            -keyout "$key" -out "$cert" -days 3650 \
+            -subj "/CN=unsigned-int64.tenjin.com"
+          ${lib.meta.getExe' pkgs.coreutils "chmod"} 0600 "$key"
+        fi
+      '';
+      ExecStart = [
+        ""
+        "${lib.meta.getExe' pkgs.kdePackages.krdp "krdpserver"} --address 172.16.31.1 --port 3389 --certificate %h/.local/share/krdpserver/krdp.crt --certificate-key %h/.local/share/krdpserver/krdp.key"
+      ];
+      # Lock the autologged-in Plasma session immediately on startup so a
+      # physical KVM sees only the lockscreen before/between RDP connections
+      ExecStartPost = "-${lib.meta.getExe' pkgs.systemd "busctl"} --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver Lock";
+    };
+  };
+
   system.stateVersion = "26.11";
 }
