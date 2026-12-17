@@ -1,0 +1,6 @@
+interface:
+  display_name: "Whip Astra"
+  short_description: "Orchestrator audit loop to catch and reject shortcuts from GPT-6.3 Astra subagents."
+
+policy:
+  allow_implicit_invocation: false

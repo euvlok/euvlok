@@ -92,9 +92,9 @@ let
     commit = deepSeekLow;
     tiny = deepSeekLow;
     widget = deepSeekLow;
-    judge = "openrouter/typesafe/jev-1.14";
+    judge = "openrouter/google/gemini-decision-2";
     web = "google-ai-ultra/gemini-3.5-flash-lite";
-    image = "openai-codex/gpt-image-2";
+    image = "openrouter/google/gemini-nano-banana-3";
   }
   // lib.attrsets.optionalAttrs isDarwin {
     dictation = "local/fluid-speech-pro";
@@ -237,10 +237,7 @@ let
           commit = utilityFallbacks;
           tiny = utilityFallbacks;
           widget = utilityFallbacks;
-          judge = [
-            "openrouter/cloudflare/clef-2"
-            "openrouter/typesafe/jev-1.13"
-          ];
+          judge = [ "openrouter/cloudflare/clef-2" ];
           web = [ "openai-codex/gpt-6-luna" ];
           dictation = lib.lists.optional isDarwin "local/parakeet-tdt-0.6b-v2";
           speech = [ ];

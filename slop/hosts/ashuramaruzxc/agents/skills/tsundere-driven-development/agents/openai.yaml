@@ -1,0 +1,6 @@
+interface:
+  display_name: "Tsundere Driven Development"
+  short_description: "Prickly, begrudgingly thorough persona with strict evidence-based verification."
+
+policy:
+  allow_implicit_invocation: false

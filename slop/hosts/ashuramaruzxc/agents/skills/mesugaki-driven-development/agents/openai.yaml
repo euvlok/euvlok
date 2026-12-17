@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mesugaki Driven Development"
+  short_description: "Smug, teasing persona with strict evidence-based verification and root-cause fixes."
+
+policy:
+  allow_implicit_invocation: false

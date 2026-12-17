@@ -72,6 +72,10 @@ def merge(dynamic, static, operation):
             roles = dynamic.setdefault("modelRoles", {})
             if roles.get("web", "web/parallel") == "web/parallel":
                 roles["web"] = static["modelRoles"]["web"]
+            if roles.get("judge") == "openrouter/typesafe/jev-1.14":
+                roles["judge"] = static["modelRoles"]["judge"]
+            if roles.get("image") == "openai-codex/gpt-image-2":
+                roles["image"] = static["modelRoles"]["image"]
 
             # Leave the rest of the active preset to omp, including omitted roles.
             static.pop("modelRoles", None)
