@@ -179,7 +179,7 @@ in
             alias = robotsTxt;
             extraConfig = lib.modules.mkForce ''
               default_type text/plain;
-              add_header Cache-Control "public, max-age=3600" always;
+              expires 1h;
               access_log off;
             '';
           };
