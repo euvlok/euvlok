@@ -114,4 +114,5 @@ in
     codex.tool_timeout_sec = 120;
   };
   openaiDeveloperDocs.url = "https://developers.openai.com/mcp";
+  pangram.url = "https://mcp.pangram.com/mcp";
 }
