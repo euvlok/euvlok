@@ -1,7 +1,21 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   ompEnabled =
     (config.programs.ai.omp.enable or false) || (config.euvlok.home.codex.omp.enable or false);
+
+  mkAgentsMd =
+    name: base:
+    pkgs.writeText "${name}-AGENTS.md" (
+      lib.strings.concatStringsSep "\n" [
+        (builtins.readFile base)
+        (builtins.readFile ./tenjin-style.md)
+      ]
+    );
 
   ompRules = [
     "c-cpp"
@@ -25,7 +39,7 @@ in
   config = lib.modules.mkMerge [
     (lib.modules.mkIf config.programs.antigravity.enable {
       files.".gemini/AGENTS.md" = {
-        source = ./gemini.md;
+        source = mkAgentsMd "gemini" ./gemini.md;
         clobber = true;
       };
       programs.antigravity.skills = lib.attrsets.genAttrs' skills (
@@ -36,7 +50,7 @@ in
       files."codex/AGENTS.md" = {
         relativeTo = config.programs.codex.configDir;
         target = "AGENTS.md";
-        source = ./codex.md;
+        source = mkAgentsMd "codex" ./codex.md;
         clobber = true;
       };
       programs.codex.skills = lib.attrsets.genAttrs skills (name: ./skills/${name});
@@ -44,7 +58,7 @@ in
     (lib.modules.mkIf ompEnabled {
       files = {
         ".omp/agent/AGENTS.md" = {
-          source = ./omp.md;
+          source = mkAgentsMd "omp" ./omp.md;
           clobber = true;
         };
       }
