@@ -35,8 +35,8 @@ let
   nextcloudOriginCidrs = [
     "127.0.0.1/32"
     "::1/128"
-    "172.16.31.2/32"
-    "172.16.31.3/32"
+    "172.16.31.0/28"
+    "172.16.31.128/25"
   ]
   ++ cloudflareCidrs;
 in
@@ -229,6 +229,7 @@ in
   services.nginx.commonHttpConfig = lib.modules.mkAfter ''
     geo $realip_remote_addr $nextcloud_origin_allowed {
       default 0;
+      172.16.31.1/32 0;
       ${lib.strings.concatMapStringsSep "\n      " (cidr: "${cidr} 1;") nextcloudOriginCidrs}
     }
   '';

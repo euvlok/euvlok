@@ -17,7 +17,8 @@ let
   # localhost or local WireGuard IP) so compromised local workers cannot pivot
   # through nginx into unauthenticated Transmission or *arr endpoints
   privateVhostAcl = ''
-    allow 172.16.31.2;
+    deny 172.16.31.1;
+    allow 172.16.31.0/28;
     deny all;
   '';
 in

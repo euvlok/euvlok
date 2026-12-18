@@ -31,7 +31,8 @@ let
   vpnAccessControl = ''
     allow 127.0.0.1;
     allow ::1;
-    allow 172.16.31.2;
+    deny 172.16.31.1;
+    allow 172.16.31.0/28;
     deny all;
   '';
 
@@ -80,7 +81,7 @@ in
       ${publicMailDomain} = {
         enableACME = true;
         extraConfig = ''
-          deny 172.16.31.3;
+          deny 172.16.31.128/25;
           client_max_body_size 100m;
         '';
         locations = {

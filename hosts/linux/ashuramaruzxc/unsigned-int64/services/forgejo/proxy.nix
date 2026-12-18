@@ -33,12 +33,12 @@ let
       '';
     };
     "@forgejo_login_required".return = "403";
-    # Block restricted WireGuard peer (faputa) from Forgejo site /admin
+    # --- Admin ACL (deny isolated guests) ---
     "^~ /admin" = {
       proxyPass = lib.strings.removeSuffix "/" cfg.settings.server.LOCAL_ROOT_URL;
       proxyWebsockets = true;
       extraConfig = ''
-        deny 172.16.31.3;
+        deny 172.16.31.128/25;
         proxy_request_buffering off;
         proxy_read_timeout 600s;
         proxy_send_timeout 600s;
@@ -68,8 +68,9 @@ in
         client_max_body_size 0;
         allow 127.0.0.1;
         allow ::1;
-        allow 172.16.31.2;
-        allow 172.16.31.3;
+        deny 172.16.31.1;
+        allow 172.16.31.0/28;
+        allow 172.16.31.128/25;
         deny all;
       '';
       locations = proxyLocations;

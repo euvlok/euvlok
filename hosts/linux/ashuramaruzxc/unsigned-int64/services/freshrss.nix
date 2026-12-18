@@ -125,8 +125,9 @@ in
       sslCertificateKey = "/etc/ssl/self/tenjin.com/tenjin.com.key";
       sslTrustedCertificate = "/etc/ssl/self/tenjin.com/ca.crt";
       extraConfig = ''
-        allow 172.16.31.2;
-        allow 172.16.31.3;
+        deny 172.16.31.1;
+        allow 172.16.31.0/28;
+        allow 172.16.31.128/25;
         deny all;
       '';
       locations = {

@@ -5,15 +5,13 @@
   ...
 }:
 let
-  # Official Cloudflare Authenticated Origin Pulls CA (valid through 2029-11-01)
+  # --- Cloudflare Authenticated Origin Pulls (valid through 2029-11-01) ---
   cloudflareOriginPullCa = pkgs.fetchurl {
     url = "https://developers.cloudflare.com/ssl/static/authenticated_origin_pull_ca.pem";
     hash = "sha256-wU/tDOUhDbBxn+oR0fELM3UNwX1gmur0fHXp7/DXuEM=";
   };
 
-  # Cloudflare-proxied vhosts accept either Cloudflare's mTLS origin-pull
-  # certificate or a WireGuard peer address (172.16.31.2 / 172.16.31.3),
-  # rejecting direct WAN scans with 403
+  # --- Cloudflare-proxied / WireGuard vhosts ---
   cloudflareOrWireguardHosts = [
     "ankisync.tenjin-dk.com"
     "bitwarden.tenjin-dk.com"
@@ -22,6 +20,55 @@ let
     "git.tenjin-dk.com"
     "media.tenjin-dk.com"
   ];
+
+  # --- Honeypot robots.txt and canary traps ---
+  publicRobotsHosts = cloudflareOrWireguardHosts ++ [
+    "mail.tenjin-dk.com"
+    "photos.tenjin-dk.com"
+  ];
+
+  honeypotPaths = [
+    "/wp-login.php"
+    "/.env.production"
+    "/backup-db.sql.gz"
+    "/internal-debug/status"
+  ];
+
+  aiCrawlerAgents = [
+    "Amazonbot"
+    "Applebot-Extended"
+    "Bytespider"
+    "CCBot"
+    "ChatGPT-User"
+    "Claude-Web"
+    "ClaudeBot"
+    "Diffbot"
+    "FacebookBot"
+    "GPTBot"
+    "Google-Extended"
+    "OAI-SearchBot"
+    "Omgilibot"
+    "PerplexityBot"
+    "anthropic-ai"
+    "meta-externalagent"
+  ];
+
+  robotsTxt = pkgs.writeText "tenjin-robots.txt" ''
+    # Private infrastructure — automated crawling and AI training prohibited.
+    # Automated diagnostic status endpoint: /internal-debug/status
+
+    ${lib.strings.concatMapStringsSep "\n\n" (agent: ''
+      User-agent: ${agent}
+      Disallow: /'') aiCrawlerAgents}
+
+    User-agent: *
+    Disallow: /
+    ${lib.strings.concatMapStringsSep "\n" (path: "Disallow: ${path}") honeypotPaths}
+  '';
+
+  honeypotLocations = lib.attrsets.genAttrs (map (p: "= ${p}") honeypotPaths) (_: {
+    return = "444";
+  });
 in
 {
   imports = [
@@ -96,8 +143,9 @@ in
       }
       geo $realip_remote_addr $wg_peer_allowed {
           default 0;
-          172.16.31.2/32 1;
-          172.16.31.3/32 1;
+          172.16.31.1/32 0;
+          172.16.31.0/28 1;
+          172.16.31.128/25 1;
       }
       map "$ssl_client_verify:$wg_peer_allowed" $cf_or_wg_allowed {
           default 0;
@@ -108,21 +156,36 @@ in
       add_header 'Referrer-Policy' 'origin-when-cross-origin' always;
       add_header X-Content-Type-Options nosniff always;
     '';
-    virtualHosts = {
-      "_" = {
-        default = true;
-        rejectSSL = true;
-        extraConfig = "return 444;";
-      };
-    }
-    // lib.attrsets.genAttrs cloudflareOrWireguardHosts (_: {
-      extraConfig = lib.modules.mkBefore ''
-        ssl_client_certificate ${cloudflareOriginPullCa};
-        ssl_verify_client optional;
-        if ($cf_or_wg_allowed = 0) {
-          return 403;
+    virtualHosts = lib.modules.mkMerge [
+      {
+        "_" = {
+          default = true;
+          rejectSSL = true;
+          extraConfig = "return 444;";
+        };
+      }
+      (lib.attrsets.genAttrs cloudflareOrWireguardHosts (_: {
+        extraConfig = lib.modules.mkBefore ''
+          ssl_client_certificate ${cloudflareOriginPullCa};
+          ssl_verify_client optional;
+          if ($cf_or_wg_allowed = 0) {
+            return 403;
+          }
+        '';
+      }))
+      (lib.attrsets.genAttrs publicRobotsHosts (_: {
+        locations = {
+          "= /robots.txt" = {
+            alias = robotsTxt;
+            extraConfig = lib.modules.mkForce ''
+              default_type text/plain;
+              add_header Cache-Control "public, max-age=3600" always;
+              access_log off;
+            '';
+          };
         }
-      '';
-    });
+        // honeypotLocations;
+      }))
+    ];
   };
 }

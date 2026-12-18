@@ -14,6 +14,17 @@ let
     "private.tenjin.com"
     "ankisync.tenjin.com"
   ];
+
+  # --- Split-horizon WireGuard domains ---
+  wireguardSplitHorizonNames = [
+    "ankisync.tenjin-dk.com"
+    "bitwarden.tenjin-dk.com"
+    "cloud.tenjin-dk.com"
+    "freshrss.tenjin-dk.com"
+    "git.tenjin-dk.com"
+    "media.tenjin-dk.com"
+    "photos.tenjin-dk.com"
+  ];
 in
 {
   # --- WAN and routing ---
@@ -160,6 +171,9 @@ in
           "fd00::/8 allow"
           "fe80::/10 allow"
         ];
+        access-control-view = [
+          "172.16.31.0/24 wireguard"
+        ];
         private-domain = [ "remote.tenjin-dk.com." ];
         private-address = [
           "10.0.0.0/8"
@@ -184,6 +198,18 @@ in
         ]
         ++ lib.lists.forEach privateDnsNames (name: ''"${name}. 10800 IN A ${wireguardIPv4}"'');
       };
+
+      # --- Split-horizon view for WireGuard peers ---
+      view = [
+        {
+          name = "wireguard";
+          view-first = "yes";
+          local-zone = lib.lists.map (name: ''"${name}." static'') wireguardSplitHorizonNames;
+          local-data =
+            lib.lists.map (name: ''"${name}. 10800 IN A ${wireguardIPv4}"'') wireguardSplitHorizonNames
+            ++ lib.lists.map (name: ''"${name}. 10800 IN HTTPS 1 . alpn=h3,h2"'') wireguardSplitHorizonNames;
+        }
+      ];
 
       # --- Upstream resolvers ---
       forward-zone = [

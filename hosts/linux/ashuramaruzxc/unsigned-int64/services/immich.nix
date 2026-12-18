@@ -118,13 +118,30 @@
 
   services.nginx.virtualHosts."photos.tenjin-dk.com" = {
     enableACME = true;
+    # --- WireGuard + owner IP ACL (DNS-only vhost) ---
+    extraConfig = ''
+      allow 127.0.0.1;
+      allow ::1;
+      deny 172.16.31.1;
+      allow 172.16.31.0/28;
+      allow 172.16.31.128/25;
+      allow 213.111.120.55;
+      deny all;
+    '';
 
     locations = {
-      # Block restricted WireGuard peer (faputa) from Immich /admin
+      # --- Admin ACL (owner only) ---
       "^~ /admin" = {
         proxyPass = "http://127.0.0.1:2283";
         proxyWebsockets = true;
-        extraConfig = "deny 172.16.31.3;";
+        extraConfig = ''
+          allow 127.0.0.1;
+          allow ::1;
+          deny 172.16.31.1;
+          allow 172.16.31.0/28;
+          allow 213.111.120.55;
+          deny all;
+        '';
       };
       "/" = {
         proxyPass = "http://127.0.0.1:2283";
