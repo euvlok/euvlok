@@ -41,11 +41,24 @@ in
       # Keep .app-only user packages in per-user profiles for link-nix-apps
       environment.pathsToLink = [ "/Applications" ];
     })
-    (lib.attrsets.optionalAttrs (!darwin) {
-      systemd.services."hjem-activate@" = lib.modules.mkIf (config.hjem.linker != null && users != { }) {
-        serviceConfig.ExecStartPost = afterLink;
-      };
-    })
+    (lib.attrsets.optionalAttrs (!darwin) (
+      lib.modules.mkIf (config.hjem.linker != null && users != { }) {
+        systemd.targets.hjem.requires = lib.attrsets.mapAttrsToList (
+          _: profile: "hjem-after-link@${profile.user}.service"
+        ) users;
+        systemd.services."hjem-after-link@" = {
+          description = "Run Hjem post-link activation hooks for %i";
+          requires = [ "hjem-update-state@%i.service" ];
+          after = [ "hjem-update-state@%i.service" ];
+          unitConfig.RequiresMountsFor = lib.attrsets.mapAttrsToList (_: profile: profile.directory) users;
+          serviceConfig = {
+            User = "%i";
+            Type = "oneshot";
+            ExecStart = afterLink;
+          };
+        };
+      }
+    ))
   ];
   options = lib.attrsets.optionalAttrs darwin {
     hjem.cli.package = lib.options.mkOption {
