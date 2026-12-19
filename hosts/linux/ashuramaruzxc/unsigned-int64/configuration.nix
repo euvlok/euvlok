@@ -46,7 +46,7 @@
       enable = true;
       enableSSHSupport = true;
       enableExtraSocket = true;
-      pinentryPackage = pkgs.pinentry-curses;
+      pinentryPackage = pkgs.pinentry-all;
     };
   };
   virtualisation.kvmfr.enable = lib.modules.mkForce false;
