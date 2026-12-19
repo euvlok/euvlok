@@ -23,8 +23,9 @@
     programs = {
       steam = {
         enable = true;
+        # for remote play to properly work on wayland devices it needs to have -pipewire flag will later just override remotePlay option to do that
         package = lib.modules.mkIf config.services.pipewire.enable (
-          lib.modules.mkDefault (pkgs.steam.override { extraArgs = "-pipewire"; })
+          lib.modules.mkDefault (pkgs.steamWithMillennium.override { extraArgs = "-pipewire"; })
         );
         extest.enable = true;
         protontricks.enable = true;
