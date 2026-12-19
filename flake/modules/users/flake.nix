@@ -132,9 +132,9 @@
       url = "github:4evy/ghidra-nix/6dbfcb4709baa1e9c16d63d3c50b905222de6181";
       inputs.flake-parts.follows = "users-flake-parts";
     };
-    ai-nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1139721.aa994752b268/nixexprs.tar.zst";
+    ai-nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1140914.5845f98838c9/nixexprs.tar.zst";
     ai-rust-overlay = {
-      url = "github:oxalica/rust-overlay/50e7fb59e4cb12a3371e42eebfb392fe9ffc963d";
+      url = "github:oxalica/rust-overlay/4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3";
       inputs.nixpkgs.follows = "ai-nixpkgs";
     };
     ai-treefmt-nix = {
@@ -184,6 +184,10 @@
     homebrew-crc-source = {
       url = "github:cfergeau/homebrew-crc";
       flake = false;
+    };
+    hyprsm = {
+      url = "github:hyprwm/hyprsm";
+      inputs.nixpkgs.follows = "users-nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     nix-jetbrains-plugins = {

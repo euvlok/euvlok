@@ -1,7 +1,9 @@
+{ hyprsm }:
 { lib, pkgs, ... }:
 {
 
   packages = lib.attrsets.attrValues {
+    inherit hyprsm;
     inherit (pkgs) corefonts photocraft;
     inherit (pkgs.unstable)
       # Base apps
@@ -11,7 +13,6 @@
       hyprshot
       hyprcursor
       htop
-      mission-center
       ;
     inherit (pkgs.unstable)
       # Gaming

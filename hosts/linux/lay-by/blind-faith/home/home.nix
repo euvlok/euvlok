@@ -1,5 +1,6 @@
 {
   hjemModule,
+  hyprsm,
   personalModule,
   sharedModule,
   spicetify,
@@ -18,7 +19,7 @@
       imports = [
         sharedModule
         personalModule
-        ./packages.nix
+        (lib.modules.importApply ./packages.nix { inherit hyprsm; })
         ../../../../../slop/hosts/blind-faith.nix
         spicetify.hjemModules.default
       ];

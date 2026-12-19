@@ -1,5 +1,9 @@
 {
   flake-file.inputs = {
+    hyprsm = {
+      inputs.nixpkgs.follows = "users-nixpkgs";
+      url = "github:hyprwm/hyprsm";
+    };
     spicetify-nix = {
       inputs = {
         nixpkgs.follows = "users-nixpkgs";
