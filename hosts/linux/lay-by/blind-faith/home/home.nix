@@ -23,6 +23,7 @@
         spicetify.hjemModules.default
       ];
       _module.args.stylixInput = stylix;
+      clobberFiles = true;
 
       environment.sessionVariables = {
         DEFAULT_BROWSER = lib.meta.getExe config.programs.zen-browser.finalPackage;
