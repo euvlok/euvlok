@@ -10,6 +10,20 @@ let
   polkitUnit = lib.mkIf config.systemd.enable {
     source = "${pkgs.hyprpolkitagent}/lib/systemd/user/hyprpolkitagent.service";
   };
+  # Translate Right Control into Ctrl+M for Discord Phoenix's xx-hotkey-v1 bind
+  discordToggleMute = pkgs.writeShellApplication {
+    name = "discord-toggle-mute";
+    runtimeInputs = [
+      pkgs.hyprland
+      pkgs.wtype
+    ];
+    text = ''
+      shortcuts=$(hyprctl globalshortcuts)
+      if [[ $shortcuts == *"com.discord.libdiscord:CTRL+m ->"* ]]; then
+        wtype -M ctrl -k m -m ctrl
+      fi
+    '';
+  };
 in
 {
   # Link the known unit directly so evaluation need not scan Linux outputs
@@ -120,7 +134,7 @@ in
     hl.bind("code:88", hl.dsp.exec_cmd("playerctl play-pause"))
     hl.bind("code:89", hl.dsp.exec_cmd("playerctl next"))
 
-    hl.bind("Control_R", hl.dsp.global("discord:discord-toggle-mute"))
+    hl.bind("Control_R", hl.dsp.exec_cmd("${lib.meta.getExe discordToggleMute}"))
 
     hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
     hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
