@@ -34,7 +34,8 @@ in
         "slnt=0"
       ];
       font-feature = [ "+calt" ];
-      font-size = 14.5;
+      # Linux 96 DPI vs macOS 72 DPI
+      font-size = if isDarwin then 14.5 else 12.5;
       adjust-cell-height = "-2%";
       custom-shader = [ "${config.xdg.config.directory}/ghostty/shaders/snow.glsl" ];
       custom-shader-animation = true;
