@@ -18,6 +18,7 @@
     ../shared/system/settings.nix
     ../shared/system/fonts.nix
     ./hardware-configuration.nix
+    ./kmscon.nix
     ./networking.nix
     ./overlays.nix
     ./samba.nix
