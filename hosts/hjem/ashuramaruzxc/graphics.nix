@@ -6,6 +6,7 @@
       krita
       blender # 3D creation suite
       godot # Game engine
+      unityhub
       ansel # RAW image viewer
       gimp3 # photoshop but worse
       ;
