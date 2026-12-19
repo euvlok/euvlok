@@ -23,6 +23,7 @@
         shfmt
         taplo
         typos-lsp
+        vscode-langservers-extracted
         yaml-language-server
         ;
     };
@@ -47,6 +48,11 @@
 
             yaml-language-server.binary = {
               path = lib.meta.getExe pkgs.unstable.yaml-language-server;
+              arguments = [ "--stdio" ];
+            };
+
+            json-language-server.binary = {
+              path = lib.meta.getExe' pkgs.unstable.vscode-langservers-extracted "vscode-json-language-server";
               arguments = [ "--stdio" ];
             };
 
