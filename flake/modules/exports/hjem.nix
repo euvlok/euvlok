@@ -31,6 +31,7 @@
   firefox = applyEuvlokInputs ../../../modules/hjem/gui/firefox;
   gui = applyEuvlokInputs ../../../modules/hjem/gui;
   hyprland = ../../../modules/hjem/wm/hyprland;
+  millennium = ../../../modules/hjem/gui/millennium;
   languages = {
     imports = [
       ../../../modules/hjem/languages

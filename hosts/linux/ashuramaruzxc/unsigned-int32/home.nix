@@ -52,6 +52,7 @@ in
       })
       cursorModule
     ];
+    euvlok.home.millennium.enable = true;
     euvlok.home.nixcord.enable = true;
     programs.nixcord.discord.commandLineArgs = [ "--enable-blink-features=MiddleClickAutoscroll" ];
     sops = {

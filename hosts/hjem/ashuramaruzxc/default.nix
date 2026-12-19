@@ -8,6 +8,7 @@
     ./fonts.nix
     ./ghostty
     ./git.nix
+    ./millennium.nix
     ./mitos.nix
     ./nixcord
     ./ssh.nix

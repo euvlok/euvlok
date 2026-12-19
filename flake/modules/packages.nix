@@ -32,6 +32,8 @@
         lsfg-vk = final.callPackage ../../packages/lsfg-vk.nix {
           basePackage = final.callPackage (providerInputs.nixpkgs + /pkgs/by-name/ls/lsfg-vk/package.nix) { };
         };
+        millennium-extendium = final.callPackage ../../packages/millennium/extendium.nix { };
+        millennium-size-on-disk = final.callPackage ../../packages/millennium/size-on-disk.nix { };
         mitos = final.callPackage ../../packages/mitos.nix { };
         nvidia-driver = final.callPackage ../../packages/nvidia-driver.nix { };
       }
