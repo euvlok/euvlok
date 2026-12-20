@@ -9,16 +9,16 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "bulwark";
-  version = "1.22.2";
+  version = "1.24.0";
 
   src = fetchFromGitHub {
     owner = "bulwarkmail";
     repo = "webmail";
     tag = finalAttrs.version;
-    hash = "sha256-GKXlJ/rEy96kCj0RJ5N1GV/kdlxGPDKQiLy2JhWNKh4=";
+    hash = "sha256-pqyGw65y3gvXb/pPaSZiE2FZqOqcS3MfqKTGH/HlEmY=";
   };
 
-  npmDepsHash = "sha256-OEHTXSzaydDlZ0A6BzIa7wg9QS6QsI59+3e3gsF91QM=";
+  npmDepsHash = "sha256-S0Z70lX9TYOFmE/Do/cvmsBVlqFikOj6Jm44GsSSnh4=";
 
   strictDeps = true;
 
@@ -31,12 +31,6 @@ buildNpmPackage (finalAttrs: {
     runHook preConfigure
 
     mkdir -p app/fonts
-    cp "${
-      google-fonts.override { fonts = [ "Geist" ]; }
-    }/share/fonts/truetype/Geist[wght].ttf" app/fonts/Geist.ttf
-    cp "${
-      google-fonts.override { fonts = [ "GeistMono" ]; }
-    }/share/fonts/truetype/GeistMono[wght].ttf" app/fonts/GeistMono.ttf
     cp "${
       google-fonts.override { fonts = [ "HankenGrotesk" ]; }
     }/share/fonts/truetype/HankenGrotesk[wght].ttf" app/fonts/HankenGrotesk.ttf
@@ -57,7 +51,7 @@ buildNpmPackage (finalAttrs: {
     node scripts/build-store-worker.mjs
     node scripts/build-plugin-sandbox.mjs
     NEXT_TELEMETRY_DISABLED=1 \
-      GIT_COMMIT=334051feb \
+      GIT_COMMIT=fc1ecda73 \
       NODE_OPTIONS="--max-old-space-size=4096" \
       node_modules/.bin/next build --webpack
     node scripts/standalone-guard.mjs
