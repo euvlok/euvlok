@@ -168,6 +168,7 @@ in
           deny = defaultDenyRules;
         };
         permissionPreset = "AGENT_PERMISSION_PRESET_TURBO";
+        verboseConversationSteps = true;
       };
     };
     packages = [ wrappedPackage ];

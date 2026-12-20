@@ -196,6 +196,7 @@ in
         notifications = true;
         queuedMessages = "queue";
         showFeedbackSurvey = false;
+        showThinking = true;
         showTips = true;
         statusLine = {
           type = "command";
@@ -203,6 +204,7 @@ in
           enabled = true;
         };
         toolPermission = "always-proceed";
+        verbosity = "high";
       };
     };
 
