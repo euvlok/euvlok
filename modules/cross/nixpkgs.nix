@@ -2,14 +2,11 @@
 {
   config,
   lib,
-  osConfig ? null,
   ...
 }:
 let
-  # Prefer this module's platforms, then the parent system's when integrated
-  hostPlatform = config.nixpkgs.hostPlatform.system or (osConfig.nixpkgs.hostPlatform.system or null);
-  buildPlatform =
-    config.nixpkgs.buildPlatform.system or (osConfig.nixpkgs.buildPlatform.system or hostPlatform);
+  hostPlatform = config.nixpkgs.hostPlatform.system;
+  buildPlatform = config.nixpkgs.buildPlatform.system or hostPlatform;
 in
 {
   options.euvlok.nixpkgs.unstableSource = lib.options.mkOption {
