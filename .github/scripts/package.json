@@ -15,6 +15,6 @@
     "@actions/core": "3.0.1",
     "@actions/github": "9.1.1",
     "@octokit/webhooks": "14.4.0",
-    "@types/node": "26.6.11"
+    "@types/node": "26.6.12"
   }
 }
