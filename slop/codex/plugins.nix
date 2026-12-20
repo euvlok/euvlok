@@ -54,15 +54,15 @@
 }:
 let
   isDarwin = stdenvNoCC.hostPlatform.isDarwin;
-  darwinVersion = "26.1204.51411";
+  darwinVersion = "26.1215.41732";
   darwinSources = {
     aarch64-darwin = {
       arch = "arm64";
-      hash = "sha256-nkG3YsebS7VGPlvHt1zOMAmTlMtET0G+jBuYpEeALw4=";
+      hash = "sha256-oq/LKDzYQe1wl5Zkud59EU9i9w2SAHb3zUR/v8wStqg=";
     };
     x86_64-darwin = {
       arch = "x64";
-      hash = "sha256-GZxN5CSTIzJpih1I5qJTazIxGhGBXxFCCFfC8ETEAzc=";
+      hash = "sha256-FExapES8qW1QNlk7agDKYqa0Pv+DVWDOvbl7NukLT7o=";
     };
   };
   darwinSource = darwinSources.${stdenvNoCC.hostPlatform.system};

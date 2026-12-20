@@ -1,6 +1,6 @@
-import gzip
 import subprocess
 import xml.etree.ElementTree as ET
+from compression import zstd
 from io import BytesIO
 
 REPO_NS = {"r": "http://linux.duke.edu/metadata/repo"}
@@ -32,10 +32,7 @@ def latest_arch_version(arch: str) -> str:
     location = index.find("r:data[@type='primary']/r:location", REPO_NS)
     if location is None or "href" not in location.attrib:
         raise SystemExit(f"Missing primary metadata location for {arch}")
-    # Stream gzip decompression without buffering the uncompressed XML
-    with gzip.GzipFile(
-        fileobj=BytesIO(fetch_bytes(base + location.attrib["href"]))
-    ) as metadata:
+    with zstd.open(BytesIO(fetch_bytes(base + location.attrib["href"]))) as metadata:
         packages = ET.parse(metadata).getroot()
     releases = [
         version_el.attrib["ver"]
