@@ -20,8 +20,9 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+    nix-darwin.inputs.determinate.follows = "determinate";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-    nix-darwin.url = "github:nix-darwin/nix-darwin";
+    nix-darwin.url = "github:4evy/ndw";
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 

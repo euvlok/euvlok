@@ -8,7 +8,7 @@
   ];
 
   flake-file = {
-    description = "EUVlok shared NixOS, nix-darwin, and Hjem configurations";
+    description = "EUVlok shared NixOS, ndw, and Hjem configurations";
     outputs = "inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } ./flake/modules";
     do-not-edit = ''
       #                                                                        ⢰⣆

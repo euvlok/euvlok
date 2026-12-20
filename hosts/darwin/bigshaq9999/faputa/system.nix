@@ -1,6 +1,5 @@
 {
   system = {
-    keyboard.enableKeyMapping = true;
     defaults.dock = {
       tilesize = 44;
     };
