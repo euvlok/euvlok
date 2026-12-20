@@ -131,7 +131,7 @@ in
   options.euvlok.hosts = lib.options.mkOption {
     type = lib.types.attrsOf hostType;
     default = { };
-    description = "Typed inventory of all NixOS and nix-darwin machines.";
+    description = "Typed inventory of all NixOS and ndw machines.";
   };
 
   options.flake = {
@@ -168,6 +168,7 @@ in
   };
 
   config.flake = {
+    darwin.configurations = config.flake.darwinConfigurations;
     inherit
       darwinConfigurations
       hostChecks

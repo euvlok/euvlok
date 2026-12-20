@@ -8,7 +8,7 @@
     { sops.defaultSopsFile = ../../../../secrets/bigshaq9999.yaml; }
   ];
 
-  system.primaryUser = "faputa";
+  system.primary.user = "faputa";
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
@@ -24,7 +24,16 @@
     dns = [ "192.168.1.68" ];
   };
 
-  services.tailscale.enable = true;
+  launchd.daemons.tailscaled.config = {
+    Label = "com.tailscale.tailscaled";
+    ProgramArguments = [ (lib.meta.getExe' pkgs.tailscale "tailscaled") ];
+    RunAtLoad = true;
+  };
+
+  environment.files."resolver/ts.net" = {
+    text = "nameserver 100.100.100.100";
+    known.hashes = [ "2c28f4fe3b4a958cd86b120e7eb799eee6976daa35b228c885f0630c55ef626c" ];
+  };
 
   users.users = {
     faputa = {
@@ -33,19 +42,15 @@
     };
   };
 
-  programs = {
-    gnupg.agent.enable = true;
-    nix-index.enable = true;
-  };
-
   # Environment
-  environment.systemPackages = lib.attrsets.attrValues {
+  environment.system.packages = lib.attrsets.attrValues {
     inherit (pkgs)
       # Literally should be bultin but apple being apple
       soundsource
       # Utils
       wireguard-tools
       smartmontools
+      tailscale
 
       # Virtualization
       vfkit

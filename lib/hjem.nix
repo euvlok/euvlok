@@ -32,7 +32,7 @@
 let
   inherit (pkgs) lib;
   darwin = pkgs.stdenv.hostPlatform.isDarwin;
-  platform = if darwin then inputs.nix-darwin.lib.darwinSystem else inputs.nixpkgs.lib.nixosSystem;
+  platform = if darwin then inputs.nix-darwin.lib.darwin.system else inputs.nixpkgs.lib.nixosSystem;
   os = platform {
     modules = [
       inputs.hjem.${if darwin then "darwinModules" else "nixosModules"}.default
@@ -44,7 +44,7 @@ let
       (
         if darwin then
           {
-            system.primaryUser = user;
+            system.primary.user = user;
             system.stateVersion = 7;
           }
         else

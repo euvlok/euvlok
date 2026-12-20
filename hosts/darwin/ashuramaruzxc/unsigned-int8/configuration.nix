@@ -8,33 +8,13 @@
   imports = [
     ../../../linux/ashuramaruzxc/shared/system/fonts.nix
     ../../../../slop/hosts/ashuramaruzxc/darwin.nix
-    {
-      # Extend nix-darwin's host key types without replacing its generator
-      options.services.openssh.hostKeys = lib.options.mkOption {
-        type = lib.types.listOf (
-          lib.types.submodule {
-            options.type = lib.options.mkOption {
-              type = lib.types.enum [ "mldsa44-ed25519" ];
-            };
-          }
-        );
-      };
-    }
+    ./ssh.nix
   ];
-  system.primaryUser = "ashuramaru";
+  system.primary.user = "ashuramaru";
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   security.pam.services.sudo_local.touchIdAuth = true;
-  services.openssh = {
-    enable = true;
-    hostKeys = [
-      {
-        type = "mldsa44-ed25519";
-        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
-      }
-    ];
-  };
 
   sops = {
     age.plugins = [ pkgs.age-plugin-fido2-hmac ];
@@ -57,27 +37,13 @@
     ];
   };
 
-  users.users =
-    let
-      ssh-keys = import ../../../keys/ashuramaru.nix;
-    in
-    {
-      ashuramaru = {
-        home = "/Users/ashuramaru";
-        description = "Maria Głowata";
-        openssh.authorizedKeys.keys = ssh-keys;
-        shell = pkgs.zsh;
-      };
-    };
-
-  programs = {
-    gnupg.agent.enable = true;
-    gnupg.agent.enableSSHSupport = false;
-    nix-index.enable = true;
-    # Environment
+  users.users.ashuramaru = {
+    home = "/Users/ashuramaru";
+    description = "Maria Głowata";
+    shell = pkgs.zsh;
   };
 
-  environment.systemPackages = lib.attrsets.attrValues {
+  environment.system.packages = lib.attrsets.attrValues {
     container = containerPackage;
 
     inherit (pkgs)
@@ -93,7 +59,6 @@
       android-tools
       scrcpy
       # fine lol
-      gnupg
       libfido2
       pinentry_mac
       ;
@@ -102,6 +67,5 @@
   };
 
   # Use Determinate's native macOS Virtualization.framework Linux builder
-  # instead of nix-darwin's NixOS VM builder
   determinateNix.determinateNixd.builder.state = "enabled";
 }
