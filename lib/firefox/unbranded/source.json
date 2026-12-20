@@ -1,17 +1,17 @@
 {
-  "version": "162.0",
+  "version": "162.0.2",
   "platforms": {
     "x86_64-linux": {
-      "taskId": "N4etzjIARFO0-aBIno2Nig",
-      "buildId": "20261202184225",
-      "url": "https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/N4etzjIARFO0-aBIno2Nig/artifacts/public/build/target.tar.xz",
-      "sha256": "sha256-IcfYeqhFRVspnzoRl1vubZ5tSqE3B7w2C26878WWdd0="
+      "taskId": "M4p8NASbTw2Qa4dPsdGtvw",
+      "buildId": "20261218144139",
+      "url": "https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/M4p8NASbTw2Qa4dPsdGtvw/artifacts/public/build/target.tar.xz",
+      "sha256": "sha256-GaKoBMJrQDFzRCd/Y/IHpnJzqygYQbuuM7iJONUImfo="
     },
     "aarch64-darwin": {
-      "taskId": "XuHJawLyQNatf_52BVOhlA",
-      "buildId": "20261202184225",
-      "url": "https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/XuHJawLyQNatf_52BVOhlA/artifacts/public/build/target.dmg",
-      "sha256": "sha256-eoNTPGNFHVyAQvxNanSWX/y6O4aAg7y2JGky23QDQzE="
+      "taskId": "OkKR2Bb-RH2W86VJAaKLvw",
+      "buildId": "20261218144139",
+      "url": "https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/OkKR2Bb-RH2W86VJAaKLvw/artifacts/public/build/target.dmg",
+      "sha256": "sha256-mZ1b6uK1pYi3hx2h28P9m/ueFUALuN3090rXuPtgaDA="
     }
   }
 }

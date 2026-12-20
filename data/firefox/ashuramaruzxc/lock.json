@@ -7,9 +7,9 @@
   },
   "bitwarden-password-manager": {
     "addonId": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
-    "sha256": "sha256-YH1kM9neFRpMURNa2ecIgkYNDgSTqbWF8VqYSNXxC5c=",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5278513/bitwarden_password_manager-2026.11.0.xpi",
-    "version": "2026.11.0"
+    "sha256": "sha256-wUKV1uT3IiCtkSPrTqeeCBKSyFc7fLNaqgj+vbuENEg=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5423211/bitwarden_password_manager-2026.11.2.xpi",
+    "version": "2026.11.2"
   },
   "darkreader": {
     "addonId": "addon@darkreader.org",
@@ -37,9 +37,9 @@
   },
   "foxyproxy-standard": {
     "addonId": "foxyproxy@eric.h.jung",
-    "sha256": "sha256-ugafFIQ/M7OjbkFJ3WPj0FzqU2LRCNaaB0OXUYBHEwI=",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5198108/foxyproxy_standard-9.9.xpi",
-    "version": "9.9"
+    "sha256": "sha256-vjgiq+fyAd/nJDtCZaL+oTIF9ba51W6bHLKy1ORjy1w=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5384785/foxyproxy_standard-9.10.xpi",
+    "version": "9.10"
   },
   "kagi-translate": {
     "addonId": "{bd6be57d-91d7-41d2-b61d-3ba20f7942e5}",
@@ -61,9 +61,9 @@
   },
   "react-devtools": {
     "addonId": "@react-devtools",
-    "sha256": "sha256-rUKfCw25FKBQVZH3AWAAXXw+GnhlEow7+kY5LSi+NL4=",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5018049/react_devtools-8.0.0.xpi",
-    "version": "8.0.0"
+    "sha256": "sha256-9CU6KdQbSM2EDb6Xpl8nrJbyKP8L6R2SNBnzx6MB5S0=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5402284/react_devtools-8.0.1.xpi",
+    "version": "8.0.1"
   },
   "reddit-enhancement-suite": {
     "addonId": "jid1-xUfzOsOFlzSOXg@jetpack",
@@ -73,9 +73,9 @@
   },
   "reduxdevtools": {
     "addonId": "extension@redux.devtools",
-    "sha256": "sha256-DqCwDCPqMC6mFFop6MKP1clBRd++qxgBZ0T+WX2hBFo=",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5141168/reduxdevtools-3.2.12.xpi",
-    "version": "3.2.12"
+    "sha256": "sha256-bP//UFyrQcrgRerIzwrRo3MU2F+0kpD56MoZdexn9d4=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5434330/reduxdevtools-3.2.13.xpi",
+    "version": "3.2.13"
   },
   "search_by_image": {
     "addonId": "{2e5ff8c8-32fe-46d0-9fc8-6b8986621f3c}",

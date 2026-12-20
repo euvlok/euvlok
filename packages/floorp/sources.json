@@ -1,8 +1,8 @@
 {
-  "version": "12.21.5",
+  "version": "12.21.6",
   "sha256": {
-    "floorp-linux-aarch64.tar.xz": "aa8bc8e643669694a7a21e0005ebc017493106a89e4974c20a55376f521f6fe6",
-    "floorp-linux-x86_64.tar.xz": "b1410d7612e472402e5718f04ae4e4ac6e8b667528d5f00e54bd096b51b595d8",
-    "floorp-macOS-universal.dmg": "854ad879418d6adb5552b536317a45fec79df635e926ee9d96afa73e2866c03f"
+    "floorp-linux-aarch64.tar.xz": "cbf5642d0b21877b29fb87833da2cf87e60d11e0a992bf925ba91674256a2aef",
+    "floorp-linux-x86_64.tar.xz": "831699e2a04b7a1eefac12740f7b696536b78b32e314daa24c58fe9a81d212e3",
+    "floorp-macOS-universal.dmg": "d6af3595f501371c2f4512abe0f985bc85b067ae8d8ec796da9f62be7e52501d"
   }
 }
