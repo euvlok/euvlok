@@ -127,7 +127,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     determinate = {
-      url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
+      url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.25.0";
       inputs.nix.inputs = {
         flake-parts.follows = "";
         git-hooks-nix.follows = "";

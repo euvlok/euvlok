@@ -16,10 +16,10 @@
     reverseImageSearch.enable = true;
     roleColorEverywhere.enable = true;
     viewRaw.enable = true;
-  };
 
-  programs.nixcord.discord.phoenix.sunbird.config.plugins = {
-    reverse-image-search.enable = true;
-    view-raw.enable = true;
+    sunbird = {
+      reverse-image-search.enable = true;
+      view-raw.enable = true;
+    };
   };
 }

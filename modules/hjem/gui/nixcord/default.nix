@@ -9,6 +9,7 @@
 let
   cfg = config.programs.nixcord;
   inherit (cfg.discord.phoenix) sunbird;
+  inherit (pkgs.stdenvNoCC.hostPlatform) isDarwin isx86_64;
   # Vencord takes these as JavaScript patterns and Sunbird as regex rules
   textReplaceRules = (lib.trivial.importTOML (euvlokData + "/nixcord/replacements.toml")).rules;
 in
@@ -23,20 +24,33 @@ in
   config = lib.modules.mkIf config.euvlok.home.nixcord.enable {
     assertions = [
       {
-        assertion = pkgs.stdenvNoCC.hostPlatform.isx86_64 || pkgs.stdenvNoCC.hostPlatform.isDarwin;
+        assertion = isx86_64 || isDarwin;
         message = "You cannot use Nixcord (Discord) on aarch64-linux";
       }
     ];
     programs.nixcord = {
       enable = true;
-      discord.krisp.enable = true;
-      discord.vencord.enable = true;
+      discord.electron = {
+        enable = true;
+        clientMod = "vencord";
+        krisp.enable = true;
+      };
       discord.phoenix = {
         enable = true;
-        sunbird.enable = true;
+        clientMod = "sunbird";
+        installPackage = !isDarwin;
       };
       config.useQuickCss = true;
     };
+
+    # Sunbird pins stable Phoenix, which shares the Electron app’s bundle ID
+    # Keep its launcher on PATH without registering a second app with macOS
+    packages = lib.lists.optional isDarwin (
+      pkgs.linkFarm "discord-phoenix-cli" {
+        "bin/discord-phoenix" = lib.meta.getExe cfg.finalPackage.phoenix;
+      }
+    );
+
     programs.nixcord.config.plugins = {
       betterSettings.enable = true;
       betterUploadButton.enable = true;
@@ -63,23 +77,24 @@ in
       validUser.enable = true;
       volumeBooster.enable = true;
       webScreenShareFixes.enable = true;
-    };
-    programs.nixcord.discord.phoenix.sunbird.config.plugins = {
-      call-timer.enable = true;
-      fakenitro = {
-        enable = true;
-        enableStreamQualityBypass = false;
+
+      sunbird = {
+        call-timer.enable = true;
+        fakenitro = {
+          enable = true;
+          enableStreamQualityBypass = false;
+        };
+        no-f1.enable = true;
+        read-all.enable = true;
+        text-replace = {
+          enable = true;
+          rules = lib.strings.concatMapStringsSep "\n" (
+            rule: "/${rule.find}/g=>${rule.replace}"
+          ) textReplaceRules;
+        };
+        translate.enable = true;
+        valid-user.enable = true;
       };
-      no-f1.enable = true;
-      read-all.enable = true;
-      text-replace = {
-        enable = true;
-        rules = lib.strings.concatMapStringsSep "\n" (
-          rule: "/${rule.find}/g=>${rule.replace}"
-        ) textReplaceRules;
-      };
-      translate.enable = true;
-      valid-user.enable = true;
     };
 
     # Both clients edit their settings between Hjem activations

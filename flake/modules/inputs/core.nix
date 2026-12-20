@@ -7,7 +7,7 @@
       nixpkgs-23-11.follows = "";
       nixpkgs-regression.follows = "";
     };
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.25.0";
     eupkgs.inputs.nixpkgs.follows = "nixpkgs";
     eupkgs.url = "github:euvlok/pkgs";
     flake-schemas.url = "https://flakehub.com/f/DeterminateSystems/flake-schemas/*.tar.gz";

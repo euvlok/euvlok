@@ -16,13 +16,13 @@
     whoReacted.enable = true;
     colorSighted.enable = true;
     messageClickActions.enable = true;
-  };
 
-  programs.nixcord.discord.phoenix.sunbird.config.plugins = {
-    clear-urls.enable = true;
-    silent-typing.enable = true;
-    spotify-tweaks.enable = true;
-    taptap.enable = true;
+    sunbird = {
+      clear-urls.enable = true;
+      silent-typing.enable = true;
+      spotify-tweaks.enable = true;
+      taptap.enable = true;
+    };
   };
   programs.nixcord.config.themeLinks = [
     "https://raw.githubusercontent.com/DiscordStyles/HorizontalServerList/deploy/HorizontalServerList.theme.css"

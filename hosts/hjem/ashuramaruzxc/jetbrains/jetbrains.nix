@@ -186,17 +186,17 @@ let
     );
 
   riderPackage = patchedDarwinIde pkgs.rider {
-    version = "2026.3.0.2";
-    url = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.0.2-aarch64.dmg";
-    hash = "sha256-CcQc4POqXcPff9FMwALypz4EkOXIX4aa1ykt5E4JO7w=";
-    buildNumber = "263.7307.355";
+    version = "2026.3.2";
+    url = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2-aarch64.dmg";
+    hash = "sha256-qBNDqOqV8nM2OM5GfnlLet1mfxyK4ziGpDtxioW0lvY=";
+    buildNumber = "263.9005.99";
   };
 
   clionPackage = patchedDarwinIde pkgs.clion {
-    version = "2026.3.0.3";
-    url = "https://download.jetbrains.com/cpp/CLion-2026.3.0.3-aarch64.dmg";
-    hash = "sha256-Z2xc18morfUQI5Ju1Rhfh/2W+hu04hwvyoPfQblxo9U=";
-    buildNumber = "263.7307.368";
+    version = "2026.3.2";
+    url = "https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.dmg";
+    hash = "sha256-9z9+jHIxis9PXMn4HePZSiN1UV3MDJu33YSIbVLZk64=";
+    buildNumber = "263.9005.81";
   };
 in
 {

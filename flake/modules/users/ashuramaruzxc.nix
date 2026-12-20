@@ -111,11 +111,11 @@ in
           diskoModule = inputs.disko-rpi.nixosModules.disko;
           flatpakModule = inputs.flatpak-declarative.nixosModules.default;
           raspberryPiModules = [
-            inputs.nixos-raspberrypi.nixosModules.usb-gadget-ethernet
             inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.base
             inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.bluetooth
             inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.display-vc4
             inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.page-size-16k
+            inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.usb-gadget-ethernet
           ];
         })
       ];

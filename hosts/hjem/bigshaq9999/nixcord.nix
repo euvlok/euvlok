@@ -47,19 +47,19 @@
     unindent.enable = true;
     userVoiceShow.enable = true;
     voiceChatDoubleClick.enable = true;
-  };
 
-  programs.nixcord.discord.phoenix.sunbird.config.plugins = {
-    clear-urls.enable = true;
-    gif-paste.enable = true;
-    member-count.enable = true;
-    no-blocked-messages.enable = true;
-    no-pending-count.enable = true;
-    no-profile-themes.enable = true;
-    platform-indicators.enable = true;
-    relationship-notifier.enable = true;
-    server-list-indicators.enable = true;
-    show-timeout-duration.enable = true;
-    silent-typing.enable = true;
+    sunbird = {
+      clear-urls.enable = true;
+      gif-paste.enable = true;
+      member-count.enable = true;
+      no-blocked-messages.enable = true;
+      no-pending-count.enable = true;
+      no-profile-themes.enable = true;
+      platform-indicators.enable = true;
+      relationship-notifier.enable = true;
+      server-list-indicators.enable = true;
+      show-timeout-duration.enable = true;
+      silent-typing.enable = true;
+    };
   };
 }

@@ -127,14 +127,14 @@
         treefmt-nix.follows = "ai-treefmt-nix";
       };
     };
-    ai-crane.url = "github:ipetkov/crane/5b11710bb76ad7a97764dc630775a89d34d8c019";
+    ai-crane.url = "github:ipetkov/crane/d34be037e76a38deabf3b0e5605781e667f806f0";
     ai-ghidra-nix = {
       url = "github:4evy/ghidra-nix/6dbfcb4709baa1e9c16d63d3c50b905222de6181";
       inputs.flake-parts.follows = "users-flake-parts";
     };
-    ai-nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1140914.5845f98838c9/nixexprs.tar.zst";
+    ai-nixpkgs.url = "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1144026.1e69be93f906/nixexprs.tar.zst";
     ai-rust-overlay = {
-      url = "github:oxalica/rust-overlay/4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3";
+      url = "github:oxalica/rust-overlay/de366177c8e99842f0abb5cc74fcff8dadda5e9e";
       inputs.nixpkgs.follows = "ai-nixpkgs";
     };
     ai-treefmt-nix = {
@@ -215,7 +215,7 @@
       };
     };
     stylix = {
-      url = "github:danth/stylix";
+      url = "github:nix-community/stylix/ed436c643ec853ec3d3ca4e8c685a9a33e6cee38";
       inputs = {
         flake-parts.follows = "users-flake-parts";
         nixpkgs.follows = "users-nixpkgs";

@@ -63,13 +63,11 @@ in
 {
   programs.nixcord = {
     config.enabledThemes = [ "stylix.theme.css" ];
-    discord.phoenix.sunbird.config = {
-      plugins.desktop-themes = {
-        enable = true;
-        theme = "file:stylix.theme.css";
-      };
-      themes.stylix = phoenixTheme;
+    config.plugins.sunbird.desktop-themes = {
+      enable = true;
+      theme = "file:stylix.theme.css";
     };
+    discord.phoenix.sunbird.themes.stylix = phoenixTheme;
   };
   programs.spicetify = spiceTheme.programs.spicetify;
   programs.zen-browser.profiles.default = {

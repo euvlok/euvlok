@@ -31,19 +31,20 @@
         ignoreSelf = true;
         ignoreBots = true;
       };
-    };
-    programs.nixcord.discord.phoenix.sunbird.config.plugins = {
-      always-expand-roles.enable = true;
-      # Sunbird only hooks the user context menu on x86-64
-      bigger-stream-preview = lib.modules.mkIf pkgs.stdenvNoCC.hostPlatform.isx86_64 {
-        enable = true;
+
+      sunbird = {
+        always-expand-roles.enable = true;
+        # Sunbird only hooks the user context menu on x86-64
+        bigger-stream-preview = lib.modules.mkIf pkgs.stdenvNoCC.hostPlatform.isx86_64 {
+          enable = true;
+        };
+        disable-call-idle.enable = true;
+        message-logger = {
+          enable = true;
+          inherit (config.programs.nixcord.config.plugins.messageLogger) ignoreSelf ignoreBots;
+        };
+        view-icons.enable = true;
       };
-      disable-call-idle.enable = true;
-      message-logger = {
-        enable = true;
-        inherit (config.programs.nixcord.config.plugins.messageLogger) ignoreSelf ignoreBots;
-      };
-      view-icons.enable = true;
     };
   };
 }
