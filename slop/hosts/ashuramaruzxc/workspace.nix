@@ -9,7 +9,7 @@ let
   inherit (pkgs.aiTools) ai-tools farstep ghidra-suite;
   ompRoot = "${ai-tools}/lib/ai-tools/apps/omp";
   omp = config.programs.ai.omp;
-  themeData = "https://raw.githubusercontent.com/can1357/oh-my-pi/1260b67459232c47a4bfacc979d95c929f6e3525/packages/tui/src/theme/data";
+  themeData = "https://raw.githubusercontent.com/can1357/oh-my-pi/1b1d2a1a6625031d125670e3f11b4f15335a0bc7/packages/tui/src/theme/data";
   catppuccinEnabled = config.catppuccin.enable or false;
   darkFlavor =
     if (config.catppuccin.flavor or "mocha") == "latte" then
@@ -27,7 +27,7 @@ let
         };
         symbols = pkgs.fetchurl {
           url = "${themeData}/symbols.json";
-          hash = "sha256-nv8xaSUrL3RVuFm+UKENBUoEoQU7ChoUd4gZOXYgwO4=";
+          hash = "sha256-lJhbZCeTKtRDE2KaW/lAy7S8OrwkX05G3vGzSuVkpEo=";
         };
       }
       ''

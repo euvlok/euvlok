@@ -8,8 +8,8 @@ let
   astGrepSkillSource = pkgs.fetchFromGitHub {
     owner = "ast-grep";
     repo = "agent-skill";
-    rev = "0613dc7f82bbfb3b557380b54726b92f73358460";
-    hash = "sha256-HFZVX/UYsct8EMtkczBGJNr9RjjDz77zY6SHS1WlKkc=";
+    rev = "eeaf83b410a230308f611dccdb8c701c1c667e20";
+    hash = "sha256-ShhAUE04pn/Rj1L2B0z31fg6cO7V3vAzrYV8ub90QU4=";
   };
   sharedSkills = {
     ast-grep = "${astGrepSkillSource}/ast-grep/skills/ast-grep";
