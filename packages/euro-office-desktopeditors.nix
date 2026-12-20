@@ -9,6 +9,8 @@
 }:
 let
   inherit (stdenvNoCC) hostPlatform;
+  version = "9.3.10";
+  armLinux = hostPlatform.system == "aarch64-linux";
 in
 if hostPlatform.system == "aarch64-darwin" then
   upstream.override {
@@ -16,11 +18,12 @@ if hostPlatform.system == "aarch64-darwin" then
     buildFHSEnv =
       upstreamAttrs:
       stdenvNoCC.mkDerivation (finalAttrs: {
-        inherit (upstreamAttrs finalAttrs) pname version;
+        inherit (upstreamAttrs finalAttrs) pname;
+        inherit version;
 
         src = fetchurl {
           url = "https://github.com/Euro-Office/DesktopEditors/releases/download/v${finalAttrs.version}/Euro-Office-DesktopEditors-${finalAttrs.version}-0-macos-arm64.dmg";
-          hash = "sha256-qYy8aSf3rblGl9ntLDoYaV6rl6Dahg0on4BxXODllrU=";
+          hash = "sha256-PWU39/CCXyEGVBVsROOssTPlFV+ZaLk+jAqX/E8DX4g=";
         };
 
         nativeBuildInputs = [ undmg ];
@@ -41,25 +44,29 @@ if hostPlatform.system == "aarch64-darwin" then
         };
       });
   }
-else if hostPlatform.system == "aarch64-linux" then
-  # Keep the Debian packaging and FHS wrapper for the ARM64 binary
+else if armLinux || hostPlatform.system == "x86_64-linux" then
+  # Keep the Debian packaging and FHS wrapper from Nixpkgs
   (upstream.override {
-    fetchurl =
-      args:
-      fetchurl (
-        args
-        // {
-          url = lib.strings.replaceStrings [ "_amd64.deb" ] [ "_arm64.deb" ] args.url;
-          hash = "sha256-ax6zz6DzWzExK2TKxOVu6oxM/OXQNJziiIgT/M+giDY=";
-        }
-      );
     stdenv = stdenv // {
       mkDerivation =
         args:
-        (stdenv.mkDerivation args).overrideAttrs (old: {
-          # The ARM64 Qt media plugin links against GStreamer Bad libraries
-          buildInputs = old.buildInputs ++ [ gst_all_1.gst-plugins-bad ];
-        });
+        (stdenv.mkDerivation args).overrideAttrs (
+          finalAttrs: old: {
+            inherit version;
+            src = fetchurl {
+              url = "https://github.com/Euro-Office/DesktopEditors/releases/download/v${finalAttrs.version}/euro-office-euro-office_${finalAttrs.version}-0_${
+                if armLinux then "arm64" else "amd64"
+              }.deb";
+              hash =
+                if armLinux then
+                  "sha256-/0JdGwLk+2NOllAUM4Bs77BQmt8WbqRyzYTziefJFzU="
+                else
+                  "sha256-3DNddXnW1KAcK1Xpq7zxTimrSBCx+Fevjlekou5K6ys=";
+            };
+            # The ARM64 Qt media plugin links against GStreamer Bad libraries
+            buildInputs = old.buildInputs ++ lib.optional armLinux gst_all_1.gst-plugins-bad;
+          }
+        );
     };
   }).overrideAttrs
     (old: {

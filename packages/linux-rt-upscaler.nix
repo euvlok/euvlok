@@ -2,10 +2,10 @@
   lib,
   dbus,
   fetchFromGitHub,
-  libX11,
-  libXdamage,
-  libXext,
-  libXfixes,
+  libx11,
+  libxdamage,
+  libxext,
+  libxfixes,
   libxcb,
   nix-update-script,
   python3Packages,
@@ -19,19 +19,19 @@
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "linux-rt-upscaler";
   # renovate: datasource=github-tags depName=linux-rt-upscaler packageName=baronsmv/linux-rt-upscaler
-  version = "1.1.7.post3";
+  version = "1.2.0.post1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "baronsmv";
     repo = "linux-rt-upscaler";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H+O95EZ3ek+Kijikziu2Hg3URowpUbw47Piwl5xrzq8=";
+    hash = "sha256-HrhUjW8neemilvx/WqPkmPe+w/v7pGdu+i49Vi9lt08=";
   };
 
   postPatch = ''
     substituteInPlace src/upscaler/env.py \
-      --replace-fail 'ctypes.CDLL("libX11.so.6")' 'ctypes.CDLL("${libX11}/lib/libX11.so.6")'
+      --replace-fail 'ctypes.CDLL("libX11.so.6")' 'ctypes.CDLL("${libx11}/lib/libX11.so.6")'
   '';
 
   nativeBuildInputs = [
@@ -39,10 +39,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   buildInputs = [
-    libX11
-    libXdamage
-    libXext
-    libXfixes
+    libx11
+    libxdamage
+    libxext
+    libxfixes
     libxcb
     qt6.qtbase
     vulkan-headers
