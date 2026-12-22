@@ -27,6 +27,16 @@ let
             else
               prev.sway-unwrapped;
         }
+        // prev.lib.attrsets.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+          # write-darwin-bundle lacks a shebang, so bash handles ENOEXEC by re-entering
+          # main() pre-exec in the forked child and crashing in CoreFoundation locale lookup
+          # (<https://redirect.github.com/NixOS/nixpkgs/issues/570561>)
+          writeDarwinBundle =
+            if (prev.lib.trivial.functionArgs prev.writeDarwinBundle.override) ? writeScriptBin then
+              prev.writeDarwinBundle.override { writeScriptBin = prev.writeShellScriptBin; }
+            else
+              prev.writeDarwinBundle;
+        }
       )
     ];
   };
@@ -43,10 +53,10 @@ let
   ghidra-suite = import ./ghidra-suite.nix {
     inherit pkgs;
     ghidra = inputs.ai-ghidra-nix;
-    # Share the Darwin SDK; Linux uses the Ghidra project's own build pin
+    # Share the Darwin SDK and overlays; Linux uses the Ghidra project's own build pin
     ghidraPkgs =
       if pkgs.stdenv.hostPlatform.isDarwin then
-        nixpkgs.legacyPackages.${system}
+        pkgs
       else
         import inputs.ai-ghidra-nix.inputs.nixpkgs {
           inherit system;
