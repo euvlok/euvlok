@@ -17,7 +17,7 @@
       ashuramaru = {
         isNormalUser = true;
         description = "Mariè Levjéwa";
-        home = "/Users/marie";
+        home = "/Users/ashuramaru";
         uid = 1000;
         hashedPasswordFile = config.sops.secrets."users/ashuramaru_password".path;
         extraGroups = [

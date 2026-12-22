@@ -190,11 +190,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797680457,
-        "narHash": "sha256-m/uwujdg3rPg6RsC4PiJrWlcyLXm8nhOznOeH8gRR+8=",
+        "lastModified": 1797863579,
+        "narHash": "sha256-0ufB/8BbcLIdus66BNtLHx694OMb2z719UIHnsWfPqM=",
         "owner": "Hy4ri",
         "repo": "artcraft-flake",
-        "rev": "30e1521b536552f5f21fbe35ff97e33072374195",
+        "rev": "4cc751a727a7b6fb1dfccbac1271842b1c3e8881",
         "type": "github"
       },
       "original": {
@@ -300,11 +300,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797686157,
-        "narHash": "sha256-TuJx6iNT2ZeCQSgzFSNbt0lEqn7eP1zHHkiIB3oQ4Cc=",
+        "lastModified": 1797864668,
+        "narHash": "sha256-3Zw8L2diR05R98LlOdsrwpbU9jsNW+HejTaiTBjcLWw=",
         "owner": "ilysenko",
         "repo": "codex-desktop-linux",
-        "rev": "2538651b689f45278f197689c33cf200b221b004",
+        "rev": "6328aa6c974e8dfe2e0a7061e96a9038ae30d583",
         "type": "github"
       },
       "original": {
@@ -431,11 +431,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797113160,
-        "narHash": "sha256-bPudQfyKSdqB2joQYbg5iQtsrHqX9Gd8OD/zT3/2sk8=",
+        "lastModified": 1797800962,
+        "narHash": "sha256-5D8BTa/DD38tFyJhM8S6BMzmcFrJx1L3pIIN0Mv4eIY=",
         "owner": "konsti219",
         "repo": "frame-shell",
-        "rev": "3c0c18cb651aa202159c9045037453642f330e99",
+        "rev": "b47b9a541e3031111910c2409098f822a13b92f1",
         "type": "github"
       },
       "original": {
@@ -482,11 +482,11 @@
     "homebrew-cask-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1797724088,
-        "narHash": "sha256-IteR/9WcsbnfhYv/iAtphnkU0r2PG+EKDuin2GuP9k8=",
+        "lastModified": 1797920940,
+        "narHash": "sha256-0LFnkStdARv0ufrLu/KHGaVheUGg8U+Yp6P7nsCZ8M0=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "0b2e7a8c99d8567173ac02bf9ad92a5c2098d4cd",
+        "rev": "ac84c441fc5482cc6be62920d96b98da69b53431",
         "type": "github"
       },
       "original": {
@@ -498,11 +498,11 @@
     "homebrew-core-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1797731835,
-        "narHash": "sha256-XxpnjAMoJSwOJQz787LNYny8Zn1awA4m3aF+rdzTVtU=",
+        "lastModified": 1797920785,
+        "narHash": "sha256-DdCeh+tjHAJQtEBbGFrFWMT+UNrTdvHFXUAEp/Bc6N4=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "ee1b6ac10460eb780509cf22beaa3d981d61e31e",
+        "rev": "e3116d20d6717d15d69d6a5fdb5a9259d06d356f",
         "type": "github"
       },
       "original": {
@@ -530,16 +530,15 @@
     "host-monado": {
       "flake": false,
       "locked": {
-        "lastModified": 1794927050,
-        "narHash": "sha256-+4boTpB/g5E8fvlMHg12DHCi/V/uzIaPe2at7QRFmx4=",
+        "lastModified": 1797800946,
+        "narHash": "sha256-SkaaF+dHGod0RKFvDzPMddpr7HYQbUhabYOZyascYM4=",
         "owner": "konsti219",
         "repo": "frame-monado",
-        "rev": "c9e3351577ab646e142c34cd76a14ef91e263d6f",
+        "rev": "8ab2f472dd382a2c023c15a6df89d20c86c21c3a",
         "type": "github"
       },
       "original": {
         "owner": "konsti219",
-        "ref": "wivrn",
         "repo": "frame-monado",
         "type": "github"
       }
@@ -802,11 +801,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797644039,
-        "narHash": "sha256-32d+ZcOpfE+6+shGTTLOo6lf35AW7lxBToMZGYeBvt0=",
+        "lastModified": 1797910316,
+        "narHash": "sha256-sse97QxNspTWGtOnZvvNfSmFBvZkAQGrvf6uffje6/M=",
         "owner": "nvmd",
         "repo": "nixos-raspberrypi",
-        "rev": "3609500321209002595a20928ab447423c87e4b8",
+        "rev": "a5fa19708ef154f0e6614ae6751f0a342bab27f7",
         "type": "github"
       },
       "original": {
@@ -896,11 +895,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797651034,
-        "narHash": "sha256-bxygHuy27V0yWPBJocs1wbrAou3EOeuFejYqYveQALk=",
+        "lastModified": 1797760855,
+        "narHash": "sha256-SSC3MIplF+aBU1MxF87WZVmNolPAfC3zJ1uSGX0pKBE=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "ae2bd073ff77af37f751f4e291d4af0efc7d6939",
+        "rev": "67e42004ace9d2f0b7ced130b0ee7ffd40ea88a9",
         "type": "github"
       },
       "original": {

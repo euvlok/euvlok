@@ -107,6 +107,22 @@ let
           ;
       }
     // lib.attrsets.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+      # Antigravity Hub 2.42.0 renamed the Linux binary from `antigravity` to
+      # `antigravity-app`; update Nixpkgs postFixup wrapper until upstream catches up
+      antigravity-hub = prev.antigravity-hub.overrideAttrs (
+        finalAttrs: old: {
+          postFixup =
+            if
+              lib.strings.versionAtLeast finalAttrs.version "2.42.0"
+              && lib.strings.hasInfix "$out/share/antigravity/antigravity " (old.postFixup or "")
+            then
+              lib.strings.replaceString "$out/share/antigravity/antigravity "
+                "$out/share/antigravity/antigravity-app "
+                old.postFixup
+            else
+              old.postFixup;
+        }
+      );
       kdePackages = prev.kdePackages.overrideScope (
         _kfinal: kprev: {
           # Backport upstream KRDP 6.8/master pointer & HiDPI fixes until nixpkgs

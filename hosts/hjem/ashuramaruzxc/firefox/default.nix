@@ -21,7 +21,7 @@ let
   zenSettings = settings // {
     "zen.urlbar.replace-newtab" = false;
     "font.name.sans-serif.x-western" = "Atkinson Hyperlegible Next";
-    "font.name.monospace.x-western" = "Maple Mono NF CN";
+    "font.name.monospace.x-western" = "Berkeley Maple NF";
   };
 
   restrictedDomainsList = lib.trivial.importJSON (

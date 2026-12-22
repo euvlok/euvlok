@@ -11,6 +11,24 @@ let
         "farstep-sky"
         "claude-code"
       ];
+    overlays = [
+      (
+        _final: prev:
+        prev.lib.attrsets.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+          # Sway 1.12 fails -Werror=switch on libinput 1.32 until ai-nixpkgs
+          # updates
+          sway-unwrapped =
+            if prev.sway-unwrapped.version == "1.12" then
+              prev.sway-unwrapped.overrideAttrs (old: {
+                mesonFlags = prev.lib.lists.unique (
+                  (old.mesonFlags or [ ]) ++ [ (prev.lib.strings.mesonBool "werror" false) ]
+                );
+              })
+            else
+              prev.sway-unwrapped;
+        }
+      )
+    ];
   };
   rustVersion = (pkgs.lib.importTOML "${ai}/Cargo.toml").workspace.package.rust-version;
   packages = import "${ai}/tools/nix/packages/packages.nix" {

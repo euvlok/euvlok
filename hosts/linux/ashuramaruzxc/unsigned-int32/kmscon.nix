@@ -56,10 +56,10 @@ let
       preferLocalBuild = true;
 
       buildCommand = ''
+        curl_cfg="$TMPDIR/forgejo-fonts.curl"
         if [[ -r ${lib.strings.escapeShellArg forgejoCurlConfig} ]]; then
-          curl_cfg=${lib.strings.escapeShellArg forgejoCurlConfig}
+          printf '%s\n' "$(tr -d '\r\n' < ${lib.strings.escapeShellArg forgejoCurlConfig})" > "$curl_cfg"
         elif [[ -n ''${FORGEJO_FONTS_TOKEN-} ]]; then
-          curl_cfg="$TMPDIR/forgejo-fonts.curl"
           printf 'header = "Authorization: token %s"\n' "$FORGEJO_FONTS_TOKEN" > "$curl_cfg"
         else
           echo "Missing Forgejo token at ${forgejoCurlConfig} (or FORGEJO_FONTS_TOKEN)" >&2
@@ -144,7 +144,8 @@ in
   };
 
   services.kmscon.config = {
+    font-engine = "pango";
     font-name = "BerkeleyMono Nerd Font Mono";
-    font-size = 24;
+    font-size = 20;
   };
 }

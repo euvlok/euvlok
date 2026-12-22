@@ -46,7 +46,7 @@
         };
         Public = {
           comment = "Public Directory";
-          path = "/Shared";
+          path = "/srv";
           browseable = "yes";
           writeable = "yes";
           "inherit permissions" = "yes";
@@ -57,14 +57,14 @@
           "directory mask" = "0775";
           "directory mode" = "3770";
           "force directory mode" = "3770";
-          "valid users" = "ashuramaru meanrin";
+          "valid users" = "ashuramaru";
           "force user" = "ashuramaru";
           "force group" = "users";
         };
 
         marie = {
           comment = "Marie's personal directory";
-          path = "/Users/marie";
+          path = "/Users/ashuramaru";
           browseable = "yes";
           writeable = "yes";
           "inherit permissions" = "yes";
@@ -77,7 +77,7 @@
         };
 
         "Marie's public directory" = {
-          path = "/Users/marie/Public";
+          path = "/Users/ashuramaru/Public";
           browseable = "yes";
           writeable = "yes";
           "inherit permissions" = "yes";

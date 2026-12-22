@@ -71,7 +71,7 @@ let
       document-font-name = "Atkinson Hyperlegible Next ${toString defaultFontSize}";
       font-hinting = "slight";
       font-name = "Atkinson Hyperlegible Next ${toString defaultFontSize}";
-      monospace-font-name = "Maple Mono NF CN Regular ${toString defaultFontSize}";
+      monospace-font-name = "Berkeley Maple NF Regular ${toString defaultFontSize}";
     };
 
     # Window Manager Preferences

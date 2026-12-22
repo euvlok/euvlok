@@ -4,38 +4,89 @@
   config,
   ...
 }:
+let
+  encryptedZfsPools = [
+    "ssdpool"
+    "hddpool"
+  ];
+  mkInitrdZfsUnlockService =
+    index: pool:
+    lib.attrsets.nameValuePair "zfs-unlock-${pool}" {
+      description = "Unlock ZFS pool ${pool} via LUKS2 keyfile";
+      requires = [ "sysroot-etc.mount" ];
+      after = [
+        "sysroot-etc.mount"
+        "systemd-modules-load.service"
+        "systemd-udev-trigger.service"
+      ]
+      ++
+        lib.lists.optional (index > 0)
+          "zfs-unlock-${lib.lists.elemAt encryptedZfsPools (index - 1)}.service";
+      before = [
+        "initrd-fs.target"
+        "initrd-switch-root.target"
+      ];
+      wantedBy = [ "initrd-fs.target" ];
+      unitConfig = {
+        DefaultDependencies = false;
+        ConditionPathExists = "/sysroot/etc/zfs-keys/${pool}.luks";
+      };
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        KeyringMode = "shared";
+        TimeoutSec = "infinity";
+      };
+      script = ''
+        zpool="${config.boot.zfs.package}/sbin/zpool"
+        zfs="${config.boot.zfs.package}/sbin/zfs"
+        cryptsetup="${config.boot.initrd.systemd.package}/bin/systemd-cryptsetup"
+        if ! "$zpool" list -H "${pool}" >/dev/null 2>&1; then
+          for _ in $(${pkgs.coreutils}/bin/seq 1 30); do
+            "$zpool" import -d /dev/disk/by-id -N "${pool}" && break
+            ${pkgs.coreutils}/bin/sleep 1
+          done
+          "$zpool" list -H "${pool}" >/dev/null 2>&1
+        fi
+        if [ "$("$zfs" get -H -o value keystatus "${pool}")" = "available" ]; then
+          exit 0
+        fi
+        cleanup() {
+          "$cryptsetup" detach "zfskey-${pool}" 2>/dev/null || true
+        }
+        trap cleanup EXIT
+        cleanup
+        "$cryptsetup" attach "zfskey-${pool}" "/sysroot/etc/zfs-keys/${pool}.luks" none fido2-device=auto,tries=0
+        ${pkgs.coreutils}/bin/head -c 32 "/dev/mapper/zfskey-${pool}" | "$zfs" load-key -L prompt "${pool}"
+      '';
+    };
+in
 {
   imports = [
     {
       fileSystems =
         lib.attrsets.mapAttrs
           (
-            mount: subvolume:
+            mount: dataset:
             {
-              device = "/dev/mapper/root";
-              fsType = "btrfs";
-              options = [
-                "noatime"
-                "autodefrag"
-                "subvol=${subvolume}"
-                "space_cache=v2"
-                "compress=zstd"
-              ];
+              device = dataset;
+              fsType = "zfs";
             }
             // lib.attrsets.optionalAttrs (lib.strings.hasPrefix "/var" mount) {
               neededForBoot = true;
             }
           )
           {
-            "/" = "root";
-            "/var" = "var";
-            "/var/log" = "log";
-            "/var/cache" = "cache";
-            "/var/lib/machines" = "machines";
-            "/var/lib/docker" = "docker";
-            "/var/lib/sops" = "sops";
-            "/etc" = "etc";
-            "/Users" = "Users";
+            "/" = "rpool/root";
+            "/nix" = "rpool/nix";
+            "/var" = "rpool/var";
+            "/var/log" = "rpool/var/log";
+            "/var/cache" = "rpool/var/cache";
+            "/var/lib/machines" = "rpool/var/lib/machines";
+            "/var/lib/docker" = "rpool/var/lib/docker";
+            "/var/lib/sops" = "rpool/var/lib/sops";
+            "/etc" = "rpool/etc";
+            "/Users" = "rpool/Users";
           };
     }
   ];
@@ -56,17 +107,9 @@
     kernelModules = [
       "kvm-amd"
       "zenpower"
-      # lvm2
-      "dm-cache"
-      "dm-cache-smq"
-      "dm-persistent-data"
-      "dm-bio-prison"
-      "dm-clone"
       "dm-crypt"
-      "dm-writecache"
-      "dm-mirror"
-      "dm-snapshot"
       # misc
+      "loop"
       "hid_apple"
       "hid_playstation" # for some reason dualsense acts as a mouse if it's not loaded early on
       "v4l2loopback" # scrcpy
@@ -103,15 +146,24 @@
       options hid_apple fnmode=2
       options cfg80211 ieee80211_regdom=UA
       options rtw89_core disable_ps_mode=Y
+      options zfs zfs_arc_min=8589934592
+      options zfs zfs_arc_max=51539607552
+      options zfs zfs_dirty_data_max=8589934592
+      options zfs zfs_txg_timeout=10
+      options zfs zfs_vdev_sync_read_max_active=32
+      options zfs zfs_vdev_async_read_max_active=16
+      options zfs zfs_vdev_sync_write_max_active=32
+      options zfs zfs_vdev_async_write_max_active=32
     '';
-    swraid = {
-      enable = true;
-      mdadmConf = ''
-        HOMEHOST <ignore>
-        ARRAY /dev/md/hddpool0 metadata=1.2 name=unsgined-int32:hddpool0 UUID=fe0631c5:f6957b40:6b696546:015251d0
-        MAILADDR ashuramaru@tenjin-dk.com
-        MAILFROM no-reply@cloud.tenjin-dk.com
-      '';
+    tmp = {
+      useTmpfs = true;
+      tmpfsSize = "50%";
+    };
+    zfs = {
+      package = pkgs.zfs_2_4;
+      devNodes = "/dev/disk/by-id";
+      pools.rpool.devNodes = "/dev/mapper";
+      requestEncryptionCredentials = false;
     };
     # Blacklisted Kernel modules do not change
     blacklistedKernelModules = [
@@ -124,12 +176,14 @@
       btrfs = true;
       xfs = true;
       ntfs = true;
+      zfs = true;
     };
     binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
   boot.loader = {
     limine = {
       enable = true;
+      enableNg = true;
       maxGenerations = 15;
       secureBoot.enable = true;
       validateChecksums = true;
@@ -142,7 +196,7 @@
   };
   ### ----------------BOOT------------------- ###
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/12CE-A600";
+    device = "/dev/disk/by-uuid/D96D-35FF";
     fsType = "vfat";
     options = [
       "fmask=0022"
@@ -155,20 +209,19 @@
     ### ---------------------LUKS--------------------- ###
     luks = {
       mitigateDMAAttacks = true;
-      devices = {
-        "root" = {
-          device = "/dev/disk/by-uuid/5c64c922-ed1d-4c90-b926-39bc58340188";
-          allowDiscards = true;
-          bypassWorkqueues = true;
-          crypttabExtraOpts = [ "fido2-device=auto" ];
-        };
-        "hddpool0" = {
-          device = "/dev/md/hddpool0";
-          crypttabExtraOpts = [ "fido2-device=auto" ];
-        };
+      devices."rpool-crypt" = {
+        device = "/dev/disk/by-uuid/b1cd263b-4188-4673-a794-6f6b98c15233";
+        allowDiscards = true;
+        bypassWorkqueues = true;
+        crypttabExtraOpts = [ "fido2-device=auto" ];
       };
     };
     ### ---------------------LUKS--------------------- ###
+
+    systemd.services = {
+      zfs-import-rpool.after = [ "cryptsetup.target" ];
+    }
+    // lib.attrsets.listToAttrs (lib.lists.imap0 mkInitrdZfsUnlockService encryptedZfsPools);
 
     network.enable = true;
     availableKernelModules = [
@@ -186,108 +239,70 @@
     ];
     kernelModules = [
       # modules
+      "loop"
       "vfat"
       # vfat filename encodings
       "nls_cp437"
       "nls_iso8859-1"
-      # lvm2
-      "dm-snapshot"
-      "dm-cache"
-      "dm-cache-smq"
-      "dm-cache-mq"
-      "dm-cache-cleaner"
     ];
     supportedFilesystems = config.boot.supportedFilesystems;
   };
-  ### ---------------/dev/sdc2-------------------- ###
-  fileSystems."/nix" = {
-    device = "/dev/mapper/root";
-    fsType = "btrfs";
-    options = [
-      "noatime"
-      "subvol=nix"
-      "autodefrag"
-      "space_cache=v2"
-      "compress=zstd"
-    ];
-  };
   fileSystems."/home/ashuramaru" = {
-    device = "/Users/marie";
+    device = "/Users/ashuramaru";
     fsType = "none";
     options = [ "bind" ];
   };
-  fileSystems."/home/meanrin" = {
-    device = "/Users/alex";
-    fsType = "none";
-    options = [ "bind" ];
-  };
-  ### ---------------/dev/sdc2-------------------- ###
 
-  ### ---------------/dev/nvme2n1p1-------------------- ###
-  fileSystems."/Shared/games" = {
-    device = "/dev/disk/by-uuid/5053def6-e6f1-499f-93b2-d1d639644690";
-    fsType = "ext4";
-    options = [ "noatime" ];
+  ### ---------------ssdpool-------------------- ###
+  fileSystems."/srv/library" = {
+    device = "ssdpool/library";
+    fsType = "zfs";
   };
-  ### ---------------/dev/nvme2n1p1-------------------- ###
+  ### ---------------ssdpool-------------------- ###
 
-  ### ---------------/dev/md/hddpool0-------------------- ###
+  ### ---------------satapool-------------------- ###
+  fileSystems."/srv/games" = {
+    device = "satapool/games";
+    fsType = "zfs";
+  };
+  ### ---------------satapool-------------------- ###
+
+  ### ---------------hddpool-------------------- ###
   fileSystems."/var/lib/backup/unsigned-int32" = {
-    device = "/dev/hddpool0/backup";
-    fsType = "btrfs";
-    options = [
-      "subvol=unsigned-int32"
-      "noatime"
-      "autodefrag"
-      "compress=zstd"
-    ];
+    device = "hddpool/backup/unsigned-int32";
+    fsType = "zfs";
   };
   fileSystems."/var/lib/backup/unsigned-int64" = {
-    device = "/dev/hddpool0/backup";
-    fsType = "btrfs";
-    options = [
-      "subvol=unsigned-int64"
-      "noatime"
-      "autodefrag"
-      "compress=zstd"
-    ];
+    device = "hddpool/backup/unsigned-int64";
+    fsType = "zfs";
   };
   fileSystems."/var/lib/backup/shared" = {
-    device = "/dev/hddpool0/backup";
-    fsType = "btrfs";
-    options = [
-      "subvol=shared"
-      "noatime"
-      "autodefrag"
-      "compress=zstd"
-    ];
+    device = "hddpool/backup/shared";
+    fsType = "zfs";
   };
   fileSystems."/var/lib/backup/timemachine" = {
-    device = "/dev/hddpool0/backup";
-    fsType = "btrfs";
-    options = [
-      "subvol=timemachine"
-      "noatime"
-      "autodefrag"
-      "compress=zstd"
-    ];
+    device = "hddpool/backup/timemachine";
+    fsType = "zfs";
   };
-  fileSystems."/Shared/archive" = {
-    device = "/dev/hddpool0/archive";
-    fsType = "ext4";
-    options = [
-      "noatime"
-      "nofail"
-    ];
+  fileSystems."/srv/data" = {
+    device = "hddpool/data";
+    fsType = "zfs";
   };
-  ### ---------------/dev/md/hddpool0-------------------- ###
-  services.btrfs.autoScrub = {
-    enable = true;
-    interval = "weekly";
-    fileSystems = [
-      "/"
-      "/var/lib/backup"
-    ];
+  ### ---------------hddpool-------------------- ###
+
+  services.zfs = {
+    autoScrub = {
+      enable = true;
+      interval = "monthly";
+    };
+    trim = {
+      enable = true;
+      interval = "weekly";
+    };
   };
+  services.udev.extraRules = ''
+    ACTION=="add|change", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/scheduler}="none"
+    ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="none"
+  '';
   system.fsPackages = [ pkgs.sshfs ];
 }

@@ -70,7 +70,7 @@ in
       antialias = lib.modules.mkDefault true;
     };
     packages = lib.attrsets.attrValues {
-      inherit (pkgs) noto-fonts noto-fonts-cjk-sans noto-fonts-color-emoji;
+      inherit (pkgs) noto-fonts noto-fonts-cjk-sans-static noto-fonts-color-emoji;
       inherit (pkgs.nerd-fonts) hack;
     };
   };

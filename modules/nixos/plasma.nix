@@ -41,6 +41,37 @@ let
     "ara" # Arabic
     "fas" # Persian/Farsi
   ];
+  kokoImageMimeTypes = [
+    "image/apng"
+    "image/avif"
+    "image/avif-sequence"
+    "image/bmp"
+    "image/gif"
+    "image/heic"
+    "image/heif"
+    "image/jpeg"
+    "image/jxl"
+    "image/png"
+    "image/svg+xml"
+    "image/svg+xml-compressed"
+    "image/tiff"
+    "image/vnd.microsoft.icon"
+    "image/webp"
+    "image/x-bmp"
+    "image/x-eps"
+    "image/x-icns"
+    "image/x-ico"
+    "image/x-png"
+    "image/x-portable-bitmap"
+    "image/x-portable-graymap"
+    "image/x-portable-pixmap"
+    "image/x-psd"
+    "image/x-tga"
+    "image/x-webp"
+    "image/x-xbitmap"
+    "image/x-xpixmap"
+    "image/xpm"
+  ];
 in
 {
 
@@ -49,6 +80,11 @@ in
   config = lib.modules.mkIf config.euvlok.nixos.plasma.enable {
     euvlok.nixos.gui.enable = lib.modules.mkDefault true;
     qt.platformTheme = "kde";
+
+    # Plasma's kde-mimeapps.list points image types at excluded Gwenview.
+    xdg.mime.defaultApplications = lib.attrsets.genAttrs kokoImageMimeTypes (
+      _: lib.modules.mkDefault "org.kde.koko.desktop"
+    );
     programs = {
       kdeconnect.enable = true;
       kde-pim = {
