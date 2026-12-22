@@ -13,9 +13,9 @@
   },
   "darkreader": {
     "addonId": "addon@darkreader.org",
-    "sha256": "sha256-NwbaUG/96Mnx1Npr91tjZS0qJ0Wll2daWYouAcOX/j0=",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi",
-    "version": "4.9.137"
+    "sha256": "sha256-oNycZW494r3BqZNTv3wMQQi00a0r7mPYKzr4AejCQ5Q=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5448875/darkreader-4.9.138.xpi",
+    "version": "4.9.138"
   },
   "facebook-container": {
     "addonId": "@contain-facebook",
@@ -91,9 +91,9 @@
   },
   "styl-us": {
     "addonId": "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}",
-    "sha256": "sha256-MmG3SC/zUngxOCITh62UlbPY0925DMuZRUoPzT9HlB8=",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5307848/styl_us-2.4.19.xpi",
-    "version": "2.4.19"
+    "sha256": "sha256-HNiO3kdc5UDNi7vqAn4agrAzhNTXYfjQP0ezPQzvYy8=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5439920/styl_us-2.4.20.xpi",
+    "version": "2.4.20"
   },
   "tabliss": {
     "addonId": "extension@tabliss.io",
@@ -127,8 +127,8 @@
   },
   "youtube-no-translation": {
     "addonId": "{9a3104a2-02c2-464c-b069-82344e5ed4ec}",
-    "sha256": "sha256-YXxbTHMWFvSuC654lpTmFY7TwgTCXhF6RAVur/xjQ2c=",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5246661/youtube_no_translation-2.26.2.xpi",
-    "version": "2.26.2"
+    "sha256": "sha256-Cb6DJEloB0bC9R3hl17h9c6PCFMhGrn63vLHxctB10A=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5448779/youtube_no_translation-2.26.3.xpi",
+    "version": "2.26.3"
   }
 }

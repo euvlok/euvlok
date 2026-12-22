@@ -7,9 +7,9 @@
   },
   "magnolia@12.34": {
     "addonId": "magnolia@12.34",
-    "sha256": "sha256-PVo9ZXFxHUBsS4YCL6adLaDeUwnBF4R2kHChcZG65aU=",
-    "url": "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.1.5.xpi",
-    "version": "4.5.1.5"
+    "sha256": "sha256-kYTiMUcULAKTjKQaoRD0it0tEu9mpzZ2kUo1u7cn0JU=",
+    "url": "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.2.1.xpi",
+    "version": "4.5.2.1"
   },
   "refined-github-": {
     "addonId": "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}",
@@ -25,9 +25,9 @@
   },
   "ublock-origin": {
     "addonId": "uBlock0@raymondhill.net",
-    "sha256": "sha256-X/1SuGPVoCpjlCPpAlL3p/iGbFWZ42CXD00fad/Et0o=",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi",
-    "version": "1.77.4"
+    "sha256": "sha256-RzUeKxoU54QxU6K4p9wW1YuRUjSKu/gVYrYxyBjQbC0=",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5440433/ublock_origin-1.78.0.xpi",
+    "version": "1.78.0"
   },
   "violentmonkey": {
     "addonId": "{aecec67f-0d10-4fa7-b7c7-609a2db280cf}",
