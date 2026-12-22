@@ -6,8 +6,10 @@ zero information, leave it out.
 ## 1. Writing Style
 
 - **Stay sparse.** Code that reads cleanly on its own (parsers, small helpers,
-  direct mappings) needs zero inline comments. Comment the reason, the quirk,
-  or what breaks without it.
+  direct mappings) needs zero inline comments. Explain intent, tradeoffs,
+  quirks, or what breaks without the code; never narrate what it does.
+- **Keep comments current.** Remove stale comments and never leave remarks about
+  the prompt or editing process.
 - **Skip context already in the symbol or file.** Do not open docstrings with
   `"This function..."`, `"Helper that..."`, or `"Provides a way to..."`. Jump
   straight to the behavior or caveat.
@@ -90,10 +92,12 @@ Match the surrounding file first; otherwise use these patterns:
 
 ## 3. Standardized Docstrings (Google and Microsoft)
 
-Default to **no docstring** on private, internal, or self-evident functions,
-methods, and classes. On public APIs, default to a single summary line; add
-parameter, return, or error sections only when a caller cannot infer the
-contract from the name and types. Never repeat types already in the signature.
+Match the repository's existing doc-comment style first; otherwise use the
+language standard below. Default to **no docstring** on private, internal, or
+self-evident functions, methods, and classes. On public APIs, default to a
+single summary line; document non-obvious contracts, invariants, side effects,
+and failure modes only when a caller cannot infer them from the name and types.
+Never repeat types already in the signature.
 
 ### Google Style
 

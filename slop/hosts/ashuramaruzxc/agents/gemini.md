@@ -16,25 +16,19 @@ Explicit user instructions > repository instructions and config > this file.
   actions (force pushes, history rewrites, dropping data) or adding new
   dependencies.
 
-## Types, Comments & Style
+## Types & Safety
 
 - Follow the repository's existing conventions first; otherwise follow the
-  language's established idioms for code style, type annotations, and
-  docstrings.
+  language's established idioms for code style and type annotations.
 - Type public parameters, return values, and data structures explicitly using
   idiomatic concrete types, generics, and optionals/unions; localize loosely
   typed boundaries and validate external input at the edge.
-- Use the language's standard doc-comment style (matching the repo) to document
-  non-obvious contracts, invariants, side effects, and failure modes. Explain
-  intent and tradeoffs—never narrate code or repeat types already in signatures.
 - **Memory safety (C / C++ / Rust):** Write the safest possible code with zero
-  shortcuts or hacks—default to 100% safe Rust (justify any unavoidable `unsafe`
-  with minimal scope and `// SAFETY:` proofs), use strict RAII and bounds-aware
-  views (`std::span`, smart pointers) in C++, validate nulls/bounds/overflow
-  explicitly in C, and never silence UB or sanitizer failures with casts or
-  suppressions.
-- Remove stale comments and never leave remarks about the prompt or editing
-  process.
+  shortcuts or hacks: default to 100% safe Rust (justify any unavoidable
+  `unsafe` with minimal scope and `// SAFETY:` proofs), use strict RAII and
+  bounds-aware views (`std::span`, smart pointers) in C++, validate
+  nulls/bounds/overflow explicitly in C, and never silence UB or sanitizer
+  failures with casts or suppressions.
 
 ## Workflow & Inspection
 
@@ -81,7 +75,7 @@ Default tooling when the repository does not configure its own:
   interactive pagers or TUIs (`bat`, `btop`, `broot`, `delta`).
 - Invoke binaries explicitly; do not rely on interactive shell aliases or assume
   aliases share another tool's flags.
-- Coreutils, diffutils, and findutils on this machine are Rust `uutils`—do not
+- Coreutils, diffutils, and findutils on this machine are Rust `uutils`; do not
   assume identical GNU or BSD flag behavior. Preserve standard portability in
   committed scripts.
 

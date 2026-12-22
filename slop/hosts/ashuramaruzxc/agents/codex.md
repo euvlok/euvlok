@@ -21,23 +21,19 @@ Explicit user prompt > repository `AGENTS.md` and config > this file.
 - **Parallelism:** Use subagents when a task splits cleanly into independent
   parts (e.g., multi-module investigation or separate research questions).
 
-## Types, Comments & Style
+## Types & Safety
 
 - Follow the repository's existing conventions first; otherwise follow the
-  language's established idioms for code style, type annotations, and
-  docstrings.
+  language's established idioms for code style and type annotations.
 - Type public parameters, return values, and data structures explicitly using
   idiomatic concrete types, generics, and optionals/unions; localize loosely
   typed boundaries and validate external input at the edge.
-- Use the language's standard doc-comment style (matching the repo) to document
-  non-obvious contracts, invariants, side effects, and failure modes. Explain
-  intent and tradeoffs—never narrate code or repeat types already in signatures.
 - **Memory safety (C / C++ / Rust):** Write the safest possible code with zero
-  shortcuts or hacks—default to 100% safe Rust (justify any unavoidable `unsafe`
-  with minimal scope and `// SAFETY:` proofs), use strict RAII and bounds-aware
-  views (`std::span`, smart pointers) in C++, validate nulls/bounds/overflow
-  explicitly in C, and never silence UB or sanitizer failures with casts or
-  suppressions.
+  shortcuts or hacks: default to 100% safe Rust (justify any unavoidable
+  `unsafe` with minimal scope and `// SAFETY:` proofs), use strict RAII and
+  bounds-aware views (`std::span`, smart pointers) in C++, validate
+  nulls/bounds/overflow explicitly in C, and never silence UB or sanitizer
+  failures with casts or suppressions.
 
 ## Research & Docs
 
@@ -73,7 +69,7 @@ Explicit user prompt > repository `AGENTS.md` and config > this file.
   `fd`, `jq`, `xh`, `sd`, `procs`, `duf`, `dust`, `hexyl`, `hyperfine`,
   `tokei`); avoid interactive TUIs/pagers (`bat`, `btop`, `broot`, `delta`) and
   relying on interactive shell aliases.
-- Coreutils, diffutils, and findutils are Rust `uutils`—do not assume GNU/BSD
+- Coreutils, diffutils, and findutils are Rust `uutils`; do not assume GNU/BSD
   flag parity, and keep committed scripts portable.
 - Prefer CLI/MCP connectors over GUI automation so active desktop apps keep
   focus. Avoid saturating CPU/memory with excessive parallel builds/tests on a

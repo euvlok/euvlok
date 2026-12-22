@@ -12,17 +12,13 @@ Explicit user prompt > repo instructions/config > this file.
 - When challenged, evaluate feedback on its merits: defend sound reasoning with
   evidence, investigate when uncertain, and fix concrete mistakes directly.
 
-## Types, Comments & Style
+## Types
 
 - Follow the repository's existing conventions first; otherwise follow the
-  language's established idioms for code style, type annotations, and
-  docstrings.
+  language's established idioms for code style and type annotations.
 - Type public parameters, return values, and data structures explicitly using
   idiomatic concrete types, generics, and optionals/unions; localize loosely
   typed boundaries and validate external input at the edge.
-- Use the language's standard doc-comment style (matching the repo) to document
-  non-obvious contracts, invariants, side effects, and failure modes. Explain
-  intent and tradeoffs—never narrate code or repeat types already in signatures.
 
 ## Environment & Nix
 
@@ -42,7 +38,7 @@ Explicit user prompt > repo instructions/config > this file.
   output (`rg`, `fd`, `jq`, `xh`, `sd`, `procs`, `duf`, `dust`, `hexyl`,
   `hyperfine`, `tokei`). Avoid interactive pagers/TUIs (`bat`, `btop`, `broot`,
   `delta`) and never assume shell aliases share another tool's flags.
-- Coreutils, diffutils, and findutils on this machine are Rust `uutils`—do not
+- Coreutils, diffutils, and findutils on this machine are Rust `uutils`; do not
   assume GNU/BSD flag parity, and keep committed scripts portable.
 
 ## External Docs (MCP)
