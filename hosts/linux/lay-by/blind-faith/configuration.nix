@@ -113,6 +113,11 @@
     }
   ];
 
+  euvlok.nix.buildParallelism = {
+    maxJobs = 12;
+    cores = 14;
+  };
+
   nix = {
     daemonCPUSchedPolicy = "batch";
     settings = {
@@ -122,6 +127,9 @@
       ];
     };
   };
+
+  # Match the 14-core build limit while leaving 2 threads for the desktop
+  systemd.services.nix-daemon.serviceConfig.CPUQuota = "1400%";
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.hushh = {
